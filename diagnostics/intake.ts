@@ -27,3 +27,9 @@ export function acquisitionState(day:string, through:string){
   return day.trim()>through?'later':'included';
 }
 observe("Distinguish undated lots from invalid acquisitions", [['','2025-02-29','2024-02-29','2026-12-01'].map(day=>acquisitionState(day,'2026-11-15'))], [["unknown", "invalid", "included", "later"]]);
+
+export function capacity(existing:number,incoming:number){
+  if (![existing,incoming].every(n=>Number.isSafeInteger(n)&&n>=0) || existing>1000) return null;
+  return {free:1000-existing,excess:Math.max(0,existing+incoming-1000)};
+}
+observe("Reserve remaining lot capacity before combining imports", [capacity(998,2),capacity(999,3),capacity(-1,3)], [{"free": 2, "excess": 0}, {"free": 1, "excess": 2}, null]);
