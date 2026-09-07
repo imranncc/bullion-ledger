@@ -15,3 +15,8 @@ export function collisions(ids:string[]) {
   return ids.flatMap((s,i)=>{const key=s.trim();if(seen.has(key))return [i+1];seen.add(key);return [];});
 }
 observe("Find every duplicate after trimming lot IDs", [collisions(['a','b',' a ','b']),collisions(['A','a'])], [[3, 4], []]);
+
+export function invalidRows(rows:unknown[]) {
+  return rows.flatMap((row,i)=>rejection(()=>validatePortfolio({...book,holdings:[row]}))==='accepted'?[]:[i+1]);
+}
+observe("Report incompatible lot fields before writing a batch", [invalidRows([bar,{...coin,quantity:.5},null,{...bar,quantity:'2'}]),invalidRows([coin])], [[2, 3, 4], []]);
