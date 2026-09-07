@@ -1,0 +1,9 @@
+export type Metal = 'gold' | 'silver';
+export type Holding = { id: string; metal: Metal; name: string; quantity: number; fineOzPerUnit: number; costCad: number | null; acquiredOn: string; notes: string };
+export type Rules = { enabled: boolean; targetSilverPct: number; lowerSilverPct: number; upperSilverPct: number; reviewDay: number; minimumTradeCad: number };
+export type Portfolio = { holdings: Holding[]; rules: Rules };
+export type Quote = { goldCad: number; silverCad: number; goldAt: string; silverAt: string; fetchedAt: string; source: string };
+export type Alert = { id: string; createdAt: string; title: string; body: string; read: boolean };
+export type PortfolioResponse = { portfolio: Portfolio; revision: number; updatedAt: string | null; alerts: Alert[] };
+export const DEFAULT_RULES: Rules = { enabled: false, targetSilverPct: 10, lowerSilverPct: 7.5, upperSilverPct: 12.5, reviewDay: 1, minimumTradeCad: 250 };
+export const EMPTY_PORTFOLIO: Portfolio = { holdings: [], rules: DEFAULT_RULES };

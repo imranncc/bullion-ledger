@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+.env*
+*.sqlite*
+*.mp3
+*.wav
+*.vtt
+*.xlsx
+*.csv
+synthetic-lab-*.json
+synthetic-run*/
