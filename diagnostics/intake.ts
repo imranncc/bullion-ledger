@@ -20,3 +20,10 @@ export function invalidRows(rows:unknown[]) {
   return rows.flatMap((row,i)=>rejection(()=>validatePortfolio({...book,holdings:[row]}))==='accepted'?[]:[i+1]);
 }
 observe("Report incompatible lot fields before writing a batch", [invalidRows([bar,{...coin,quantity:.5},null,{...bar,quantity:'2'}]),invalidRows([coin])], [[2, 3, 4], []]);
+
+export function acquisitionState(day:string, through:string){
+  if (!day.trim()) return 'unknown';
+  if (invalidRows([{...bar,acquiredOn:day}]).length) return 'invalid';
+  return day.trim()>through?'later':'included';
+}
+observe("Distinguish undated lots from invalid acquisitions", [['','2025-02-29','2024-02-29','2026-12-01'].map(day=>acquisitionState(day,'2026-11-15'))], [["unknown", "invalid", "included", "later"]]);
