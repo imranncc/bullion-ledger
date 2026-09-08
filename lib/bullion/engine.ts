@@ -1,4 +1,17 @@
 import type { Holding, Portfolio, Quote, Rules } from './types';
+
+export type PortfolioValue = {
+  goldOz: number;
+  silverOz: number;
+  goldCad: number;
+  silverCad: number;
+  totalCad: number;
+  silverPct: number;
+  drift: 'low' | 'high' | 'inside' | 'empty';
+  rebalanceCad: number;
+  newPurchaseCad: number;
+};
+
 function object(value: unknown, label: string): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error(`${label} must be an object.`);
@@ -80,5 +93,42 @@ export function validatePortfolio(input: unknown): Portfolio {
     throw new Error('Silver percentages must satisfy lower < target < upper, within 0–100%.');
   }
   return { holdings, rules };
+}
+
+function positivePrice(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0;
+}
+
+/** Values use fine troy ounces and CAD per fine troy ounce, before costs/taxes. */
+export function valuePortfolio(portfolio: Portfolio, quote: Quote): PortfolioValue {
+  if (!positivePrice(quote.goldCad) || !positivePrice(quote.silverCad)) {
+    throw new Error('Gold and silver CAD prices must both be positive and finite.');
+  }
+  let goldOz = 0;
+  let silverOz = 0;
+  for (const holding of portfolio.holdings) {
+    const ounces = holding.quantity * holding.fineOzPerUnit;
+    if (holding.metal === 'gold') goldOz += ounces;
+    else silverOz += ounces;
+  }
+  const goldCad = goldOz * quote.goldCad;
+  const silverCad = silverOz * quote.silverCad;
+  const totalCad = goldCad + silverCad;
+  if (!Number.isFinite(totalCad)) throw new Error('Portfolio spot value exceeds the supported numeric limit.');
+  const silverPct = totalCad === 0 ? 0 : silverCad / totalCad * 100;
+  const target = portfolio.rules.targetSilverPct / 100;
+  const difference = silverCad - totalCad * target;
+  const drift: PortfolioValue['drift'] = totalCad === 0 ? 'empty'
+    : silverPct < portfolio.rules.lowerSilverPct ? 'low'
+    : silverPct > portfolio.rules.upperSilverPct ? 'high'
+    : 'inside';
+  // New money changes the denominator, unlike exchanging equal CAD values.
+  const newPurchaseCad = difference < 0 ? -difference / (1 - target)
+    : difference > 0 ? difference / target : 0;
+  return {
+    goldOz, silverOz, goldCad, silverCad, totalCad, silverPct, drift,
+    rebalanceCad: Math.abs(difference),
+    newPurchaseCad,
+  };
 }
 
