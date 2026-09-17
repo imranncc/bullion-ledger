@@ -12,6 +12,10 @@ export type PortfolioValue = {
   newPurchaseCad: number;
 };
 
+type ClockValue = Date | number | string;
+const HOUR = 60 * 60 * 1_000;
+const MINUTE = 60 * 1_000;
+
 function object(value: unknown, label: string): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error(`${label} must be an object.`);
@@ -130,5 +134,21 @@ export function valuePortfolio(portfolio: Portfolio, quote: Quote): PortfolioVal
     rebalanceCad: Math.abs(difference),
     newPurchaseCad,
   };
+}
+
+function clockMilliseconds(now: ClockValue): number {
+  return now instanceof Date ? now.getTime() : typeof now === 'number' ? now : Date.parse(now);
+}
+
+/** Both metals must be recent and aligned; the download time alone is insufficient. */
+export function quoteIsFresh(quote: Quote, now: ClockValue): boolean {
+  if (!positivePrice(quote.goldCad) || !positivePrice(quote.silverCad)) return false;
+  const current = clockMilliseconds(now);
+  if (!Number.isFinite(current)) return false;
+  const timestamps = [quote.goldAt, quote.silverAt, quote.fetchedAt].map((value) => {
+    return typeof value === 'string' ? Date.parse(value) : NaN;
+  });
+  if (!timestamps.every((time) => Number.isFinite(time) && current - time <= 24 * HOUR && time - current <= 5 * MINUTE)) return false;
+  return Math.abs(timestamps[0] - timestamps[1]) <= 15 * MINUTE;
 }
 
