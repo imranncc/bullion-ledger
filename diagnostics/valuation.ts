@@ -28,3 +28,8 @@ export function shock(p:Portfolio,g:number,s:number){
  return [v.totalCad,v.drift];
 }
 observe("Measure the allocation effect of independent price shocks", [shock({...book,holdings:[bar,coin]},2,2),shock({...book,holdings:[bar,coin]},1,2)], [[6600, "inside"], [3600, "high"]]);
+
+export function displayed(values:number[]){
+ return [values.reduce((sum,x)=>sum+Math.round(100*x),0),Math.round(values.reduce((a,b)=>a+b,0)*100)];
+}
+observe("Attribute display rounding differences to the correct level", [displayed([.004,.004,.004]),displayed([1,2])], [[0, 1], [300, 300]]);
