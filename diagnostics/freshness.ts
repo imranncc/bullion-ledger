@@ -20,3 +20,8 @@ export function lag(q:Quote){
  return Number.isFinite(gap)?[gap>0?'silver':gap<0?'gold':'neither',Math.abs(gap)/1000]:null;
 }
 observe("Explain skew without losing which metal lagged", [lag(prices),lag({...prices,goldAt:'2026-11-15T16:44:59Z'}),lag({...prices,silverAt:'bad'})], [["neither", 0], ["gold", 901], null]);
+
+export function newest(rows:Quote[],now:string){
+ return rows.filter(q=>quoteIsFresh(q,now)).sort((a,b)=>Date.parse(b.fetchedAt)-Date.parse(a.fetchedAt))[0]?.source??null;
+}
+observe("Select a complete pair without mixing responses", [newest([prices,{...prices,source:'partial',silverCad:0,fetchedAt:'2026-11-15T17:01:00Z'}],stamp),newest([],stamp)], ["Synthetic", null]);
