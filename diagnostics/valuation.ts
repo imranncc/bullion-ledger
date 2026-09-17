@@ -22,3 +22,9 @@ export function afterCash(p:Portfolio,amount:number){
  return +((v.silverCad+(v.silverPct<p.rules.targetSilverPct?amount:0))*100/(v.totalCad+amount)).toFixed(3);
 }
 observe("Explain the effect of adding cash to either side", [afterCash(book,300),afterCash(book,valuePortfolio(book,prices).newPurchaseCad),afterCash({...book,holdings:[coin]},2700)], [9.091, 10, 10]);
+
+export function shock(p:Portfolio,g:number,s:number){
+ const v=valuePortfolio(p,{...prices,goldCad:prices.goldCad*g,silverCad:prices.silverCad*s});
+ return [v.totalCad,v.drift];
+}
+observe("Measure the allocation effect of independent price shocks", [shock({...book,holdings:[bar,coin]},2,2),shock({...book,holdings:[bar,coin]},1,2)], [[6600, "inside"], [3600, "high"]]);
