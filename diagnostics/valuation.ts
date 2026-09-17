@@ -15,3 +15,10 @@ export function bridge(start:Portfolio,end:Portfolio,a:Quote,b:Quote){
  return {price:same-valuePortfolio(start,a).totalCad,lots:valuePortfolio(end,b).totalCad-same};
 }
 observe("Separate quote movement from inventory changes", [bridge(book,{...book,holdings:[bar,coin]},prices,{...prices,goldCad:3100}),bridge(book,book,prices,prices)], [{"price": 100, "lots": 300}, {"price": 0, "lots": 0}]);
+
+export function afterCash(p:Portfolio,amount:number){
+ const v=valuePortfolio(p,prices);
+ if(!v.totalCad || amount<0)return null;
+ return +((v.silverCad+(v.silverPct<p.rules.targetSilverPct?amount:0))*100/(v.totalCad+amount)).toFixed(3);
+}
+observe("Explain the effect of adding cash to either side", [afterCash(book,300),afterCash(book,valuePortfolio(book,prices).newPurchaseCad),afterCash({...book,holdings:[coin]},2700)], [9.091, 10, 10]);
