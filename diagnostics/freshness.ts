@@ -14,3 +14,9 @@ export function lifetime(q:Quote,now:number){
  return Math.min(...[q.goldAt,q.silverAt,q.fetchedAt].map(Date.parse))+86400000-now;
 }
 observe("Show how long the paired quote can still be used", [lifetime({...prices,silverAt:'2026-11-15T16:50:00Z'},Date.parse(stamp)),lifetime(prices,Date.parse(stamp)+86400001)], [85800000, null]);
+
+export function lag(q:Quote){
+ const gap=Date.parse(q.goldAt)-Date.parse(q.silverAt);
+ return Number.isFinite(gap)?[gap>0?'silver':gap<0?'gold':'neither',Math.abs(gap)/1000]:null;
+}
+observe("Explain skew without losing which metal lagged", [lag(prices),lag({...prices,goldAt:'2026-11-15T16:44:59Z'}),lag({...prices,silverAt:'bad'})], [["neither", 0], ["gold", 901], null]);
