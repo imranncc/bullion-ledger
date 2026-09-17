@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { Portfolio, Quote } from './types';
 
 // The file URL keeps tests runnable with Node type stripping without a TS loader.
-const { validatePortfolio, valuePortfolio, quoteIsFresh } = await import(new URL('./engine.ts', import.meta.url).href);
+const { validatePortfolio, valuePortfolio, quoteIsFresh, evaluate } = await import(new URL('./engine.ts', import.meta.url).href);
 
 const NOW = '2026-11-15T17:00:00.000Z';
 const quote = (at = NOW): Quote => ({ goldCad: 3_000, silverCad: 30, goldAt: at, silverAt: at, fetchedAt: at, source: 'Test fixture' });
@@ -146,3 +146,37 @@ test('freshness checks both metal timestamps, fetched time, price validity and s
   assert.equal(quoteIsFresh(quote(), 'invalid'), false);
 });
 
+test('review requires every gate and reports a review, never a promised return', () => {
+  const p = portfolio();
+  const result = evaluate(p, quote(), NOW);
+  assert.equal(result.eligible, true);
+  assert.equal(result.reason, 'review');
+  assert.equal(result.monthKey, '2026-11');
+  assert.match(result.title, /silver allocation/);
+  assert.match(result.body, /gold for silver/);
+  assert.match(result.body, /nominal spot values, before transaction costs/);
+  assert.equal(evaluate({ ...p, rules: { ...p.rules, enabled: false } }, quote(), NOW).reason, 'disabled');
+  assert.equal(evaluate({ ...p, holdings: [] }, quote(), NOW).reason, 'empty');
+  assert.equal(evaluate(p, quote('2026-11-10T17:00:00Z'), NOW).reason, 'stale-quote');
+  assert.equal(evaluate({ ...p, rules: { ...p.rules, minimumTradeCad: 631 } }, quote(), NOW).reason, 'below-minimum');
+  assert.equal(evaluate({ ...p, rules: { ...p.rules, minimumTradeCad: 630 } }, quote(), NOW).eligible, true);
+  assert.equal(evaluate({ ...p, rules: { ...p.rules, lowerSilverPct: 1 } }, quote(), NOW).reason, 'inside-band');
+  assert.equal(evaluate(p, quote(), 'invalid').reason, 'invalid-time');
+});
+
+test('the review window uses Toronto dates and remains open after the chosen day', () => {
+  const p = portfolio();
+  const before = '2026-11-15T04:59:59Z';
+  assert.equal(evaluate(p, quote(before), before).reason, 'before-review-day');
+  const start = '2026-11-15T05:00:00Z';
+  assert.equal(evaluate(p, quote(start), start).eligible, true);
+  const late = '2026-11-29T17:00:00Z';
+  assert.equal(evaluate(p, quote(late), late).eligible, true);
+  const summer = '2026-07-15T04:00:00Z';
+  assert.equal(evaluate(p, quote(summer), summer).eligible, true);
+  const lastMonth = '2026-11-01T03:59:59Z';
+  assert.equal(evaluate(p, quote(lastMonth), lastMonth).monthKey, '2026-10');
+  const nextMonth = '2026-11-01T04:00:00Z';
+  assert.equal(evaluate(p, quote(nextMonth), nextMonth).monthKey, '2026-11');
+  assert.equal(evaluate(p, quote(nextMonth), nextMonth).reason, 'before-review-day');
+});
