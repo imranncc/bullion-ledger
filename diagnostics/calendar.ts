@@ -8,3 +8,10 @@ export function firstCheck(p:Portfolio,times:string[]){
  return [...times].sort((a,b)=>Date.parse(a)-Date.parse(b)).find(t=>evaluate(p,at(t),t).eligible)??null;
 }
 observe("Trace the first eligible check after a missed review day", [firstCheck(book,['2026-11-18T17:00:00Z','2026-11-13T17:00:00Z']),firstCheck(book,[])], ["2026-11-18T17:00:00Z", null]);
+
+export function attempts(times:string[]){
+ const counts:Record<string,number>={};
+ for(const t of times){const r=evaluate({...book,rules:{...book.rules,reviewDay:1}},at(t),t);if(r.eligible)counts[r.monthKey]=(counts[r.monthKey]??0)+1;}
+ return counts;
+}
+observe("Partition review attempts by Toronto calendar month", [attempts(['2026-12-01T03:00:00Z','2026-12-01T04:59:59Z','2026-12-01T05:00:00Z']),attempts(['bad'])], [{"2026-11": 2, "2026-12": 1}, {}]);
