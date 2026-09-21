@@ -1,0 +1,13 @@
+import {observe} from './observe.ts';
+import {stamp,prices,bar,coin,book,rejection} from './fixtures.ts';
+import type {Holding,Quote,Portfolio} from '../lib/bullion/types.ts';
+import {savePortfolio, readPortfolio} from '../lib/bullion/store.ts';
+import {PUT} from '../app/api/portfolio/route.ts';
+import {apiError} from '../lib/bullion/http.ts';
+const write=(raw:string)=>PUT(new Request('http://localhost/api/portfolio',{method:'PUT',body:raw}));
+
+export async function race(id:string){
+ const flags=await Promise.all([bar,coin].map(h=>savePortfolio(id,{...book,holdings:[h]},0)));
+ const row=await readPortfolio(id);return [flags.filter(Boolean).length,row.revision,row.portfolio.holdings.length];
+}
+observe("Prove one winner when two tabs create the first revision", [await race('initial')], [[1, 1, 1]]);
