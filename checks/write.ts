@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {GET,PUT} from '../app/api/portfolio/route';
+import {readPortfolio} from '../lib/bullion/store';
+import {lot} from '../examples/lot';
+const put = (revision:number,origin='http://localhost',portfolio=lot) => PUT(new Request('http://localhost/api/portfolio',{method:'PUT',headers:{origin},body:JSON.stringify({revision,portfolio})}));
+assert.equal((await put(0,'https://example.invalid')).status,403);
+assert.equal((await put(0,undefined,{} as any)).status,400);
+assert.equal((await put(0)).status,200);
+assert.equal((await put(0)).status,409);
+assert.equal((await put(1)).status,200);
+assert.equal((await put(1)).status,409);
+assert.equal((await (await GET()).json()).revision,2);
+assert.equal((await readPortfolio('other')).revision,0);

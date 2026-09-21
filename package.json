@@ -1,0 +1,28 @@
+{
+  "name": "bullion-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.9"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "scheduler": "0.27.0",
+    "esbuild": "0.28.0",
+    "lucide-react": "1.31.0",
+    "drizzle-orm": "0.45.2"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "csstype": "3.2.3",
+    "undici-types": "6.21.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check": "node build.mjs"
+  }
+}
