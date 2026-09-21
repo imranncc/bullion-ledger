@@ -21,3 +21,9 @@ export function gateOrder(p:Portfolio){
  return [p,{...p,holdings:[]},{...p,rules:{...p.rules,enabled:false}}].map(x=>evaluate(x,stale,stamp).reason);
 }
 observe("Explain the first blocking rule as settings change", [gateOrder(book)], [["stale-quote", "empty", "disabled"]]);
+
+export function cutoff(minimumTradeCad:number){
+ const p={...book,rules:{...book.rules,minimumTradeCad}};
+ return evaluate(p,prices,stamp).reason;
+}
+observe("Compare a minimum against unrounded exchange value", [[299.99,300,300.01].map(cutoff)], [["review", "review", "below-minimum"]]);
