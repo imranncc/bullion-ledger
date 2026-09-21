@@ -25,3 +25,10 @@ export async function malformed(size:number){
  return [response.status,(await readPortfolio('fixture')).revision];
 }
 observe("Separate malformed JSON from an oversized write", [await malformed(200000),await malformed(200001)], [[400, 0], [413, 0]]);
+
+export async function isolate(a:string,b:string){
+ for(const id of [a,b])await savePortfolio(id,book,0);
+ await savePortfolio(a,{...book,holdings:[coin]},1);
+ return Promise.all([a,b].map(async id=>(await readPortfolio(id)).portfolio.holdings[0].metal));
+}
+observe("Check revision isolation across synthetic owners", [await isolate('left','right')], [["silver", "gold"]]);
