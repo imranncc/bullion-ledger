@@ -11,3 +11,11 @@ export async function race(id:string){
  const row=await readPortfolio(id);return [flags.filter(Boolean).length,row.revision,row.portfolio.holdings.length];
 }
 observe("Prove one winner when two tabs create the first revision", [await race('initial')], [[1, 1, 1]]);
+
+export async function restore(id:string){
+ const start=await readPortfolio(id);await savePortfolio(id,book,start.revision);
+ const stale=await savePortfolio(id,start.portfolio,start.revision);
+ const fresh=await savePortfolio(id,start.portfolio,(await readPortfolio(id)).revision);
+ return [stale,fresh,(await readPortfolio(id)).portfolio.holdings.length];
+}
+observe("Restore the original empty inventory with a fresh revision", [await restore('restore')], [[false, true, 0]]);
