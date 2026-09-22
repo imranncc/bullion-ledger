@@ -36,3 +36,44 @@ export async function getMarket(force=false, load=fetchQuote) {
     return {quote:cached,stale:true,error:'Prices could not be refreshed. Alerts are paused until a fresh pair is available.'};
   }
 }
+export async function readCheck() {
+  const [row]=await getDb().select().from(monitorState).where(eq(monitorState.id,'latest')).limit(1);
+  return row ? {...JSON.parse(row.payload),pendingAlerts:await readPendingAlerts()} : null;
+}
+async function recordCheck<T>(result:T):Promise<T>{
+ await getDb().insert(monitorState).values({id:'latest',payload:JSON.stringify(result)}).onConflictDoUpdate({target:monitorState.id,set:{payload:JSON.stringify(result)}});
+ return result;
+}
+export async function runCheck(marketReader:()=>Promise<{quote:Quote|null,stale:boolean,error?:string}>=getMarket) {
+  const market=await marketReader();
+  if(!market.quote || market.stale) return recordCheck({checkedAt:clock().toISOString(),status:'feed_unavailable',newAlerts:[],pendingAlerts:await readPendingAlerts(),error:market.error});
+  const db=getDb(), rows=await db.select().from(portfolios), newAlerts=[];
+  const now=clock();
+  for(const row of rows) {
+    const result=evaluate(JSON.parse(row.payload) as Portfolio,market.quote,now);
+    if(!result.eligible) continue;
+    const id=`${row.userId}:${result.monthKey}`;
+    const inserted=await db.insert(alerts).values({id,userId:row.userId,createdAt:now.toISOString(),title:result.title,body:result.body,read:false}).onConflictDoNothing().returning();
+    if(inserted.length) newAlerts.push({id,title:result.title,body:result.body});
+  }
+  return recordCheck({checkedAt:now.toISOString(),status:'ok',portfoliosChecked:rows.length,newAlerts,pendingAlerts:await readPendingAlerts()});
+}
+// Creation and delivery are separate: a lost check response must not lose an alert.
+export async function readPendingAlerts() {
+  return getDb().select({id:alerts.id,title:alerts.title,body:alerts.body,createdAt:alerts.createdAt})
+    .from(alerts).leftJoin(deliveries,eq(alerts.id,deliveries.alertId))
+    .where(isNull(deliveries.alertId)).orderBy(asc(alerts.createdAt));
+}
+export async function acknowledgeAlerts(ids:string[]) {
+  if(ids.length===0) return [];
+  const db=getDb();
+  // Unknown IDs cannot pre-acknowledge alerts that might be created in the future.
+  const existing=await db.select({id:alerts.id}).from(alerts).where(inArray(alerts.id,ids));
+  if(existing.length===0) return [];
+  const deliveredAt=clock().toISOString();
+  await db.insert(deliveries).values(existing.map(({id})=>({alertId:id,deliveredAt}))).onConflictDoNothing();
+  return existing.map(({id})=>id);
+}
+export async function markRead(userId:string,id:string) {
+  await getDb().update(alerts).set({read:true}).where(and(eq(alerts.id,id),eq(alerts.userId,userId)));
+}
