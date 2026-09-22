@@ -21,3 +21,9 @@ export function currencyState(left:string,right:string){
  return left==='CAD'?'ledger':left==='USD'?'research':'unsupported';
 }
 observe("Expose mixed currencies before computing a ratio", [currencyState('CAD','USD'),currencyState('USD','USD'),currencyState('CAD','CAD')], ["mixed", "research", "ledger"]);
+
+export async function delays(minutes:number){
+ const pair=await fetchQuote(new Date(stamp),async s=>Response.json({...response(s),updatedAt:new Date(Date.parse(stamp)-(s==='XAG'?minutes*60000:0)).toISOString()}));
+ return [pair.goldAt===pair.fetchedAt,Date.parse(pair.fetchedAt)-Date.parse(pair.silverAt)];
+}
+observe("Preserve observation times when a fetch completes later", [await delays(10),await delays(0)], [[true, 600000], [true, 0]]);
