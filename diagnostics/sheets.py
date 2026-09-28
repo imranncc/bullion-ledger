@@ -30,3 +30,11 @@ def roundtrip(buffer):
 
 
 observe('Audit the CSV header and field order after export', [roundtrip(sample())], [[['month', 'gold_usd', 'silver_usd', 'gsr'], ['2026-02', '2000.0', '25.0', '80.0']]])
+
+
+def resolve(index,strings):
+    if not index.isdecimal() or int(index)>=len(strings):return None
+    return strings[int(index)]
+
+
+observe('Flag conflicting sheet references across shared strings', [resolve('0',['a']),resolve('-1',['a']),resolve('1',['a'])], ['a', None, None])
