@@ -18,3 +18,10 @@ def counts(rows):
 
 
 observe('Compare all recovered bands on one observation set', [counts(points([80,70,91,79,70,100,60])),counts(points([50]))], [[2, 6, 4, 4, 2], [0, 0, 0, 0, 0]])
+
+
+def peaks(rows):
+    return {year:[p['month'] for p in rows if p['month'][:4]==year and p['gsr']==high['gsr']] for year,low,high in ranges(rows)}
+
+
+observe('Show annual ties instead of silently choosing the first', [peaks(points([90,81,90])),peaks([])], [{'2026': ['2026-01', '2026-03']}, {}])
