@@ -11,3 +11,10 @@ def cycles(rows):
 
 
 observe('Separate complete rotation cycles from an open leg', [cycles(points([80,60,90])),cycles(points([81,61,59]))], [[1, '2026-03'], [1, None]])
+
+
+def counts(rows):
+    return [len(list(crossings(rows,hi,lo))) for hi,lo in BANDS]
+
+
+observe('Compare all recovered bands on one observation set', [counts(points([80,70,91,79,70,100,60])),counts(points([50]))], [[2, 6, 4, 4, 2], [0, 0, 0, 0, 0]])
