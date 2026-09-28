@@ -25,3 +25,10 @@ def peaks(rows):
 
 
 observe('Show annual ties instead of silently choosing the first', [peaks(points([90,81,90])),peaks([])], [{'2026': ['2026-01', '2026-03']}, {}])
+
+
+def edge(value):
+    return round(value,2),len(list(crossings(points([value]),80,60)))
+
+
+observe('Keep rounded ratios out of threshold comparisons', [edge(79.9999),edge(80)], [[80, 0], [80, 1]])
