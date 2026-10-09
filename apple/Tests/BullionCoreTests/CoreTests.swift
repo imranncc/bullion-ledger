@@ -1,0 +1,95 @@
+#if canImport(XCTest)
+import XCTest
+#else
+import Foundation
+#endif
+@testable import BullionCore
+
+final class CoreTests: XCTestCase {
+    let now = ISO8601DateFormatter().date(from: "2026-11-11T16:00:00Z")!
+    func quote(_ now: Date? = nil) -> MarketQuote {
+        let date = now ?? self.now
+        return MarketQuote(goldCAD: 4000, silverCAD: 50, goldAt: date, silverAt: date, fetchedAt: date, source: "TEST ONLY")
+    }
+    func holding(_ metal: Metal = .gold, count: Int = 10) -> Holding {
+        var h = Holding(); h.name = "TEST ONLY"; h.metal = metal; h.quantity = count; h.purity = 1; return h
+    }
+    func request(_ h: Holding) -> SwapRequest {
+        var r = SwapRequest(holdingID: h.id); r.sellBidCAD = 3900; r.buyAskCAD = 55; r.buyAvailableUnits = 100; r.quotedAt = now; r.sellCostCAD = 10; r.buyCostCAD = 20; return r
+    }
+    func store() -> LedgerStore { LedgerStore(url: FileManager.default.temporaryDirectory.appendingPathComponent("bullion-tests-\(UUID())/ledger.json")) }
+
+
+
+
+
+
+
+
+
+
+    func testGramsPurityAndQuantity() throws {
+        var h = holding(); h.weight = 31.1034768; h.unit = .grams; h.purity = 0.9999; h.quantity = 2
+        try h.validate(); XCTAssertEqual(h.fineOunces, 1.9998, accuracy: 0.00000001)
+    }
+    func testInvalidHoldings() {
+        var h = holding(); h.quantity = 0; XCTAssertThrowsError(try h.validate())
+        h.quantity = 1; h.purity = 1.1; XCTAssertThrowsError(try h.validate())
+        h.purity = 1; h.weight = .nan; XCTAssertThrowsError(try h.validate())
+        h.weight = 1; h.costCAD = -1; XCTAssertThrowsError(try h.validate())
+        h.costCAD = nil; h.observedBidCAD = 50; XCTAssertThrowsError(try h.validate())
+    }
+    func testKnownCostOnlyAndEmptyPortfolio() {
+        var gold = holding(count: 1); gold.costCAD = 3000
+        let v = Valuation(holdings: [gold, holding(.silver, count: 10)], quote: quote())
+        XCTAssertEqual(v.totalCAD, 4500); XCTAssertEqual(v.knownCostGainCAD, 1000); XCTAssertEqual(v.costCoverageCount, 1)
+        XCTAssertNil(Valuation(holdings: [], quote: quote()).silverFraction)
+    }
+
+
+
+
+
+
+
+
+
+    func sampleLedger() -> Ledger {
+        var s = Ledger(); let h = holding(); s.holdings = [h]; s.quote = quote(); s.swap = request(h); s.rules.enabled = true; return s
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+struct FailingProvider: QuoteProvider {
+    func fetch(now: Date) async throws -> MarketQuote { throw LedgerError.invalid("TEST network unavailable") }
+}
+actor CountingProvider: QuoteProvider {
+    var calls = 0
+    func fetch(now: Date) async throws -> MarketQuote {
+        calls += 1
+        return MarketQuote(goldCAD: 4000, silverCAD: 50, goldAt: now, silverAt: now, fetchedAt: now, source: "TEST ONLY")
+    }
+}
+final class MonitorTests: XCTestCase, @unchecked Sendable {
+    func store() -> LedgerStore { LedgerStore(url: FileManager.default.temporaryDirectory.appendingPathComponent("bullion-monitor-tests-\(UUID())/ledger.json")) }
+
+
+
+
+
+}
