@@ -264,10 +264,29 @@ final class CoreTests: XCTestCase {
         XCTAssertThrowsError(try RatioRule(upper: -1).validate())
     }
 
-
-
-
-
+    func testMonthlyDedupAndCooldown() {
+        var s = sampleLedger(); Monitor.review(&s, now: now); Monitor.review(&s, now: now)
+        XCTAssertEqual(s.events.count, 1); XCTAssertEqual(s.outbox.count, 1); XCTAssertEqual(s.events.first?.kind, "review opportunity")
+        let nextMonth = now.addingTimeInterval(21 * 86_400); s.quote = quote(nextMonth); s.swap?.quotedAt = nextMonth
+        Monitor.review(&s, now: nextMonth); XCTAssertEqual(s.outbox.count, 1)
+        let later = now.addingTimeInterval(30 * 86_400); s.quote = quote(later); s.swap?.quotedAt = later
+        Monitor.review(&s, now: later); XCTAssertEqual(s.outbox.count, 2)
+    }
+    func testReviewDayAndNoFreshQuotes() {
+        var s = sampleLedger(); s.rules.reviewDay = 12; Monitor.review(&s, now: now); XCTAssertTrue(s.events.isEmpty)
+        s.rules.reviewDay = 1; s.quoteError = "offline"; Monitor.review(&s, now: now); XCTAssertTrue(s.events.isEmpty)
+        s.quoteError = nil; s.quote = quote(now.addingTimeInterval(-90_000)); Monitor.review(&s, now: now); XCTAssertTrue(s.events.isEmpty)
+    }
+    func testDriftRequiresExecutableOfferAndCanRecoverSameMonth() {
+        var s = sampleLedger(); let saved = s.swap; s.swap = nil
+        Monitor.review(&s, now: now); XCTAssertEqual(s.events.count, 1); XCTAssertTrue(s.outbox.isEmpty)
+        s.swap = saved; Monitor.review(&s, now: now); XCTAssertEqual(s.events.count, 2); XCTAssertEqual(s.outbox.count, 1)
+    }
+    func testRuleValidationAndOvershoot() {
+        var s = sampleLedger(); s.rules.lowerSilver = 0.2; XCTAssertThrowsError(try s.validate())
+        s = sampleLedger(); s.swap?.sellUnits = 9; s.swap?.buyAvailableUnits = 1000
+        XCTAssertFalse(AllocationBandStrategy().evaluate(ledger: s, now: now).opportunity)
+    }
 
 
 
