@@ -191,12 +191,78 @@ final class CoreTests: XCTestCase {
     func sampleLedger() -> Ledger {
         var s = Ledger(); let h = holding(); s.holdings = [h]; s.quote = quote(); s.swap = request(h); s.rules.enabled = true; return s
     }
+    func testDisabledAndEmptyNoSignals() {
+        var s = sampleLedger(); s.rules.enabled = false; Monitor.review(&s, now: now); XCTAssertTrue(s.events.isEmpty)
+        s.rules.enabled = true; s.holdings = []; Monitor.review(&s, now: now); XCTAssertTrue(s.outbox.isEmpty)
+    }
+    func testLegacyLedgerWithNoAlertFieldsAndNoQuoteOffer() throws {
+        let legacy = #"{"schemaVersion":1,"holdings":[],"rules":{"enabled":true,"targetSilver":0.1,"lowerSilver":0.075,"upperSilver":0.125,"minimumTradeCAD":250,"reviewDay":1,"cooldownDays":28},"events":[],"outbox":[],"quoteHistory":[]}"#
+        var s = try LedgerStore.decode(Data(legacy.utf8))
+        XCTAssertNil(s.rules.ratioRule)
+        XCTAssertNil(s.rules.notifyDrift)
+        s.holdings = [holding()]
+        s.quote = quote()
+        Monitor.review(&s, now: now)
+        XCTAssertTrue(s.outbox.isEmpty)
+        s.rules.notifyDrift = true
+        Monitor.review(&s, now: now)
+        Monitor.review(&s, now: now)
+        XCTAssertEqual(s.outbox.count, 1)
+        XCTAssertEqual(s.events.last?.kind, "allocation drift")
+        s.swap = request(s.holdings[0])
+        Monitor.review(&s, now: now)
+        XCTAssertEqual(s.events.last?.kind, "review opportunity")
+        XCTAssertEqual(s.outbox.count, 2)
+    }
 
+    func testCrossingsUseDistinctFreshSamplesHysteresisAndNewConfigBaseline() throws {
+        var s = Ledger()
+        s.rules.enabled = true
+        s.rules.reviewDay = 28
+        s.rules.ratioRule = RatioRule(lower: 60, upper: 80, resetDistance: 2)
+        func sample(_ sec: Int, _ ratio: Double, stale: Bool = false) {
+            let at = now.addingTimeInterval(Double(sec))
+            s.quote = MarketQuote(goldCAD: ratio * 50, silverCAD: 50, goldAt: at, silverAt: at, fetchedAt: at)
+            Monitor.review(&s, now: stale ? at.addingTimeInterval(90_000) : at)
+        }
+        sample(0, 81)   // first observation creates baseline, already above
+        sample(1, 79)
+        sample(2, 80)
+        XCTAssertTrue(s.outbox.isEmpty)
+        sample(3, 78)
+        sample(4, 80, stale: true)
+        XCTAssertTrue(s.outbox.isEmpty)
+        sample(5, 80)
+        sample(5, 80)
+        sample(6, 79.9)
+        sample(7, 80.1)
+        XCTAssertEqual(s.outbox.count, 1)
+        sample(8, 59)
+        XCTAssertEqual(s.outbox.count, 2)
+        sample(9, 61)
+        sample(10, 59)
+        XCTAssertEqual(s.outbox.count, 2)
+        sample(11, 62)
+        sample(12, 60)
+        XCTAssertEqual(s.outbox.count, 3)
+        XCTAssertTrue(s.events.allSatisfy { $0.kind == "ratio crossing" })
+        s = try LedgerStore.decode(LedgerStore.encode(s))
+        sample(13, 59)
+        XCTAssertEqual(s.outbox.count, 3)
+        s.rules.ratioRule = RatioRule(upper: 50, resetDistance: 1)
+        sample(14, 59)
+        XCTAssertEqual(s.outbox.count, 3)
+        s.rules.enabled = false
+        s.rules.enabled = true
+        sample(15, 60)
+        XCTAssertEqual(s.outbox.count, 3)
+    }
 
-
-
-
-
+    func testRatioRuleRequiresUsableUserThresholds() {
+        XCTAssertThrowsError(try RatioRule().validate())
+        XCTAssertThrowsError(try RatioRule(lower: 79, upper: 80, resetDistance: 2).validate())
+        XCTAssertThrowsError(try RatioRule(upper: -1).validate())
+    }
 
 
 
