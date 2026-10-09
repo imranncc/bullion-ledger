@@ -26,3 +26,11 @@ def lower(price):
 
 
 observe('Exercise the lower reset boundary with exact weights', [lower(27),lower(28)], [[['2026-02', 7.5]], []])
+
+
+def reversals(prices):
+    rows=[dict(month=f'2026-{i:02}',gold_usd=2000,silver_usd=p) for i,p in enumerate(prices,1)]
+    return [m for m,value in events(rows,7.5,12.5)]
+
+
+observe('Track a second breach after the reset basis changes', [reversals([20,40,20]),reversals([20,40,40])], [['2026-02', '2026-03'], ['2026-02']])
