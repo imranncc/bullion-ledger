@@ -18,3 +18,11 @@ def drift(start,end):
 
 
 observe('Distinguish percentage drift from relative drift', [drift(10,12),drift(0,10)], [{'points': 2, 'relative': 20}, {'points': 10, 'relative': None}])
+
+
+def lower(price):
+    rows=[dict(month=m,gold_usd=2000,silver_usd=p) for m,p in [('2026-01',37),('2026-02',price)]]
+    return list(events(rows,7.5,12.5))
+
+
+observe('Exercise the lower reset boundary with exact weights', [lower(27),lower(28)], [[['2026-02', 7.5]], []])
