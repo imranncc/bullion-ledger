@@ -159,10 +159,35 @@ final class CoreTests: XCTestCase {
         XCTAssertThrowsError(try GoldAPIProvider.decode(Data("{}".utf8), metal: .gold, now: now))
         XCTAssertThrowsError(try GoldAPIProvider.decode(Data(String(decoding: valid, as: UTF8.self).replacingOccurrences(of: "4000", with: "-1").utf8), metal: .gold, now: now))
     }
-
-
-
-
+    func testSwapCostsDenominationsAndResidual() throws {
+        let h = holding(); let r = request(h)
+        let result = try SwapPlanner.calculate(r, holdings: [h], quote: quote(), minimumCAD: 250, now: now)
+        XCTAssertEqual(result.boughtUnits, 70); XCTAssertEqual(result.feesCAD, 30)
+        XCTAssertEqual(result.purchaseCAD, 3850); XCTAssertEqual(result.residualCAD, 20)
+        XCTAssertEqual(result.remainingSellUnits, 9); XCTAssertEqual(result.postGoldOunces, 9)
+        XCTAssertEqual(result.postSilverOunces, 70); XCTAssertEqual(result.spotValueChangeIncludingCashCAD, -480)
+    }
+    func testNoOversellOrUnaffordablePiece() {
+        let h = holding(count: 1); var r = request(h); r.sellUnits = 2
+        XCTAssertThrowsError(try SwapPlanner.calculate(r, holdings: [h], quote: quote(), minimumCAD: 250, now: now))
+        r.sellUnits = 1; r.buyFineOuncesPerUnit = 100
+        XCTAssertThrowsError(try SwapPlanner.calculate(r, holdings: [h], quote: quote(), minimumCAD: 250, now: now))
+        r.buyFineOuncesPerUnit = 1; r.buyAvailableUnits = 1
+        XCTAssertThrowsError(try SwapPlanner.calculate(r, holdings: [h], quote: quote(), minimumCAD: 250, now: now))
+    }
+    func testReverseSwapAndAvailability() throws {
+        let h = holding(.silver, count: 100); var r = request(h)
+        r.sellUnits = 100; r.sellBidCAD = 49; r.buyAskCAD = 4100; r.buyAvailableUnits = 1
+        let result = try SwapPlanner.calculate(r, holdings: [h], quote: quote(), minimumCAD: 250, now: now)
+        XCTAssertEqual(result.boughtUnits, 1); XCTAssertEqual(result.postGoldOunces, 1); XCTAssertEqual(result.postSilverOunces, 0)
+        XCTAssertEqual(result.residualCAD, 770)
+    }
+    func testStalePrivateQuoteAndFees() {
+        let h = holding(); var r = request(h); r.quotedAt = now.addingTimeInterval(-86_401)
+        XCTAssertThrowsError(try SwapPlanner.calculate(r, holdings: [h], quote: quote(), minimumCAD: 250, now: now))
+        r.quotedAt = now; r.buyCostCAD = -1
+        XCTAssertThrowsError(try r.validate())
+    }
     func sampleLedger() -> Ledger {
         var s = Ledger(); let h = holding(); s.holdings = [h]; s.quote = quote(); s.swap = request(h); s.rules.enabled = true; return s
     }
