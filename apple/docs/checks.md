@@ -14,3 +14,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Separate review day, cooldown and executable opportunities](cases/008.md)
 - [Preserve corruption evidence while restoring the prior state](cases/009.md)
 - [Reject invalid imports and unsafe export destinations](cases/010.md)
+- [Test refresh throttling and simulated delivery offline](cases/011.md)
