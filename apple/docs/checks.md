@@ -35,3 +35,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Physical intake
 
 - [Introduce offline review fixtures and reject blank lot labels](cases/019.md)
+- [Enforce the label limit on composed characters](cases/020.md)
