@@ -62,11 +62,42 @@ final class DecisionMonitorTests: XCTestCase {
         XCTAssertEqual(review(state, plan: PurchaseAssumptions(budgetCAD: 1, feeCAD: 2)).action, .hold)
     }
 
+    func testExecutableRatioAndReverseBreakEvenForBothDirections() throws {
+        var state = ledger(gold: 100, silver: 1000)
+        state.rules.ratioRule = RatioRule(upper: 99)
+        state.swap = offer(state.holdings[0], bid: 100, ask: 1, available: 100)
+        state.swap?.sellCostCAD = 1
+        let intoSilver = review(state, plan: PurchaseAssumptions(returnCostPercent: 2))
+        XCTAssertEqual(intoSilver.action, .swap)
+        XCTAssertEqual(try XCTUnwrap(intoSilver.offerRatio), 99, accuracy: 0.00001)
+        XCTAssertEqual(try XCTUnwrap(intoSilver.returnBreakEven), 97.02, accuracy: 0.00001)
+        XCTAssertTrue(intoSilver.returnBuysGold)
+        state.rules.ratioRule = RatioRule(lower: 101)
+        state.swap = offer(state.holdings[1], sellUnits: 100, bid: 1, ask: 100, available: 1)
+        let intoGold = review(state, plan: PurchaseAssumptions(returnCostPercent: 2))
+        XCTAssertEqual(intoGold.action, .swap)
+        XCTAssertFalse(intoGold.returnBuysGold)
+        XCTAssertEqual(try XCTUnwrap(intoGold.returnBreakEven), 100 / 0.98, accuracy: 0.00001)
+    }
 
+    func testFeeAdjustedRatioAndOvershootingTheBandPreventSwap() {
+        var state = ledger(gold: 100, silver: 1000)
+        state.rules.ratioRule = RatioRule(upper: 100)
+        state.swap = offer(state.holdings[0], bid: 99.8, ask: 1, available: 100)
+        XCTAssertEqual(review(state).action, .hold)
+        state.swap = offer(state.holdings[0], sellUnits: 10, bid: 100, ask: 1, available: 1000)
+        XCTAssertEqual(review(state).action, .hold)
+    }
 
-
-
-
+    func testStaleOffersAndLossLimitCannotTriggerSwap() {
+        var state = ledger(gold: 100, silver: 100)
+        state.swap = offer(state.holdings[0], bid: 80, ask: 1, available: 80)
+        XCTAssertEqual(review(state).action, .hold)
+        let highLimit = PurchaseAssumptions(maximumSwapCostPercent: 25)
+        XCTAssertEqual(review(state, plan: highLimit).action, .swap)
+        state.swap?.quotedAt = now.addingTimeInterval(-90_000)
+        XCTAssertEqual(review(state, plan: highLimit).action, .hold)
+    }
 
 
 
