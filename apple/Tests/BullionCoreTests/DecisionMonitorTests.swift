@@ -99,9 +99,52 @@ final class DecisionMonitorTests: XCTestCase {
         XCTAssertEqual(review(state, plan: highLimit).action, .hold)
     }
 
+    func testDeviceCheckUsesInjectedAssumptionsAndLeavesDriftInformational() async throws {
+        let suite = "bullion-monitor-fixture-" + UUID().uuidString
+        
+        
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let store = LedgerStore(url: folder.appendingPathComponent("ledger.json"))
+        var state = ledger(gold: 100, silver: 100)
+        state.lastFetchAttempt = now
+        state.rules.enabled = true
+        state.rules.notifyDrift = true
+        state.swap = offer(state.holdings[0], bid: 80, ask: 1, available: 80)
+        try store.transaction { $0 = state }
 
+        let initial = DecisionReviewStrategy(assumptions: PurchaseAssumptions())
+        let held = try await Monitor.check(store: store, now: now, force: true, strategy: initial)
+        XCTAssertEqual(held.events.map(\.kind), ["allocation drift"])
+        XCTAssertFalse(initial.evaluate(ledger: held, now: now).opportunity)
 
+        
+        let withCash = DecisionReviewStrategy(assumptions: PurchaseAssumptions(budgetCAD: 200))
+        let saved = try await Monitor.check(store: store, now: now, force: true, strategy: withCash)
+        XCTAssertEqual(saved.events.last?.kind, "review opportunity")
+        XCTAssertTrue(saved.events.last?.message.contains("Review a silver purchase") == true)
+        XCTAssertEqual(saved.outbox.count, 2)
+        let repeatCheck = try await Monitor.check(store: store, now: now, force: true, strategy: withCash)
+        XCTAssertEqual(repeatCheck.outbox.count, 2)
+    }
 
+    func testScenarioTreatsStaleSupplementalPricesAsMissing() throws {
+        var quote = try XCTUnwrap(ledger(gold: 1, silver: 0).quote)
+        quote.platinumCAD = 400
+        quote.platinumAt = now.addingTimeInterval(-90_000)
+        quote.copperCAD = 2
+        quote.copperAt = now
+        let prices = DecisionMonitor.scenarioPrices(quote, at: now)
+        XCTAssertNil(prices[.platinum])
+        XCTAssertEqual(prices[.copper], 2)
+        XCTAssertEqual(prices[.gold], 100)
+    }
 
-
+    func testPortfolioScenariosRequireEveryHeldMetalAndUseItsFineContent() throws {
+        let lots = [holding(.platinum, pieces: 2), holding(.copper, pieces: 10)]
+        XCTAssertNil(DecisionMonitor.scenario(holdings: lots, pricesCAD: [.platinum: 300], moves: [:]))
+        let result = try XCTUnwrap(DecisionMonitor.scenario(holdings: lots, pricesCAD: [.platinum: 300, .copper: 2], moves: [.platinum: 0.1, .copper: -0.5]))
+        XCTAssertEqual(result.baseline, 620, accuracy: 0.0001)
+        XCTAssertEqual(result.projected, 670, accuracy: 0.0001)
+    }
 }
