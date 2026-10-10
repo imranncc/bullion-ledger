@@ -30,3 +30,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## MarketExplorer
 
 - [Decode elapsed closes and match copper to dated FX](cases/017.md)
+- [Reject malformed monthly workbooks before decoding prices](cases/018.md)
