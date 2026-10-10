@@ -31,3 +31,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 
 - [Decode elapsed closes and match copper to dated FX](cases/017.md)
 - [Reject malformed monthly workbooks before decoding prices](cases/018.md)
+
+## Physical intake
+
+- [Introduce offline review fixtures and reject blank lot labels](cases/019.md)
