@@ -14,4 +14,8 @@ final class PhysicalIntakeTests: ExampleTests {
         h.quantity = 1000001
         XCTAssertTrue(!valid(h))
     }
+    func testRejectAnInfiniteGrossMassBeforeValuation() {
+        h.weight = .infinity
+        XCTAssertTrue(!valid(h))
+    }
 }

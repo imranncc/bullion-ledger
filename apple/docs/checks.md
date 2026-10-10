@@ -37,3 +37,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Introduce offline review fixtures and reject blank lot labels](cases/019.md)
 - [Enforce the label limit on composed characters](cases/020.md)
 - [Prevent unbounded piece multiplication](cases/021.md)
+- [Reject an infinite gross mass before valuation](cases/022.md)
