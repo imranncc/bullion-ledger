@@ -10,4 +10,8 @@ final class PhysicalIntakeTests: ExampleTests {
         h.name = String(repeating:"é",count:201)
         XCTAssertTrue(!valid(h))
     }
+    func testPreventUnboundedPieceMultiplication() {
+        h.quantity = 1000001
+        XCTAssertTrue(!valid(h))
+    }
 }
