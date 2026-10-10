@@ -15,3 +15,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Preserve corruption evidence while restoring the prior state](cases/009.md)
 - [Reject invalid imports and unsafe export destinations](cases/010.md)
 - [Test refresh throttling and simulated delivery offline](cases/011.md)
+
+## ProductCatalog
+
+- [Migrate older lots without copying private purchase fields](cases/012.md)
