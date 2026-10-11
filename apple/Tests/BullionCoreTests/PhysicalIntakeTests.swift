@@ -18,4 +18,8 @@ final class PhysicalIntakeTests: ExampleTests {
         h.weight = .infinity
         XCTAssertTrue(!valid(h))
     }
+    func testKeepUnknownPurityDistinctFromAZeroYield() {
+        h.purity = 0
+        XCTAssertTrue(!valid(h))
+    }
 }
