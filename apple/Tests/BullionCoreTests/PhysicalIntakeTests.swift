@@ -22,4 +22,8 @@ final class PhysicalIntakeTests: ExampleTests {
         h.purity = 0
         XCTAssertTrue(!valid(h))
     }
+    func testPreventAFineFractionAboveOne() {
+        h.purity = 1.01
+        XCTAssertTrue(!valid(h))
+    }
 }
