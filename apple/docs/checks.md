@@ -52,3 +52,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Convert a pound before valuing copper](cases/031.md)
 - [Avoid a second purity haircut on fine weights](cases/032.md)
 - [Treat an absent fine flag as gross weight](cases/033.md)
+- [Keep platinum outside the strategy denominator](cases/034.md)

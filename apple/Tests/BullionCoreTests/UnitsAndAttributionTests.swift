@@ -25,4 +25,10 @@ final class UnitsAndAttributionTests: ExampleTests {
         h.purity = 0.75
         XCTAssertTrue(h.fineOunces == 0.75)
     }
+    func testKeepPlatinumOutsideTheStrategyDenominator() {
+        q.platinumCAD = 3000
+        q.platinumAt = now
+        h.metal = .platinum
+        XCTAssertTrue(value([h,Sample.lot(.silver)],q).silverFraction == 1)
+    }
 }
