@@ -17,4 +17,9 @@ final class RewardReconciliationTests: ExampleTests {
         h.costCAD = 100
         XCTAssertTrue(h.netCostCAD == 100)
     }
+    func testRoundHalfACentInDecimalArithmetic() {
+        h.rewardPolicy = .costcoExecutive
+        h.costCAD = 0.25
+        XCTAssertTrue(h.rewardCAD == 0.01)
+    }
 }
