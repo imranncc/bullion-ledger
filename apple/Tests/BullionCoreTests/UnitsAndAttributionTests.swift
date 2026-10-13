@@ -7,4 +7,8 @@ final class UnitsAndAttributionTests: ExampleTests {
         h.weight = 1
         XCTAssertTrue(abs(h.fineOunces - 2000 / 31.1034768) < 0.00001)
     }
+    func testDistinguishOrdinaryOuncesFromTroyOunces() {
+        h.unit = .ounces
+        XCTAssertTrue(abs(h.fineOunces - 0.91145833) < 0.00001)
+    }
 }

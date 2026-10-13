@@ -48,3 +48,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Units and attribution
 
 - [Reconcile one kilogram against its gram equivalent](cases/029.md)
+- [Distinguish ordinary ounces from troy ounces](cases/030.md)
