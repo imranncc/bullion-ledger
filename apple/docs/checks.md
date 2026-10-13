@@ -55,3 +55,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Keep platinum outside the strategy denominator](cases/034.md)
 - [Keep all-copper allocation undefined](cases/035.md)
 - [Distinguish an empty position from a missing quote](cases/036.md)
+- [Exclude unknown basis from comparable gains](cases/037.md)
