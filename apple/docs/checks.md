@@ -43,3 +43,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Require a timestamp for a private ask](cases/025.md)
 - [Validate the bid independently of a usable ask](cases/026.md)
 - [Reject an invalid acquisition clock](cases/027.md)
+- [Bound pasted notes before serialization](cases/028.md)

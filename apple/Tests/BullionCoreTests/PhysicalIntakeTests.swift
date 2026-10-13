@@ -40,4 +40,8 @@ final class PhysicalIntakeTests: ExampleTests {
         h.acquiredAt = at(.infinity)
         XCTAssertTrue(!valid(h))
     }
+    func testBoundPastedNotesBeforeSerialization() {
+        h.notes = String(repeating:"x",count:10001)
+        XCTAssertTrue(!valid(h))
+    }
 }
