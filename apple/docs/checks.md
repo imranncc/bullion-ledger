@@ -44,3 +44,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Validate the bid independently of a usable ask](cases/026.md)
 - [Reject an invalid acquisition clock](cases/027.md)
 - [Bound pasted notes before serialization](cases/028.md)
+
+## Units and attribution
+
+- [Reconcile one kilogram against its gram equivalent](cases/029.md)
