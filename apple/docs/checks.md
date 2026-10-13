@@ -57,3 +57,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Distinguish an empty position from a missing quote](cases/036.md)
 - [Exclude unknown basis from comparable gains](cases/037.md)
 - [Treat an explicit zero cost as covered](cases/038.md)
+
+## Reward reconciliation
+
+- [Keep a missing receipt out of reward estimates](cases/039.md)
