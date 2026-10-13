@@ -37,4 +37,7 @@ final class UnitsAndAttributionTests: ExampleTests {
         h.metal = .copper
         XCTAssertTrue(value([h],q).silverFraction == nil)
     }
+    func testDistinguishAnEmptyPositionFromAMissingQuote() {
+        XCTAssertTrue(value([],q).pricedCAD(for:.silver) == 0 && value([],q).pricedCAD(for:.copper) == nil)
+    }
 }
