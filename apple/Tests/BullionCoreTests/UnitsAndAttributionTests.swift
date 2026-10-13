@@ -11,4 +11,9 @@ final class UnitsAndAttributionTests: ExampleTests {
         h.unit = .ounces
         XCTAssertTrue(abs(h.fineOunces - 0.91145833) < 0.00001)
     }
+    func testConvertAPoundBeforeValuingCopper() {
+        h.unit = .pounds
+        h.metal = .copper
+        XCTAssertTrue(abs(h.fineOunces - 14.58333333) < 0.00001)
+    }
 }
