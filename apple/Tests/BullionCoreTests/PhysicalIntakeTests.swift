@@ -36,4 +36,8 @@ final class PhysicalIntakeTests: ExampleTests {
         h.observedBidCAD = -1
         XCTAssertTrue(!valid(h))
     }
+    func testRejectAnInvalidAcquisitionClock() {
+        h.acquiredAt = at(.infinity)
+        XCTAssertTrue(!valid(h))
+    }
 }
