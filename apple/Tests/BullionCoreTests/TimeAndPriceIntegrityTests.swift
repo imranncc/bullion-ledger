@@ -11,4 +11,8 @@ final class TimeAndPriceIntegrityTests: ExampleTests {
         q.fetchedAt = at(-86401)
         XCTAssertTrue(!q.isFresh(at:now))
     }
+    func testPermitTheExactClockAllowance() {
+        q.goldAt = at(300)
+        XCTAssertTrue(q.isFresh(at:now))
+    }
 }
