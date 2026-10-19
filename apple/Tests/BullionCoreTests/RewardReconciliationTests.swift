@@ -45,4 +45,10 @@ final class RewardReconciliationTests: ExampleTests {
         h.confirmedRewardCAD = 1.234
         XCTAssertTrue(!valid(h))
     }
+    func testKeepAConfirmedCreditFromMakingCostNegative() {
+        h.rewardPolicy = .confirmedAmount
+        h.costCAD = 10
+        h.confirmedRewardCAD = 11
+        XCTAssertTrue(!valid(h))
+    }
 }
