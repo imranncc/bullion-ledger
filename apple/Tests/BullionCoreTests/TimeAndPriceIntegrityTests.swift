@@ -19,4 +19,8 @@ final class TimeAndPriceIntegrityTests: ExampleTests {
         q.silverAt = at(301)
         XCTAssertTrue(!q.isFresh(at:now))
     }
+    func testKeepTheOneHourPairBoundaryInclusive() {
+        q.goldAt = at(-3600)
+        XCTAssertTrue(q.isFresh(at:now))
+    }
 }
