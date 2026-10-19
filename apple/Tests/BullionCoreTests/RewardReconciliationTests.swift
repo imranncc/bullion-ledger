@@ -22,4 +22,10 @@ final class RewardReconciliationTests: ExampleTests {
         h.costCAD = 0.25
         XCTAssertTrue(h.rewardCAD == 0.01)
     }
+    func testAllowAFullyExcludedSubtotal() {
+        h.rewardPolicy = .costcoExecutive
+        h.costCAD = 200
+        h.eligibleSubtotalCAD = 0
+        XCTAssertTrue(valid(h) && h.netCostCAD == 200)
+    }
 }
