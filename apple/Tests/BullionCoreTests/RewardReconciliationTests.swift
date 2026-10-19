@@ -28,4 +28,9 @@ final class RewardReconciliationTests: ExampleTests {
         h.eligibleSubtotalCAD = 0
         XCTAssertTrue(valid(h) && h.netCostCAD == 200)
     }
+    func testStopARewardEstimateAboveTheModeledCap() {
+        h.rewardPolicy = .costcoExecutive
+        h.costCAD = 80000
+        XCTAssertTrue(h.rewardCAD == 1250)
+    }
 }

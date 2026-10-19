@@ -65,3 +65,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Honor an explicit opt-out over legacy notes](cases/041.md)
 - [Round half a cent in decimal arithmetic](cases/042.md)
 - [Allow a fully excluded subtotal](cases/043.md)
+- [Stop a reward estimate above the modeled cap](cases/044.md)
