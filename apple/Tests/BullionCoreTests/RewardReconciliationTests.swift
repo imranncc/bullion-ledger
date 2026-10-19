@@ -39,4 +39,10 @@ final class RewardReconciliationTests: ExampleTests {
         h.eligibleSubtotalCAD = 101
         XCTAssertTrue(!valid(h))
     }
+    func testRequireCentsForReconciledCredits() {
+        h.rewardPolicy = .confirmedAmount
+        h.costCAD = 100
+        h.confirmedRewardCAD = 1.234
+        XCTAssertTrue(!valid(h))
+    }
 }
