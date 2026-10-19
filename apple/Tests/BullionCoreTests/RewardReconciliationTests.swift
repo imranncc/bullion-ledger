@@ -51,4 +51,9 @@ final class RewardReconciliationTests: ExampleTests {
         h.confirmedRewardCAD = 11
         XCTAssertTrue(!valid(h))
     }
+    func testRejectCreditsLeftOverAfterAPolicyChange() {
+        h.costCAD = 100
+        h.confirmedRewardCAD = 1
+        XCTAssertTrue(!valid(h))
+    }
 }

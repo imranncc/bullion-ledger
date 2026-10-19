@@ -69,3 +69,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Disallow a subtotal greater than the lot cost](cases/045.md)
 - [Require cents for reconciled credits](cases/046.md)
 - [Keep a confirmed credit from making cost negative](cases/047.md)
+- [Reject credits left over after a policy change](cases/048.md)
