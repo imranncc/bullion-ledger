@@ -74,3 +74,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Time and price integrity
 
 - [Accept aligned observations at the inclusive age limit](cases/049.md)
+- [Reject a stale fetch with fresh metal timestamps](cases/050.md)
