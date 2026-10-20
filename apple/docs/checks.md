@@ -79,3 +79,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Reject a clock ahead of the allowed drift](cases/052.md)
 - [Keep the one-hour pair boundary inclusive](cases/053.md)
 - [Suspend a ratio across incompatible market hours](cases/054.md)
+- [Reject a platinum price without observation time](cases/055.md)

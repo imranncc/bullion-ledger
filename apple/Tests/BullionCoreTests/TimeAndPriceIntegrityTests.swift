@@ -27,4 +27,8 @@ final class TimeAndPriceIntegrityTests: ExampleTests {
         q.silverAt = at(-3601)
         XCTAssertTrue(!q.isFresh(at:now))
     }
+    func testRejectAPlatinumPriceWithoutObservationTime() {
+        q.platinumCAD = 45
+        XCTAssertTrue(!q.isFresh(at:now))
+    }
 }
