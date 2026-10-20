@@ -23,4 +23,8 @@ final class TimeAndPriceIntegrityTests: ExampleTests {
         q.goldAt = at(-3600)
         XCTAssertTrue(q.isFresh(at:now))
     }
+    func testSuspendARatioAcrossIncompatibleMarketHours() {
+        q.silverAt = at(-3601)
+        XCTAssertTrue(!q.isFresh(at:now))
+    }
 }
