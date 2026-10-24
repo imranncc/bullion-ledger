@@ -18,4 +18,10 @@ final class PrivateResaleTests: ExampleTests {
         h.observedAt = now
         XCTAssertTrue(resale(h,q).bidValueCAD == 50 && resale(h,q).comparableLots == 0)
     }
+    func testCompareABidAgainstItsOwnMetalClock() {
+        h.observedBidCAD = 2500
+        h.observedAt = now
+        q.goldAt = at(-90000)
+        XCTAssertTrue(resale(h,q).comparableLots == 0)
+    }
 }
