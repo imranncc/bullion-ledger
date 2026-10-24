@@ -31,4 +31,8 @@ final class TimeAndPriceIntegrityTests: ExampleTests {
         q.platinumCAD = 45
         XCTAssertTrue(!q.isFresh(at:now))
     }
+    func testRejectAnOrphanCopperTimestamp() {
+        q.copperAt = now
+        XCTAssertTrue(!q.isFresh(at:now))
+    }
 }
