@@ -7,4 +7,9 @@ final class PrivateResaleTests: ExampleTests {
         h.observedAt = now
         XCTAssertTrue(resale(h,q).coveredLots == 0)
     }
+    func testCountExpiredBidsSeparatelyFromMissingBids() {
+        h.observedBidCAD = 50
+        h.observedAt = at(-86401)
+        XCTAssertTrue(resale(h,q).expiredLots == 1)
+    }
 }
