@@ -94,3 +94,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Trade execution
 
 - [Match the web example after both fees](cases/063.md)
+- [Keep change after whole-piece rounding](cases/064.md)

@@ -7,4 +7,7 @@ final class TradeExecutionTests: ExampleTests {
         offer.buyCostCAD = 10
         XCTAssertTrue(swap(offer)?.boughtUnits == 90 && swap(offer)?.residualCAD == 0)
     }
+    func testKeepChangeAfterWholePieceRounding() {
+        XCTAssertTrue(swap(offer)?.residualCAD == 20)
+    }
 }
