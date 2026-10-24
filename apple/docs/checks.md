@@ -96,3 +96,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Match the web example after both fees](cases/063.md)
 - [Keep change after whole-piece rounding](cases/064.md)
 - [Respect the available piece count before spending](cases/065.md)
+- [Account for fine content in purchase capacity](cases/066.md)
