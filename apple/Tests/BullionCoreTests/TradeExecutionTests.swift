@@ -35,4 +35,7 @@ final class TradeExecutionTests: ExampleTests {
         offer.quotedAt = at(301)
         XCTAssertTrue(swap(offer) == nil)
     }
+    func testIncludeUnspentChangeInTheMarkToMarketEffect() {
+        XCTAssertTrue(swap(offer)?.spotValueChangeIncludingCashCAD == -100)
+    }
 }

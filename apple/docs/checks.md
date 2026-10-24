@@ -101,3 +101,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Do not sell a removed holding](cases/068.md)
 - [Stop before turning overflow into a purchase count](cases/069.md)
 - [Distinguish a future dealer offer from fresh spot](cases/070.md)
+- [Include unspent change in the mark-to-market effect](cases/071.md)
