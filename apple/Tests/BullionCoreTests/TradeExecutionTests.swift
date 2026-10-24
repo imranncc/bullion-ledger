@@ -18,4 +18,8 @@ final class TradeExecutionTests: ExampleTests {
         offer.buyFineOuncesPerUnit = 2
         XCTAssertTrue(swap(offer)?.boughtUnits == 45)
     }
+    func testApplyTheTradeFloorToTheSmallerPurchaseLeg() {
+        offer.buyAvailableUnits = 1
+        XCTAssertTrue(swap(offer,100) == nil)
+    }
 }
