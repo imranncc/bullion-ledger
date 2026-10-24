@@ -1,0 +1,10 @@
+import XCTest
+@testable import BullionCore
+
+final class TradeExecutionTests: ExampleTests {
+    func testMatchTheWebExampleAfterBothFees() {
+        offer.sellCostCAD = 10
+        offer.buyCostCAD = 10
+        XCTAssertTrue(swap(offer)?.boughtUnits == 90 && swap(offer)?.residualCAD == 0)
+    }
+}
