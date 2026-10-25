@@ -106,3 +106,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Alert rules
 
 - [Prevent the reset zone from spanning both limits](cases/072.md)
+- [Reject a reset distance equal to the upper limit](cases/073.md)
