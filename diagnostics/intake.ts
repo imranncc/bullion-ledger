@@ -9,3 +9,9 @@ export function fine(weight:number, unit:string, purity:number) {
   return +(weight*purity/(unit==='g'?31.1034768:1)).toFixed(8);
 }
 observe("Normalize piece weights from declared units", [fine(31.1034768,'g',.99),fine(1,'ozt',1),fine(1,'oz',1)], [0.99, 1, null]);
+
+export function collisions(ids:string[]) {
+  const seen=new Set<string>();
+  return ids.flatMap((s,i)=>{const key=s.trim();if(seen.has(key))return [i+1];seen.add(key);return [];});
+}
+observe("Find every duplicate after trimming lot IDs", [collisions(['a','b',' a ','b']),collisions(['A','a'])], [[3, 4], []]);
