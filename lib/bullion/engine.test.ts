@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { Portfolio, Quote } from './types';
 
 // The file URL keeps tests runnable with Node type stripping without a TS loader.
-const { validatePortfolio } = await import(new URL('./engine.ts', import.meta.url).href);
+const { validatePortfolio, valuePortfolio } = await import(new URL('./engine.ts', import.meta.url).href);
 
 const NOW = '2026-11-15T17:00:00.000Z';
 const quote = (at = NOW): Quote => ({ goldCad: 3_000, silverCad: 30, goldAt: at, silverAt: at, fetchedAt: at, source: 'Test fixture' });
@@ -79,5 +79,53 @@ test('validates strict allocation order, review days, and finite minimums', () =
   p.rules.upperSilverPct = 100;
   p.rules.minimumTradeCad = 0;
   assert.deepEqual(validatePortfolio(p), p);
+});
+
+test('calculates fine ounces, CAD spot values and the exchange needed', () => {
+  const values = valuePortfolio(portfolio(), quote());
+  assert.equal(values.goldOz, 3);
+  assert.equal(values.silverOz, 10);
+  assert.equal(values.goldCad, 9_000);
+  assert.equal(values.silverCad, 300);
+  assert.equal(values.totalCad, 9_300);
+  near(values.silverPct, 300 / 9_300 * 100);
+  assert.equal(values.drift, 'low');
+  assert.equal(values.rebalanceCad, 630);
+  assert.equal(values.newPurchaseCad, 700);
+  near((values.silverCad + values.newPurchaseCad) / (values.totalCad + values.newPurchaseCad), 0.1);
+});
+
+test('new gold purchase uses the changed denominator when silver is overweight', () => {
+  const p = portfolio();
+  p.holdings[1].quantity = 100;
+  const values = valuePortfolio(p, quote());
+  assert.equal(values.silverPct, 25);
+  assert.equal(values.drift, 'high');
+  assert.equal(values.rebalanceCad, 1_800);
+  assert.equal(values.newPurchaseCad, 18_000);
+  near(values.silverCad / (values.totalCad + values.newPurchaseCad), 0.1);
+});
+
+test('an exact target has no trade, and band boundaries remain inside', () => {
+  const p = portfolio();
+  p.holdings[0].quantity = 6;
+  p.holdings[0].fineOzPerUnit = 0.5;
+  p.holdings[1].quantity = 100;
+  const prices = { ...quote(), goldCad: 3_000, silverCad: 10 };
+  assert.equal(valuePortfolio(p, prices).rebalanceCad, 0);
+  assert.equal(valuePortfolio(p, prices).newPurchaseCad, 0);
+  const values = valuePortfolio(p, quote());
+  p.rules.upperSilverPct = values.silverPct;
+  assert.equal(valuePortfolio(p, quote()).drift, 'inside');
+  p.rules.lowerSilverPct = values.silverPct;
+  p.rules.upperSilverPct = 30;
+  assert.equal(valuePortfolio(p, quote()).drift, 'inside');
+});
+
+test('empty holdings have zero values and invalid prices never produce valuations', () => {
+  const p = portfolio();
+  p.holdings = [];
+  assert.deepEqual(valuePortfolio(p, quote()), { goldOz: 0, silverOz: 0, goldCad: 0, silverCad: 0, totalCad: 0, silverPct: 0, drift: 'empty', rebalanceCad: 0, newPurchaseCad: 0 });
+  for (const goldCad of [0, -1, NaN, Infinity]) assert.throws(() => valuePortfolio(p, { ...quote(), goldCad }));
 });
 
