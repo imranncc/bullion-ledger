@@ -112,3 +112,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Reject infinite rearm distance](cases/076.md)
 - [Clear old crossing state when the rule changes](cases/077.md)
 - [Keep a baseline through unrelated calendar edits](cases/078.md)
+
+## Restore boundaries
+
+- [Guard the monthly key against an impossible month](cases/079.md)
