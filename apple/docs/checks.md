@@ -109,3 +109,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Reject a reset distance equal to the upper limit](cases/073.md)
 - [Permit a lower-only watch](cases/074.md)
 - [Reject a missing watch direction](cases/075.md)
+- [Reject infinite rearm distance](cases/076.md)

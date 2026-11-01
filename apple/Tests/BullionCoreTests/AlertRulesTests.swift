@@ -14,4 +14,7 @@ final class AlertRulesTests: ExampleTests {
     func testRejectAMissingWatchDirection() {
         XCTAssertTrue(!rule(nil,nil,1))
     }
+    func testRejectInfiniteRearmDistance() {
+        XCTAssertTrue(!rule(70,nil,.infinity))
+    }
 }
