@@ -14,4 +14,8 @@ final class RestoreBoundariesTests: ExampleTests {
         s.rules.lowerSilver = s.rules.targetSilver
         XCTAssertTrue(!saveable(s))
     }
+    func testDisallowANegativeTradeMinimum() {
+        s.rules.minimumTradeCAD = -1
+        XCTAssertTrue(!saveable(s))
+    }
 }
