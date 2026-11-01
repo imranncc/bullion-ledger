@@ -24,4 +24,10 @@ final class AlertRulesTests: ExampleTests {
         s.rules.ratioRule = RatioRule(upper:120)
         XCTAssertTrue(s.ratioCursor == nil)
     }
+    func testKeepABaselineThroughUnrelatedCalendarEdits() {
+        s.rules.ratioRule = RatioRule(upper:100)
+        Monitor.reviewRatio(&s,quote:q,now:now)
+        s.rules.reviewDay = 2
+        XCTAssertTrue(s.ratioCursor != nil)
+    }
 }
