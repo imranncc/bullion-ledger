@@ -110,3 +110,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Permit a lower-only watch](cases/074.md)
 - [Reject a missing watch direction](cases/075.md)
 - [Reject infinite rearm distance](cases/076.md)
+- [Clear old crossing state when the rule changes](cases/077.md)
