@@ -10,4 +10,8 @@ final class RestoreBoundariesTests: ExampleTests {
         s.rules.reviewDay = 29
         XCTAssertTrue(!saveable(s))
     }
+    func testRequireAStrictLowerAllocationBoundary() {
+        s.rules.lowerSilver = s.rules.targetSilver
+        XCTAssertTrue(!saveable(s))
+    }
 }
