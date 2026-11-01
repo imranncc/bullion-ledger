@@ -18,4 +18,8 @@ final class RestoreBoundariesTests: ExampleTests {
         s.rules.minimumTradeCAD = -1
         XCTAssertTrue(!saveable(s))
     }
+    func testEnforceTheHistoryBoundOnOtherwiseValidQuotes() {
+        s.quoteHistory = Array(repeating:q,count:401)
+        XCTAssertTrue(!saveable(s))
+    }
 }
