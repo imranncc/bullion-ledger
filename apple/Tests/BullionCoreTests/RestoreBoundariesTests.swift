@@ -6,4 +6,8 @@ final class RestoreBoundariesTests: ExampleTests {
         s.lastReviewMonth = "2026-13"
         XCTAssertTrue(!saveable(s))
     }
+    func testKeepReviewDaysValidInEveryFebruary() {
+        s.rules.reviewDay = 29
+        XCTAssertTrue(!saveable(s))
+    }
 }
