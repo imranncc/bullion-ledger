@@ -31,4 +31,8 @@ final class RestoreBoundariesTests: ExampleTests {
         s.events.append(Activity(at:now,kind:"review",message:"repeat",key:"one"))
         XCTAssertTrue(!saveable(s))
     }
+    func testRequireAParentEventForEveryQueuedItem() {
+        s.events = []
+        XCTAssertTrue(!saveable(s))
+    }
 }
