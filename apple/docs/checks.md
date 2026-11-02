@@ -120,3 +120,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Require a strict lower allocation boundary](cases/081.md)
 - [Disallow a negative trade minimum](cases/082.md)
 - [Enforce the history bound on otherwise valid quotes](cases/083.md)
+- [Inspect a malformed quote buried in history](cases/084.md)
