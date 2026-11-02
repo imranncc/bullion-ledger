@@ -27,4 +27,8 @@ final class RestoreBoundariesTests: ExampleTests {
         s.quoteHistory = [q]
         XCTAssertTrue(!saveable(s))
     }
+    func testRejectARepeatedSemanticEventWithANewIdentity() {
+        s.events.append(Activity(at:now,kind:"review",message:"repeat",key:"one"))
+        XCTAssertTrue(!saveable(s))
+    }
 }
