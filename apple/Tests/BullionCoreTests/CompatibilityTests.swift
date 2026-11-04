@@ -26,4 +26,8 @@ final class CompatibilityTests: ExampleTests {
         s.holdings[0].rewardPolicy = .noReward
         XCTAssertTrue(Portfolio(s).writer == 3)
     }
+    func testStopADowngradeThatStripsRewardMetadata() {
+        remote.holdings[0].rewardPolicy = .noReward
+        XCTAssertTrue(!accept(s,remote,2))
+    }
 }
