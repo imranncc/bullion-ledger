@@ -125,3 +125,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Require a parent event for every queued item](cases/086.md)
 - [Prevent two delivery records for one event](cases/087.md)
 - [Stop a corrupted retry count at import](cases/088.md)
+
+## Compatibility
+
+- [Allow legacy writers for simple troy lots](cases/089.md)
