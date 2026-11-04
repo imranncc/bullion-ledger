@@ -133,3 +133,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Preserve explicit gross weight metadata](cases/091.md)
 - [Protect nonlegacy mass units](cases/092.md)
 - [Recognize manufacturer metadata without a product list](cases/093.md)
+- [Give reward fields precedence over catalog metadata](cases/094.md)
