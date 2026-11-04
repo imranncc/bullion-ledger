@@ -124,3 +124,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Reject a repeated semantic event with a new identity](cases/085.md)
 - [Require a parent event for every queued item](cases/086.md)
 - [Prevent two delivery records for one event](cases/087.md)
+- [Stop a corrupted retry count at import](cases/088.md)
