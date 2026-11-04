@@ -13,4 +13,8 @@ final class CompatibilityTests: ExampleTests {
         s.holdings[0].usesFineWeight = false
         XCTAssertTrue(Portfolio(s).writer == 2)
     }
+    func testProtectNonlegacyMassUnits() {
+        s.holdings[0].unit = .pounds
+        XCTAssertTrue(Portfolio(s).writer == 2)
+    }
 }
