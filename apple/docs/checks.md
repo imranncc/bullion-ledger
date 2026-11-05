@@ -141,3 +141,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 
 - [Ignore quote-only changes during reconciliation](cases/097.md)
 - [Pull a sole remote edit](cases/098.md)
+- [Push a sole local rule edit](cases/099.md)
