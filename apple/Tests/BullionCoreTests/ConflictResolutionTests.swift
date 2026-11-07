@@ -28,4 +28,8 @@ final class ConflictResolutionTests: ExampleTests {
         remote.rules.reviewDay = 3
         XCTAssertTrue(direction(s,remote) == .unchanged)
     }
+    func testRejectAStalePreviewAfterARemoteEdit() {
+        remote.rules.targetSilver = 0.11
+        XCTAssertTrue(!pull(&s,remote))
+    }
 }
