@@ -40,4 +40,8 @@ final class ConflictResolutionTests: ExampleTests {
         s.quote = nil
         XCTAssertTrue(pull(&s,remote) && s.quote == nil)
     }
+    func testRollBackAMalformedIncomingSnapshot() {
+        remote.holdings[0].quantity = -1
+        XCTAssertTrue(!replace(&s,remote) && s.holdings[0].quantity == 2)
+    }
 }
