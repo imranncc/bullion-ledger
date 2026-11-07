@@ -149,3 +149,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Protect local drafts during confirmation](cases/104.md)
 - [Keep fresh monitor values through a confirmed pull](cases/105.md)
 - [Roll back a malformed incoming snapshot](cases/106.md)
+- [Preserve the receiving outbox during replacement](cases/107.md)
