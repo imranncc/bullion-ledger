@@ -19,4 +19,8 @@ final class ConflictResolutionTests: ExampleTests {
         remote.rules.reviewDay = 3
         XCTAssertTrue(direction(s,remote) == .review)
     }
+    func testRequireFirstUseReviewWithNoCommonAncestor() {
+        s.holdings = []
+        XCTAssertTrue(SyncChoice.compare(base:nil,local:Portfolio(s),remote:Portfolio(remote)) == .review)
+    }
 }
