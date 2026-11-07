@@ -146,3 +146,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Require first-use review with no common ancestor](cases/101.md)
 - [Converge independently identical changes](cases/102.md)
 - [Reject a stale preview after a remote edit](cases/103.md)
+- [Protect local drafts during confirmation](cases/104.md)
