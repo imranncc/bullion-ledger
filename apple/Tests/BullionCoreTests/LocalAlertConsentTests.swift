@@ -25,4 +25,8 @@ final class LocalAlertConsentTests: ExampleTests {
         s.rules.enabled = false
         XCTAssertTrue(pending(s) == 0)
     }
+    func testSuppressEventsWithoutMarketData() {
+        s.quote = nil
+        XCTAssertTrue(pending(s) == 0)
+    }
 }
