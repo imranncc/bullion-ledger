@@ -9,4 +9,8 @@ final class LocalAlertConsentTests: ExampleTests {
         s.outbox[0].createdAt = at(-1)
         XCTAssertTrue(pending(s) == 0)
     }
+    func testRequireExplicitDevicePermission() {
+        gate.permitted = false
+        XCTAssertTrue(pending(s) == 0)
+    }
 }

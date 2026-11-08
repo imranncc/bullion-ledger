@@ -155,3 +155,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 
 - [Admit an event created at opt-in](cases/108.md)
 - [Keep pre-consent events out of the queue](cases/109.md)
+- [Require explicit device permission](cases/110.md)
