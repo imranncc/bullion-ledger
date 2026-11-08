@@ -13,4 +13,8 @@ final class LocalAlertConsentTests: ExampleTests {
         gate.permitted = false
         XCTAssertTrue(pending(s) == 0)
     }
+    func testStopSelectingEventsAfterConsentIsWithdrawn() {
+        gate.consent = nil
+        XCTAssertTrue(pending(s) == 0)
+    }
 }
