@@ -176,3 +176,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 
 - [Intersect gold and silver closes by timestamp](cases/123.md)
 - [Compute the ratio from matched closes](cases/124.md)
+- [Refuse a zero close in the ratio denominator](cases/125.md)

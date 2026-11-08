@@ -10,4 +10,8 @@ final class ChartSamplingTests: ExampleTests {
         chart.tenMinute = [.gold:[now:60],.silver:[now:2]]
         XCTAssertTrue(marks(.ratio).first?.value == 30)
     }
+    func testRefuseAZeroCloseInTheRatioDenominator() {
+        chart.tenMinute = [.gold:[now:60],.silver:[now:0]]
+        XCTAssertTrue(marks(.ratio).isEmpty)
+    }
 }
