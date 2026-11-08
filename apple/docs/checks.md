@@ -170,3 +170,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Expire the cache at fifteen minutes](cases/119.md)
 - [Bypass cache reuse on clock rollback](cases/120.md)
 - [Keep a stale metal out of the ratio face](cases/121.md)
+- [Distinguish an empty cache from a stale pair](cases/122.md)

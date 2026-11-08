@@ -18,4 +18,7 @@ final class WidgetSnapshotTests: ExampleTests {
         q.silverAt = at(-90000)
         XCTAssertTrue(QuoteCard.text(q,at:now) == "Stale")
     }
+    func testDistinguishAnEmptyCacheFromAStalePair() {
+        XCTAssertTrue(QuoteCard.text(nil,at:now) == "Unavailable")
+    }
 }
