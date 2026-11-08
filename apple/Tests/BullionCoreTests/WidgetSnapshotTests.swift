@@ -6,4 +6,8 @@ final class WidgetSnapshotTests: ExampleTests {
         q.fetchedAt = at(-899)
         XCTAssertTrue(QuoteCard.reuse(q,at:now))
     }
+    func testExpireTheCacheAtFifteenMinutes() {
+        q.fetchedAt = at(-900)
+        XCTAssertTrue(!QuoteCard.reuse(q,at:now))
+    }
 }

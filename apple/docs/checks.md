@@ -167,3 +167,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Widget snapshot
 
 - [Avoid a refresh inside the cache interval](cases/118.md)
+- [Expire the cache at fifteen minutes](cases/119.md)
