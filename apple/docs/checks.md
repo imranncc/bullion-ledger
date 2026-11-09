@@ -178,3 +178,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Compute the ratio from matched closes](cases/124.md)
 - [Refuse a zero close in the ratio denominator](cases/125.md)
 - [Prefer sampled closes over the spot fallback](cases/126.md)
+- [Retain sparse spot data when closes are absent](cases/127.md)
