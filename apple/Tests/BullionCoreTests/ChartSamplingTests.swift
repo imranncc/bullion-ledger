@@ -14,4 +14,9 @@ final class ChartSamplingTests: ExampleTests {
         chart.tenMinute = [.gold:[now:60],.silver:[now:0]]
         XCTAssertTrue(marks(.ratio).isEmpty)
     }
+    func testPreferSampledClosesOverTheSpotFallback() {
+        chart.tenMinute = [.gold:[now:10]]
+        chart.intraday = [q]
+        XCTAssertTrue(marks(.gold).first?.value == 10)
+    }
 }
