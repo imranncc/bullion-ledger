@@ -23,4 +23,8 @@ final class ChartSamplingTests: ExampleTests {
         chart.intraday = [q]
         XCTAssertTrue(marks(.silver).first?.kind == .spot)
     }
+    func testSplitAnIntradayOutageLongerThanOneHour() {
+        chart.tenMinute = [.gold:[at(-3601):1,now:2]]
+        XCTAssertTrue(marks(.gold).last?.segment == 1)
+    }
 }
