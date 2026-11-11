@@ -1,0 +1,10 @@
+import {observe} from './observe.ts';
+import {stamp,prices,bar,coin,book,rejection} from './fixtures.ts';
+import type {Holding,Quote,Portfolio} from '../lib/bullion/types.ts';
+import {fetchQuote} from '../lib/bullion/provider.ts';
+const response=(symbol:string)=>({symbol,price:symbol==='XAU'?3000:30,currency:'CAD',updatedAt:stamp});
+
+export async function transport(status:number){
+ try{await fetchQuote(new Date(stamp),async s=>Response.json(response(s),{status}));return 'accepted';}catch(e){return (e as Error).message;}
+}
+observe("Distinguish transport failure from an invalid quote", [await transport(200),await transport(503)], ["accepted", "The market feed is unavailable."]);
