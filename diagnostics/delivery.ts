@@ -22,3 +22,8 @@ export async function outage(id:string){
  return [first.pendingAlerts.length,failed.newAlerts.length,(await store.readCheck()).pendingAlerts.length];
 }
 observe("Retain undelivered alerts during a feed outage", [await outage('retry')], [[1, 0, 1]]);
+
+export function pendingClass(read:boolean,pending:boolean){
+ return [read?'seen':'unseen',pending?'pending':'acknowledged'];
+}
+observe("Separate queue membership from inbox visibility", [pendingClass(true,true),pendingClass(false,false)], [["seen", "pending"], ["unseen", "acknowledged"]]);
