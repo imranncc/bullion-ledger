@@ -19,3 +19,9 @@ export function shortage(want:number,have:number){
  return want>0 && have>=0?Math.max(0,want-have):null;
 }
 observe("Separate an illustrative swap from available inventory", [shortage(2,.5),shortage(.5,2),shortage(-1,2)], [1.5, 0, null]);
+
+export function feeRoom(bid:number,ask:number,sold:number,want:number){
+ if(![bid,ask,sold,want].every(x=>Number.isFinite(x)&&x>0))return null;
+ const room=bid*sold-ask*want;return room>=0?room:null;
+}
+observe("Expose the fee ceiling for a specified received amount", [feeRoom(2900,32,1,90),feeRoom(2900,32,1,91)], [20, null]);
