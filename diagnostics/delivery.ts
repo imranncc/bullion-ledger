@@ -27,3 +27,10 @@ export function pendingClass(read:boolean,pending:boolean){
  return [read?'seen':'unseen',pending?'pending':'acknowledged'];
 }
 observe("Separate queue membership from inbox visibility", [pendingClass(true,true),pendingClass(false,false)], [["seen", "pending"], ["unseen", "acknowledged"]]);
+
+export async function ackStatus(ids:unknown[]){
+ const before=(await store.readPendingAlerts()).length;
+ const res=await ack(new Request('http://localhost',{method:'POST',body:JSON.stringify({ids})}));
+ return [res.status,(await store.readPendingAlerts()).length-before];
+}
+observe("Reject malformed delivery batches without partial acceptance", [await ackStatus(['retry:2026-11',' ']),await ackStatus([])], [[400, 0], [200, 0]]);
