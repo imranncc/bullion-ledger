@@ -1,0 +1,11 @@
+import {observe} from './observe.ts';
+import {stamp,prices,bar,coin,book,rejection} from './fixtures.ts';
+import type {Holding,Quote,Portfolio} from '../lib/bullion/types.ts';
+import * as store from '../lib/bullion/store.ts';
+import {POST as ack} from '../app/api/check/ack/route.ts';
+
+
+export function agrees(a:{checkedAt:string,status:string,newAlerts:{id:string}[]},b:typeof a){
+ return a.checkedAt===b.checkedAt && a.status===b.status && a.newAlerts.map(x=>x.id).sort().join(',')===b.newAlerts.map(x=>x.id).sort().join(',');
+}
+observe("Reconcile check readback with the persisted result", [agrees(await store.runCheck(),await store.readCheck()),agrees(await store.runCheck(),{...await store.readCheck(),status:'other'})], [true, false]);
