@@ -1,0 +1,7 @@
+# Apple checks
+
+Run the named tests from the Apple package. All prices, lots and orders in this demonstration are fictional.
+
+## Core
+
+- [Introduce the Swift ledger and validate physical pieces](cases/001.md)
