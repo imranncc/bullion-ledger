@@ -19,3 +19,9 @@ export async function restore(id:string){
  return [stale,fresh,(await readPortfolio(id)).portfolio.holdings.length];
 }
 observe("Restore the original empty inventory with a fresh revision", [await restore('restore')], [[false, true, 0]]);
+
+export async function malformed(size:number){
+ const response=await write('x'.repeat(size));
+ return [response.status,(await readPortfolio('fixture')).revision];
+}
+observe("Separate malformed JSON from an oversized write", [await malformed(200000),await malformed(200001)], [[400, 0], [413, 0]]);
