@@ -8,3 +8,9 @@ export function netBid(bid:number,quantity:number,fee:number){
  const v=offer(bid,1,quantity,fee,quantity);return v.receivedOz===null?null:v.receivedOz/quantity;
 }
 observe("Quote the effective price after fixed transaction fees", [netBid(100,2,10),netBid(100,1,10),netBid(100,1,100)], [95, 90, null]);
+
+export function compare(a:[number,number,number],b:typeof a,sold:number){
+ const oz=(q:typeof a)=>offer(q[0],q[1],sold,q[2],sold).receivedOz;
+ const x=oz(a),y=oz(b);return x===null||y===null?null:Math.sign(x-y);
+}
+observe("Compare two offers on the same sold quantity", [compare([3000,40,0],[2900,32,20],1),compare([100,10,0],[120,12,0],1)], [-1, 0]);
