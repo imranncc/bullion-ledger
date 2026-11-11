@@ -18,3 +18,8 @@ export async function origins(url:string){
  return [await send(url),await send('http://127.0.0.1:1'),await send('')];
 }
 observe("Verify browser writes require the exact loopback origin", [await session(origins)], [[200, 403, 403]]);
+
+export async function caching(url:string){
+ return Promise.all(['/','/api/portfolio','/api/check'].map(async path=>(await fetch(url+path)).headers.get('cache-control')));
+}
+observe("Prevent cached responses from surviving a sandbox session", [await session(caching)], [["no-store", "no-store", "no-store"]]);
