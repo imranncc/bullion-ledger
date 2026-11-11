@@ -18,9 +18,27 @@ final class CoreTests: XCTestCase {
         var r = SwapRequest(holdingID: h.id); r.sellBidCAD = 3900; r.buyAskCAD = 55; r.buyAvailableUnits = 100; r.quotedAt = now; r.sellCostCAD = 10; r.buyCostCAD = 20; return r
     }
     func store() -> LedgerStore { LedgerStore(url: FileManager.default.temporaryDirectory.appendingPathComponent("bullion-tests-\(UUID())/ledger.json")) }
+    func testPrivateResaleUsesOnlyDatedBidsAndComparableSpot() {
+        var recent = holding(.silver, count: 2)
+        recent.observedAt = now; recent.observedBidCAD = 51
+        var stale = holding(.gold, count: 1)
+        stale.observedAt = now.addingTimeInterval(-86_401); stale.observedBidCAD = 3900
+        var copper = holding(.copper, count: 1)
+        copper.observedAt = now; copper.observedBidCAD = 0.25
+        let result = ResaleEstimate(holdings: [recent, stale, copper, holding()], quote: quote(), now: now)
+        XCTAssertEqual(result.bidValueCAD, 102.25, accuracy: 0.0001)
+        XCTAssertEqual(result.coveredLots, 2)
+        XCTAssertEqual(result.expiredLots, 1)
+        XCTAssertEqual(result.comparableLots, 1)
+        XCTAssertEqual(result.bidMinusSpotCAD, 2, accuracy: 0.0001)
+    }
 
-
-
+    func testRotationPlannerRejectsNonRotationMetals() {
+        for metal in [Metal.platinum, .copper] {
+            let lot = holding(metal, count: 1)
+            XCTAssertThrowsError(try SwapPlanner.calculate(request(lot), holdings: [lot], quote: quote(), minimumCAD: 0, now: now))
+        }
+    }
 
 
 
