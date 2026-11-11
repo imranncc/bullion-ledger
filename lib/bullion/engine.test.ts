@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { Portfolio, Quote } from './types';
 
 // The file URL keeps tests runnable with Node type stripping without a TS loader.
-const { validatePortfolio, valuePortfolio } = await import(new URL('./engine.ts', import.meta.url).href);
+const { validatePortfolio, valuePortfolio, quoteIsFresh } = await import(new URL('./engine.ts', import.meta.url).href);
 
 const NOW = '2026-11-15T17:00:00.000Z';
 const quote = (at = NOW): Quote => ({ goldCad: 3_000, silverCad: 30, goldAt: at, silverAt: at, fetchedAt: at, source: 'Test fixture' });
@@ -127,5 +127,22 @@ test('empty holdings have zero values and invalid prices never produce valuation
   p.holdings = [];
   assert.deepEqual(valuePortfolio(p, quote()), { goldOz: 0, silverOz: 0, goldCad: 0, silverCad: 0, totalCad: 0, silverPct: 0, drift: 'empty', rebalanceCad: 0, newPurchaseCad: 0 });
   for (const goldCad of [0, -1, NaN, Infinity]) assert.throws(() => valuePortfolio(p, { ...quote(), goldCad }));
+});
+
+test('freshness checks both metal timestamps, fetched time, price validity and skew', () => {
+  assert.equal(quoteIsFresh(quote(), NOW), true);
+  assert.equal(quoteIsFresh(quote(), new Date(NOW)), true);
+  assert.equal(quoteIsFresh(quote(), Date.parse(NOW)), true);
+  assert.equal(quoteIsFresh(quote('2026-11-14T17:00:00.000Z'), NOW), true);
+  assert.equal(quoteIsFresh(quote('2026-11-14T16:59:59.999Z'), NOW), false);
+  assert.equal(quoteIsFresh(quote('2026-11-15T17:05:00.000Z'), NOW), true);
+  assert.equal(quoteIsFresh(quote('2026-11-15T17:05:00.001Z'), NOW), false);
+  assert.equal(quoteIsFresh({ ...quote(), silverAt: '2026-11-15T16:45:00Z' }, NOW), true);
+  assert.equal(quoteIsFresh({ ...quote(), silverAt: '2026-11-15T16:44:59Z' }, NOW), false);
+  assert.equal(quoteIsFresh({ ...quote(), goldAt: '2026-11-01T00:00:00Z' }, NOW), false);
+  assert.equal(quoteIsFresh({ ...quote(), fetchedAt: 'invalid' }, NOW), false);
+  assert.equal(quoteIsFresh({ ...quote(), silverCad: 0 }, NOW), false);
+  assert.equal(quoteIsFresh({ ...quote(), goldCad: NaN }, NOW), false);
+  assert.equal(quoteIsFresh(quote(), 'invalid'), false);
 });
 
