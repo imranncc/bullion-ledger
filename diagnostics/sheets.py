@@ -19,3 +19,14 @@ def gaps(rows):
 
 
 observe('Locate missing months without filling their values', [gaps(monthly(sample(['2025M12','2026M03']))[0]),gaps(monthly(sample())[0])], [[['2025-12', 2]], []])
+
+
+def roundtrip(buffer):
+    rows,_=monthly(buffer)
+    stream=io.StringIO()
+    export(rows,stream)
+    parsed=list(csv.reader(io.StringIO(stream.getvalue())))
+    return parsed[0],parsed[-1]
+
+
+observe('Audit the CSV header and field order after export', [roundtrip(sample())], [[['month', 'gold_usd', 'silver_usd', 'gsr'], ['2026-02', '2000.0', '25.0', '80.0']]])
