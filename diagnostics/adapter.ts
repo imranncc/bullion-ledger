@@ -8,3 +8,10 @@ export async function transport(status:number){
  try{await fetchQuote(new Date(stamp),async s=>Response.json(response(s),{status}));return 'accepted';}catch(e){return (e as Error).message;}
 }
 observe("Distinguish transport failure from an invalid quote", [await transport(200),await transport(503)], ["accepted", "The market feed is unavailable."]);
+
+export async function swapped(wrong:string){
+ const symbols:string[]=[];
+ const p=fetchQuote(new Date(stamp),async s=>{symbols.push(s);return Response.json(response(s===wrong?'other':s));});
+ return [await p.then(()=>true,()=>false),symbols.sort()];
+}
+observe("Ensure both symbol requests are validated independently", [await swapped('XAG'),await swapped('none')], [[false, ["XAG", "XAU"]], [true, ["XAG", "XAU"]]]);
