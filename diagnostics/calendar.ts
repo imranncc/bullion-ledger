@@ -15,3 +15,9 @@ export function attempts(times:string[]){
  return counts;
 }
 observe("Partition review attempts by Toronto calendar month", [attempts(['2026-12-01T03:00:00Z','2026-12-01T04:59:59Z','2026-12-01T05:00:00Z']),attempts(['bad'])], [{"2026-11": 2, "2026-12": 1}, {}]);
+
+export function gateOrder(p:Portfolio){
+ const stale={...prices,goldCad:0};
+ return [p,{...p,holdings:[]},{...p,rules:{...p.rules,enabled:false}}].map(x=>evaluate(x,stale,stamp).reason);
+}
+observe("Explain the first blocking rule as settings change", [gateOrder(book)], [["stale-quote", "empty", "disabled"]]);
