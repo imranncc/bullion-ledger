@@ -38,3 +38,11 @@ def resolve(index,strings):
 
 
 observe('Flag conflicting sheet references across shared strings', [resolve('0',['a']),resolve('-1',['a']),resolve('1',['a'])], ['a', None, None])
+
+
+def units(gold,silver):
+    if gold!=silver:return 'mismatch'
+    return 'ready' if gold==('USD','ozt') else 'convert separately'
+
+
+observe('Identify monthly exports that need a units review', [units(('USD','ozt'),('USD','ozt')),units(('USD','g'),('USD','g')),units(('CAD','g'),('USD','g'))], ['ready', 'convert separately', 'mismatch'])
