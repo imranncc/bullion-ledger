@@ -14,3 +14,8 @@ export function compare(a:[number,number,number],b:typeof a,sold:number){
  const x=oz(a),y=oz(b);return x===null||y===null?null:Math.sign(x-y);
 }
 observe("Compare two offers on the same sold quantity", [compare([3000,40,0],[2900,32,20],1),compare([100,10,0],[120,12,0],1)], [-1, 0]);
+
+export function shortage(want:number,have:number){
+ return want>0 && have>=0?Math.max(0,want-have):null;
+}
+observe("Separate an illustrative swap from available inventory", [shortage(2,.5),shortage(.5,2),shortage(-1,2)], [1.5, 0, null]);
