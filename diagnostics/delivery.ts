@@ -15,3 +15,10 @@ export function checkState(result:null|{status:string,portfoliosChecked?:number}
  return result.status==='ok'?String(result.portfoliosChecked):result.status;
 }
 observe("Distinguish a missing check from a completed empty run", [checkState(null),checkState({status:'ok',portfoliosChecked:0}),checkState({status:'feed_unavailable'})], ["never", "0", "feed_unavailable"]);
+
+export async function outage(id:string){
+ await store.savePortfolio(id,book,0);const first=await store.runCheck();
+ const failed=await store.runCheck(async()=>({quote:null,stale:true}));
+ return [first.pendingAlerts.length,failed.newAlerts.length,(await store.readCheck()).pendingAlerts.length];
+}
+observe("Retain undelivered alerts during a feed outage", [await outage('retry')], [[1, 0, 1]]);
