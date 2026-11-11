@@ -12,6 +12,14 @@ export type PortfolioValue = {
   newPurchaseCad: number;
 };
 
+export type Evaluation = {
+  eligible: boolean;
+  title: string;
+  body: string;
+  monthKey: string;
+  reason: 'disabled' | 'empty' | 'stale-quote' | 'before-review-day' | 'inside-band' | 'below-minimum' | 'review' | 'invalid-time';
+};
+
 type ClockValue = Date | number | string;
 const HOUR = 60 * 60 * 1_000;
 const MINUTE = 60 * 1_000;
@@ -152,3 +160,33 @@ export function quoteIsFresh(quote: Quote, now: ClockValue): boolean {
   return Math.abs(timestamps[0] - timestamps[1]) <= 15 * MINUTE;
 }
 
+/** A monthly review window, with notification deduplication handled by the caller. */
+export function evaluate(portfolio: Portfolio, quote: Quote, now: ClockValue): Evaluation {
+  const current = clockMilliseconds(now);
+  if (!Number.isFinite(current)) {
+    return { eligible: false, title: 'Review unavailable', body: 'The current time could not be verified.', monthKey: '', reason: 'invalid-time' };
+  }
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(new Date(current));
+  const part = (type: string) => parts.find((entry) => entry.type === type)?.value ?? '';
+  const monthKey = `${part('year')}-${part('month')}`;
+  const result = (reason: Evaluation['reason'], body: string): Evaluation => ({ eligible: false, title: 'No rebalance review due', body, monthKey, reason });
+  if (!portfolio.rules.enabled) return result('disabled', 'Monthly rebalance reviews are turned off.');
+  if (portfolio.holdings.length === 0) return result('empty', 'Add your holdings before enabling portfolio reviews.');
+  if (!quoteIsFresh(quote, now)) return result('stale-quote', 'A fresh, aligned gold and silver quote is needed before a review can be raised.');
+  const values = valuePortfolio(portfolio, quote);
+  if (values.drift === 'empty') return result('empty', 'Your portfolio has no spot value to review.');
+  if (Number(part('day')) < portfolio.rules.reviewDay) return result('before-review-day', `The monthly review window starts on day ${portfolio.rules.reviewDay} in Toronto.`);
+  if (values.drift === 'inside') return result('inside-band', 'Your silver allocation is within the configured review band.');
+  if (values.rebalanceCad < portfolio.rules.minimumTradeCad) return result('below-minimum', 'The nominal exchange amount is below your configured minimum trade.');
+  const direction = values.drift === 'low' ? 'gold for silver' : 'silver for gold';
+  const amount = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(values.rebalanceCad);
+  return {
+    eligible: true,
+    title: `Review your ${values.drift === 'low' ? 'silver' : 'gold'} allocation`,
+    body: `Silver is ${values.silverPct.toFixed(1)}% of your metals, ${values.drift === 'low' ? 'below' : 'above'} your review band. Exchanging approximately ${amount} CAD of ${direction} would move it toward your ${portfolio.rules.targetSilverPct}% target. Alternatively, adding new money to the underweight metal can restore the balance without selling. This is a review flag using nominal spot values, before transaction costs and taxes. Confirm your actual buy/sell quotes and whole-bar or coin sizes before acting.`,
+    monthKey,
+    reason: 'review',
+  };
+}
