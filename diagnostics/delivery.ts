@@ -9,3 +9,9 @@ export function agrees(a:{checkedAt:string,status:string,newAlerts:{id:string}[]
  return a.checkedAt===b.checkedAt && a.status===b.status && a.newAlerts.map(x=>x.id).sort().join(',')===b.newAlerts.map(x=>x.id).sort().join(',');
 }
 observe("Reconcile check readback with the persisted result", [agrees(await store.runCheck(),await store.readCheck()),agrees(await store.runCheck(),{...await store.readCheck(),status:'other'})], [true, false]);
+
+export function checkState(result:null|{status:string,portfoliosChecked?:number}){
+ if(!result)return 'never';
+ return result.status==='ok'?String(result.portfoliosChecked):result.status;
+}
+observe("Distinguish a missing check from a completed empty run", [checkState(null),checkState({status:'ok',portfoliosChecked:0}),checkState({status:'feed_unavailable'})], ["never", "0", "feed_unavailable"]);
