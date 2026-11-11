@@ -15,3 +15,9 @@ export async function swapped(wrong:string){
  return [await p.then(()=>true,()=>false),symbols.sort()];
 }
 observe("Ensure both symbol requests are validated independently", [await swapped('XAG'),await swapped('none')], [[false, ["XAG", "XAU"]], [true, ["XAG", "XAU"]]]);
+
+export function currencyState(left:string,right:string){
+ if(left!==right)return 'mixed';
+ return left==='CAD'?'ledger':left==='USD'?'research':'unsupported';
+}
+observe("Expose mixed currencies before computing a ratio", [currencyState('CAD','USD'),currencyState('USD','USD'),currencyState('CAD','CAD')], ["mixed", "research", "ledger"]);
