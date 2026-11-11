@@ -12,3 +12,9 @@ export async function routes(url:string){
  return [await get('/api/check'),await get('/api/constructor'),await get('/api/market','DELETE')];
 }
 observe("Reject undeclared routes and inherited handler names", [await session(routes)], [[200, 404, 404]]);
+
+export async function origins(url:string){
+ const send=async (o:string)=>(await fetch(url+'/api/market',{method:'POST',headers:o?{origin:o}:{}})).status;
+ return [await send(url),await send('http://127.0.0.1:1'),await send('')];
+}
+observe("Verify browser writes require the exact loopback origin", [await session(origins)], [[200, 403, 403]]);
