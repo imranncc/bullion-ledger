@@ -40,11 +40,31 @@ final class CoreTests: XCTestCase {
         }
     }
 
+    func testDailyChartRatesAreConvertedToCanadianDollarsPerOunce() throws {
+        let body = Data(#"{"date":"2026-11-03","cad":{"xau":0.0002,"xag":0.0125}}"#.utf8)
+        let day = try DailyMarketProvider.decode(body, for: "2026-11-03")
+        XCTAssertEqual(day.goldCAD, 5000, accuracy: 0.00001)
+        XCTAssertEqual(day.silverCAD, 80, accuracy: 0.00001)
+        XCTAssertEqual(day.date.map(MarketDay.key), "2026-11-03")
+        XCTAssertThrowsError(try DailyMarketProvider.decode(body, for: "2026-11-04"))
+    }
 
+    func testDailyChartRejectsMissingMetalAndImpossibleRates() {
+        for fields in [#""xau":0,"xag":0.01"#, #""xau":0.001"#, #""xau":0.001,"xag":-1"#] {
+            let body = Data("{\"date\":\"2026-11-03\",\"cad\":{\(fields)}}".utf8)
+            XCTAssertThrowsError(try DailyMarketProvider.decode(body, for: "2026-11-03"))
+        }
+    }
 
-
-
-
+    func testDailyChartRollsForwardAtUTCMidnightAndBackfillsGaps() throws {
+        let before = try Date("2027-01-01T23:59:59Z", strategy: .iso8601)
+        let full = Set(MarketDay.missingDates(before: before, knownDays: []).map(MarketDay.key))
+        XCTAssertEqual(full.count, 30)
+        XCTAssertTrue(MarketDay.missingDates(before: before, knownDays: full).isEmpty)
+        let after = before.addingTimeInterval(2)
+        let missing = MarketDay.missingDates(before: after, knownDays: full.subtracting(["2026-12-31"]))
+        XCTAssertEqual(missing.map(MarketDay.key), ["2027-01-01", "2026-12-31"])
+    }
 
     func testGramsPurityAndQuantity() throws {
         var h = holding(); h.weight = 31.1034768; h.unit = .grams; h.purity = 0.9999; h.quantity = 2
