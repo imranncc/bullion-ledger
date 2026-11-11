@@ -32,3 +32,8 @@ export async function isolate(a:string,b:string){
  return Promise.all([a,b].map(async id=>(await readPortfolio(id)).portfolio.holdings[0].metal));
 }
 observe("Check revision isolation across synthetic owners", [await isolate('left','right')], [["silver", "gold"]]);
+
+export async function exposed(error:unknown){
+ const response=apiError(error);return [response.status,(await response.text()).includes('internal-canary')];
+}
+observe("Check that storage errors omit internal details", [await exposed(Error('internal-canary')),await exposed(new Response('invalid',{status:400}))], [[500, false], [400, false]]);
