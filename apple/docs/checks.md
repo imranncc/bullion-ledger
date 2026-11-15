@@ -184,3 +184,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Clip closes beyond the requested day](cases/130.md)
 - [Prevent future closes from entering a historical window](cases/131.md)
 - [Keep monthly windows free of daily samples](cases/132.md)
+- [Preserve the source kind of monthly averages](cases/133.md)

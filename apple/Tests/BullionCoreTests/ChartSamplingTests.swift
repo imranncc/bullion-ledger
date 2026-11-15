@@ -43,4 +43,8 @@ final class ChartSamplingTests: ExampleTests {
         chart.daily = [day]
         XCTAssertTrue(marks(.gold,.year).isEmpty)
     }
+    func testPreserveTheSourceKindOfMonthlyAverages() {
+        chart.monthly = [day]
+        XCTAssertTrue(marks(.gold,.year).first?.kind == .monthly)
+    }
 }
