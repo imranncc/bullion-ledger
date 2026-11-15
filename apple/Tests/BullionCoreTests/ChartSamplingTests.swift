@@ -47,4 +47,8 @@ final class ChartSamplingTests: ExampleTests {
         chart.monthly = [day]
         XCTAssertTrue(marks(.gold,.year).first?.kind == .monthly)
     }
+    func testOmitAMissingSupplementalSeries() {
+        chart.daily = [day]
+        XCTAssertTrue(marks(.copper,.week).isEmpty)
+    }
 }
