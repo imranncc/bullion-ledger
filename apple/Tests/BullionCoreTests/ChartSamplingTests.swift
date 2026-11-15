@@ -31,4 +31,8 @@ final class ChartSamplingTests: ExampleTests {
         chart.tenMinute = [.gold:[at(-3600):1,now:2]]
         XCTAssertTrue(marks(.gold).last?.segment == 0)
     }
+    func testClipClosesBeyondTheRequestedDay() {
+        chart.tenMinute = [.gold:[at(-86401):1,now:2]]
+        XCTAssertTrue(marks(.gold).count == 1)
+    }
 }
