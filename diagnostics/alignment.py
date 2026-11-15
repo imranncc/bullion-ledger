@@ -19,3 +19,10 @@ def for_asset(symbol,payload):
 
 
 observe('Verify the requested symbol against chart metadata', [rejected(lambda:for_asset('GLD',{'meta':{'symbol':'SLV'}})),for_asset('GLD',{'meta':{'symbol':'GLD'},'timestamp':[1767225600],'indicators':{'quote':[{'close':[25]}]}})], [True, {'2026-01-01': 25}])
+
+
+def overlap(series):
+    return [(day,[k for k,v in row.items() if v is None]) for day,row in align(series)]
+
+
+observe('Separate comparable dates from single-series context', [overlap({'A':{'2026-01-01':5,'2026-01-02':6},'B':{'2026-01-02':7}})], [[['2026-01-01', ['B']], ['2026-01-02', []]]])
