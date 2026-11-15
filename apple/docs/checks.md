@@ -180,3 +180,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Prefer sampled closes over the spot fallback](cases/126.md)
 - [Retain sparse spot data when closes are absent](cases/127.md)
 - [Split an intraday outage longer than one hour](cases/128.md)
+- [Keep an exact one-hour gap connected](cases/129.md)
