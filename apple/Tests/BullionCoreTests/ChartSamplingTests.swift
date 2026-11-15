@@ -55,4 +55,7 @@ final class ChartSamplingTests: ExampleTests {
         q.goldAt = at(-60)
         XCTAssertTrue(MarketMetric.ratio.spot(q)?.date == at(-60))
     }
+    func testConvertNormalizedCopperBackToPoundsOnDisplay() {
+        XCTAssertTrue(abs(MarketMetric.copper.displayed(1) - 14.5833333) < 0.00001)
+    }
 }
