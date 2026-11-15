@@ -51,4 +51,8 @@ final class ChartSamplingTests: ExampleTests {
         chart.daily = [day]
         XCTAssertTrue(marks(.copper,.week).isEmpty)
     }
+    func testDateARatioByItsOlderLeg() {
+        q.goldAt = at(-60)
+        XCTAssertTrue(MarketMetric.ratio.spot(q)?.date == at(-60))
+    }
 }
