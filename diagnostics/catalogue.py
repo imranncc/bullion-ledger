@@ -1,0 +1,14 @@
+from diagnostics.observe import observe, rejected
+from markets.collect import collect,identifier
+from collections import Counter
+
+
+
+
+def families(items):
+    result={}
+    for listing,source in items:result.setdefault(source,[]).append(identifier(listing))
+    return result
+
+
+observe('Count cross-posts separately from independent material', [families([('a','source'),('b','source'),('c','other')])], [{'source': ['a', 'b'], 'other': ['c']}])
