@@ -12,3 +12,11 @@ def families(items):
 
 
 observe('Count cross-posts separately from independent material', [families([('a','source'),('b','source'),('c','other')])], [{'source': ['a', 'b'], 'other': ['c']}])
+
+
+def additions(channel,search):
+    known=set(channel)
+    return [s for s in dict.fromkeys(search) if s not in known]
+
+
+observe('Reconcile search hits with channel inventory', [additions(['a','c'],['c','b','b','a','d']),additions([],[])], [['b', 'd'], []])
