@@ -20,3 +20,12 @@ def additions(channel,search):
 
 
 observe('Reconcile search hits with channel inventory', [additions(['a','c'],['c','b','b','a','d']),additions([],[])], [['b', 'd'], []])
+
+
+def next_action(allowed,checked,found):
+    if not allowed:return 'hold'
+    if found:return 'index'
+    return 'review alternatives' if checked else 'inspect'
+
+
+observe('Separate a missing transcript from a missing permission', [next_action(False,False,False),next_action(True,False,False),next_action(True,True,False),next_action(True,True,True)], ['hold', 'inspect', 'review alternatives', 'index'])
