@@ -1,5 +1,6 @@
 'use client';
 
+import { editLot } from '../ledger';
 import { offer } from '../offer';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Check, CheckCheck, ChevronRight, CircleHelp, Download, LayoutDashboard, LoaderCircle, Plus, RefreshCw, Settings2, ShieldCheck, Trash2, Wallet, X, Pencil, ExternalLink, CalendarDays, CircleAlert } from 'lucide-react';
@@ -160,8 +161,7 @@ export default function Dashboard() {
     if (!draft.name.trim() || !Number.isInteger(quantity) || quantity < 1 || !Number.isFinite(fineOzPerUnit) || fineOzPerUnit <= 0 || (costCad != null && (!Number.isFinite(costCad) || costCad < 0))) { setFormError('Enter a name, a whole-number count, positive fine troy ounces, and a valid optional cost.'); return; }
     const holding: Holding = { id: draft.id || crypto.randomUUID(), metal: draft.metal, name: draft.name.trim(), quantity, fineOzPerUnit, costCad, acquiredOn: draft.acquiredOn, notes: draft.notes.trim() };
     try {
-      const next = draft.id ? holdings.map(h => h.id === draft.id ? holding : h) : [...holdings, holding];
-      await savePortfolio({ ...data.portfolio, holdings: next }); setDraft(null); setToast(draft.id ? 'Holding updated.' : 'Holding added to your ledger.');
+      await savePortfolio(editLot(data.portfolio, holding, Boolean(draft.id))); setDraft(null); setToast(draft.id ? 'Holding updated.' : 'Holding added to your ledger.');
     } catch (err) { setFormError(err instanceof Error ? err.message : 'Could not save this holding.'); }
   };
   const removeHolding = async () => {
