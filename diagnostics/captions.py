@@ -12,3 +12,11 @@ def cue_lines(words):
 
 
 observe('Preserve repeated speech after an intervening cue', [cue_lines(['one','one','two','one'])], [['[00:00:00] one', '[00:00:02] two', '[00:00:03] one']])
+
+
+def method(text,asr):
+    if list(captions(text)):return 'captions'
+    return 'local' if any(s.strip() for s in asr) else 'pending'
+
+
+observe('Distinguish empty caption tracks from usable speech', [method('WEBVTT',[' ']),method('WEBVTT',['cue']),method('00:01.000 --> 00:02.000\ntext',['alt'])], ['pending', 'local', 'captions'])
