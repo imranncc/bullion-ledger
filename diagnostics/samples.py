@@ -28,3 +28,14 @@ def lengths(size,rate):
 
 
 observe('Bound duration drift for nonintegral resampling ratios', [lengths(441,44100),lengths(442,44100),lengths(1,8000)], [[160, True], [161, True], [2, True]])
+
+
+def invalid_start(starts):
+    last=0
+    for i,t in enumerate(starts,1):
+        if not isfinite(t) or t<last:return i
+        last=t
+    return None
+
+
+observe('Validate segment order before rendering timestamps', [invalid_start([0,60,65]),invalid_start([4,3]),invalid_start([-1])], [None, 2, 1])
