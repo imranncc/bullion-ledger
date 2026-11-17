@@ -23,3 +23,9 @@ export function split(h:Holding,take:number) {
   return [first,total===null?null:total-first!];
 }
 observe("Split a fictional lot without losing acquisition cents", [split({...bar,costCad:1.01},1),split(bar,1),split(bar,2)], [[50, 51], [null, null], null]);
+
+export function siblings(p:Portfolio,h:Holding) {
+  const next=editLot(p,h,true);
+  return [next.holdings.map(x=>x.quantity),next.rules.reviewDay,p.holdings[0].quantity];
+}
+observe("Check that an edit preserves unrelated lots and settings", [siblings({...book,holdings:[bar,coin]},{...bar,quantity:8})], [[[8, 10], 15, 2]]);
