@@ -7,3 +7,9 @@ export function editLot(portfolio: Portfolio, input: Holding, existing: boolean)
   const holdings = existing ? portfolio.holdings.map(row=>row.id===input.id?input:row) : [...portfolio.holdings,input];
   return validatePortfolio({...portfolio,holdings});
 }
+
+export function acquisition(holdings: Holding[]) {
+  if (!holdings.length || holdings.some(h=>h.costCad===null)) return null;
+  const total=holdings.reduce((sum,h)=>sum+h.costCad!,0);
+  return Number.isFinite(total) ? total : null;
+}
