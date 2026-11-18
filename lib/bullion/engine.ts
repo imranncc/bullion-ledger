@@ -127,6 +127,7 @@ export function valuePortfolio(portfolio: Portfolio, quote: Quote): PortfolioVal
   const silverCad = silverOz * quote.silverCad;
   const totalCad = goldCad + silverCad;
   if (!Number.isFinite(totalCad)) throw new Error('Portfolio spot value exceeds the supported numeric limit.');
+  if (totalCad === 0 && portfolio.holdings.length) throw new Error("Position too small to value.");
   const silverPct = totalCad === 0 ? 0 : silverCad / totalCad * 100;
   const target = portfolio.rules.targetSilverPct / 100;
   const difference = silverCad - totalCad * target;
@@ -137,6 +138,7 @@ export function valuePortfolio(portfolio: Portfolio, quote: Quote): PortfolioVal
   // New money changes the denominator, unlike exchanging equal CAD values.
   const newPurchaseCad = difference < 0 ? -difference / (1 - target)
     : difference > 0 ? difference / target : 0;
+  if (!Number.isFinite(newPurchaseCad)) throw new Error("Purchase amount exceeds numeric limits.");
   return {
     goldOz, silverOz, goldCad, silverCad, totalCad, silverPct, drift,
     rebalanceCad: Math.abs(difference),
