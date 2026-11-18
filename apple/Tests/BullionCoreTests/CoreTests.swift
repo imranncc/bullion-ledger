@@ -309,9 +309,27 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(archives.count, 1)
         XCTAssertEqual(try String(contentsOf: archives[0], encoding: .utf8), "damaged-original")
     }
-
-
-
+    func testImportRejectsUnknownVersionDuplicateAndFractionalPieces() throws {
+        var s = sampleLedger(); s.schemaVersion = 2; XCTAssertThrowsError(try LedgerStore.encode(s))
+        s = sampleLedger(); s.holdings.append(s.holdings[0]); XCTAssertThrowsError(try LedgerStore.encode(s))
+        let data = try LedgerStore.encode(sampleLedger())
+        let text = String(decoding: data, as: UTF8.self).replacingOccurrences(of: "\"quantity\" : 10", with: "\"quantity\" : 1.5")
+        XCTAssertThrowsError(try LedgerStore.decode(Data(text.utf8)))
+    }
+    func testImportMetadataValidation() throws {
+        var state = sampleLedger(); state.lastReviewMonth = "2026-99"
+        XCTAssertThrowsError(try LedgerStore.encode(state))
+        state = sampleLedger(); Monitor.review(&state, now: now)
+        state.outbox[0].attempts = -1; XCTAssertThrowsError(try LedgerStore.encode(state))
+        state.outbox[0].attempts = 0
+        state.outbox.append(NotificationItem(eventID: state.outbox[0].eventID, createdAt: now))
+        XCTAssertThrowsError(try LedgerStore.encode(state))
+    }
+    func testExportCannotOverwriteLiveOrBackup() throws {
+        let store = store(); _ = try store.transaction { _ in }
+        XCTAssertThrowsError(try store.export(to: store.url))
+        XCTAssertThrowsError(try store.export(to: URL(fileURLWithPath: store.url.path + ".backup")))
+    }
 }
 
 struct FailingProvider: QuoteProvider {
