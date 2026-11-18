@@ -141,8 +141,24 @@ final class CoreTests: XCTestCase {
         lot.rewardPolicy = .noReward
         XCTAssertThrowsError(try lot.validate())
     }
-
-
+    func testFreshnessFutureStaleAndSkew() {
+        XCTAssertTrue(quote().isFresh(at: now)); XCTAssertEqual(quote().ratio, 80)
+        XCTAssertFalse(quote(now.addingTimeInterval(-86_401)).isFresh(at: now))
+        XCTAssertFalse(quote(now.addingTimeInterval(301)).isFresh(at: now))
+        var q = quote(); q.silverAt = now.addingTimeInterval(-3601); XCTAssertFalse(q.isFresh(at: now))
+        q = quote(); q.goldCAD = .infinity; XCTAssertFalse(q.isFresh(at: now))
+    }
+    func testProviderContract() throws {
+        let valid = Data(#"{"symbol":"XAU","currency":"CAD","price":4000,"updatedAt":"2026-11-11T16:00:00.000Z"}"#.utf8)
+        XCTAssertEqual(try GoldAPIProvider.decode(valid, metal: .gold, now: now).0, 4000)
+        XCTAssertThrowsError(try GoldAPIProvider.decode(valid, metal: .silver, now: now))
+        for replacement in ["USD", "EUR"] {
+            XCTAssertThrowsError(try GoldAPIProvider.decode(Data(String(decoding: valid, as: UTF8.self).replacingOccurrences(of: "CAD", with: replacement).utf8), metal: .gold, now: now))
+        }
+        XCTAssertThrowsError(try GoldAPIProvider.decode(valid, metal: .gold, now: now.addingTimeInterval(90_000)))
+        XCTAssertThrowsError(try GoldAPIProvider.decode(Data("{}".utf8), metal: .gold, now: now))
+        XCTAssertThrowsError(try GoldAPIProvider.decode(Data(String(decoding: valid, as: UTF8.self).replacingOccurrences(of: "4000", with: "-1").utf8), metal: .gold, now: now))
+    }
 
 
 

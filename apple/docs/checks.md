@@ -8,3 +8,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Separate dated resale coverage from rotation eligibility](cases/002.md)
 - [Decode CAD reference rates and find missing UTC days](cases/003.md)
 - [Reconcile legacy gross purchases with confirmed credits](cases/004.md)
+- [Validate quote identity and market clocks before use](cases/005.md)
