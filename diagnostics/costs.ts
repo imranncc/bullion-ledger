@@ -1,0 +1,11 @@
+import {observe} from './observe.ts';
+import {stamp,prices,bar,coin,book,rejection} from './fixtures.ts';
+import type {Holding,Quote,Portfolio} from '../lib/bullion/types.ts';
+import {acquisition} from '../ledger.ts';
+
+
+export function coverage(rows:Holding[]) {
+  const known=rows.filter(h=>h.costCad!==null).length;
+  return {known,missing:rows.length-known};
+}
+observe("Report how many lots lack a cost", [coverage([bar,{...coin,costCad:0}]),coverage([])], [{"known": 1, "missing": 1}, {"known": 0, "missing": 0}]);
