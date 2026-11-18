@@ -16,3 +16,9 @@ export function weighted(rows:Holding[],metal:Holding['metal']) {
   return cost===null?null:cost/selected.reduce((s,h)=>s+h.quantity*h.fineOzPerUnit,0);
 }
 observe("Compare cost per fine ounce within one metal", [weighted([{...bar,costCad:100},{...bar,quantity:4,costCad:500},coin],'gold'),weighted([coin],'silver')], [200, null]);
+
+export function premium(h:Holding,day:string,cad:number) {
+  if(!day||h.acquiredOn!==day||h.costCad===null||cad<=0)return null;
+  return h.costCad-h.quantity*h.fineOzPerUnit*cad;
+}
+observe("Show acquisition premium against a dated reference", [premium({...bar,costCad:3020,acquiredOn:'2026-11-15'},'2026-11-15',3000),premium(bar,'',3000)], [20, null]);
