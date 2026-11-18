@@ -7,3 +7,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Introduce the Swift ledger and validate physical pieces](cases/001.md)
 - [Separate dated resale coverage from rotation eligibility](cases/002.md)
 - [Decode CAD reference rates and find missing UTC days](cases/003.md)
+- [Reconcile legacy gross purchases with confirmed credits](cases/004.md)

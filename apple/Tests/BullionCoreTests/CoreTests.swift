@@ -83,9 +83,64 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(v.totalCAD, 4500); XCTAssertEqual(v.knownCostGainCAD, 1000); XCTAssertEqual(v.costCoverageCount, 1)
         XCTAssertNil(Valuation(holdings: [], quote: quote()).silverFraction)
     }
+    func testLegacyCostcoGrossReceiptsGainTheRewardOnlyOnce() throws {
+        var receipt = holding(count: 2)
+        receipt.costCAD = 1234.75
+        receipt.notes = "Costco item TEST. Gross cost before Executive reward."
+        var other = holding(.silver, count: 1)
+        other.costCAD = 100.00
+        other.notes = "Private purchase. Similar to a Costco item."
+        var state = Ledger()
+        state.holdings = [receipt, other]
+        for _ in 0..<2 {
+            let encoded = try LedgerStore.encode(state)
+            state = try LedgerStore.decode(encoded)
+            XCTAssertEqual(state.holdings[0].costCAD, 1234.75)
+            XCTAssertEqual(state.holdings[0].effectiveRewardPolicy, .costcoExecutive)
+            XCTAssertEqual(state.holdings[0].rewardCAD, 24.70)
+            XCTAssertEqual(state.holdings[0].netCostCAD ?? -1, 1210.05, accuracy: 0.000001)
+            XCTAssertEqual(state.holdings[1].effectiveRewardPolicy, .noReward)
+            XCTAssertEqual(state.holdings[1].netCostCAD, 100.00)
+        }
+        let value = Valuation(holdings: state.holdings, quote: quote())
+        XCTAssertEqual(value.totalCAD, 8050)
+        XCTAssertEqual(value.knownCostCAD, 1310.05, accuracy: 0.000001)
+        XCTAssertEqual(value.knownCostGainCAD, 6739.95, accuracy: 0.000001)
 
+        state.holdings[0].rewardPolicy = .noReward
+        let restored = try LedgerStore.decode(LedgerStore.encode(state))
+        XCTAssertEqual(restored.holdings[0].rewardCAD, 0)
+        XCTAssertEqual(restored.holdings[0].netCostCAD, 1234.75)
+    }
 
-
+    func testRewardUsesEligibleSubtotalAnnualMaximumAndConfirmedOverride() throws {
+        var lot = holding()
+        lot.rewardPolicy = .costcoExecutive
+        XCTAssertNil(lot.netCostCAD)
+        lot.costCAD = 100_000
+        XCTAssertEqual(lot.rewardCAD, 1250)
+        lot.eligibleSubtotalCAD = 115.25
+        XCTAssertEqual(lot.rewardCAD, 2.31)
+        lot.eligibleSubtotalCAD = 0
+        XCTAssertEqual(lot.rewardCAD, 0)
+        lot.eligibleSubtotalCAD = 100_001
+        XCTAssertThrowsError(try lot.validate())
+        lot.eligibleSubtotalCAD = nil
+        lot.costCAD = 200
+        lot.rewardPolicy = .confirmedAmount
+        for invalid: Double? in [nil, -1, .nan, 201, 1.234] {
+            lot.confirmedRewardCAD = invalid
+            XCTAssertThrowsError(try lot.validate())
+        }
+        lot.confirmedRewardCAD = 3.55
+        try lot.validate()
+        XCTAssertEqual(lot.netCostCAD, 196.45)
+        lot.confirmedRewardCAD = 0
+        try lot.validate()
+        XCTAssertEqual(lot.netCostCAD, 200)
+        lot.rewardPolicy = .noReward
+        XCTAssertThrowsError(try lot.validate())
+    }
 
 
 
