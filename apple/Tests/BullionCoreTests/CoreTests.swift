@@ -344,9 +344,49 @@ actor CountingProvider: QuoteProvider {
 }
 final class MonitorTests: XCTestCase, @unchecked Sendable {
     func store() -> LedgerStore { LedgerStore(url: FileManager.default.temporaryDirectory.appendingPathComponent("bullion-monitor-tests-\(UUID())/ledger.json")) }
-
-
-
-
-
+    func testFailurePreservesLastValidQuote() async throws {
+        let store = store(); let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970))
+        let q = MarketQuote(goldCAD: 4000, silverCAD: 50, goldAt: now, silverAt: now, fetchedAt: now)
+        _ = try store.transaction { $0.quote = q }
+        let state = try await Monitor.refresh(store: store, provider: FailingProvider(), now: now)
+        XCTAssertEqual(state.quote, q); XCTAssertNotNil(state.quoteError)
+    }
+    func testRefreshCacheAndDailyThrottle() async throws {
+        let store = store(); let provider = CountingProvider(); let now = Date()
+        _ = try store.transaction { $0.rules.enabled = true }
+        _ = try await Monitor.check(store: store, provider: provider, now: now)
+        _ = try await Monitor.check(store: store, provider: provider, now: now.addingTimeInterval(3600))
+        _ = try await Monitor.refresh(store: store, provider: provider, now: now.addingTimeInterval(100))
+        let calls = await provider.calls; XCTAssertEqual(calls, 1)
+        _ = try await Monitor.check(store: store, provider: provider, now: now.addingTimeInterval(86_400))
+        let next = await provider.calls; XCTAssertEqual(next, 2)
+    }
+    func testForegroundRefreshRateIsBoundedAndSharedWithRules() async throws {
+        let store = store()
+        let provider = CountingProvider()
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        _ = try store.transaction { $0.rules.enabled = true }
+        _ = try await Monitor.refresh(store: store, provider: provider, now: now, minimumFetchInterval: 60)
+        _ = try await Monitor.check(store: store, provider: provider, now: now.addingTimeInterval(59), force: true, minimumFetchInterval: 60)
+        let first = await provider.calls
+        XCTAssertEqual(first, 1)
+        _ = try await Monitor.check(store: store, provider: provider, now: now.addingTimeInterval(60), force: true, minimumFetchInterval: 60)
+        let second = await provider.calls
+        XCTAssertEqual(second, 2)
+    }
+    func testDisabledDoesNotFetch() async throws {
+        let provider = CountingProvider(); _ = try await Monitor.check(store: store(), provider: provider)
+        let calls = await provider.calls; XCTAssertEqual(calls, 0)
+    }
+    func testOutboxSimulatedAndDisabledAreNotDelivered() async throws {
+        let store = store(); let event = Activity(at: Date(), kind: "TEST", message: "TEST", key: "test")
+        _ = try store.transaction { $0.events = [event]; $0.outbox = [NotificationItem(eventID: event.id, createdAt: Date())] }
+        let simulated = try await Monitor.deliver(store: store, provider: TestNotifications())
+        XCTAssertEqual(simulated.outbox[0].status, .simulated); XCTAssertEqual(simulated.outbox[0].attempts, 1)
+        let repeated = try await Monitor.deliver(store: store, provider: TestNotifications())
+        XCTAssertEqual(repeated.outbox[0].attempts, 1)
+        _ = try store.transaction { $0.outbox[0].status = .queued }
+        let disabled = try await Monitor.deliver(store: store)
+        XCTAssertEqual(disabled.outbox[0].status, .disabled)
+    }
 }
