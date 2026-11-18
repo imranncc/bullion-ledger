@@ -1,6 +1,6 @@
 'use client';
 
-import { editLot, acquisition } from '../ledger';
+import { editLot, acquisition, portable } from '../ledger';
 import { offer } from '../offer';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Check, CheckCheck, ChevronRight, CircleHelp, Download, LayoutDashboard, LoaderCircle, Plus, RefreshCw, Settings2, ShieldCheck, Trash2, Wallet, X, Pencil, ExternalLink, CalendarDays, CircleAlert } from 'lucide-react';
@@ -181,8 +181,8 @@ export default function Dashboard() {
   };
   const exportPortfolio = () => {
     if (!data) return;
-    const blob = new Blob([JSON.stringify({ app: 'Bullion Lab', synthetic: true, exportedAt: new Date().toISOString(), currency: 'CAD', ...data.portfolio }, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `synthetic-lab-${TorontoDate()}.json`; link.click(); URL.revokeObjectURL(url); setToast('Portfolio exported.');
+    const blob = new Blob([JSON.stringify(portable(data.portfolio,new Date()), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `synthetic-lab-${TorontoDate()}.json`; link.click(); URL.revokeObjectURL(url); setToast('Exported without notes. Use fictional entries only.');
   };
 
   const signal = (() => {
