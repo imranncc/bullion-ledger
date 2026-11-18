@@ -287,8 +287,28 @@ final class CoreTests: XCTestCase {
         s = sampleLedger(); s.swap?.sellUnits = 9; s.swap?.buyAvailableUnits = 1000
         XCTAssertFalse(AllocationBandStrategy().evaluate(ledger: s, now: now).opportunity)
     }
-
-
+    func testRoundTripBackupAndCorruptionPreserved() throws {
+        let store = store(); XCTAssertTrue(try store.load().holdings.isEmpty)
+        _ = try store.transaction { $0 = sampleLedger() }
+        _ = try store.transaction { $0.holdings[0].notes = "edited" }
+        XCTAssertEqual(try store.load().holdings[0].notes, "edited")
+        let backup = try LedgerStore.decode(Data(contentsOf: URL(fileURLWithPath: store.url.path + ".backup")))
+        XCTAssertEqual(backup.holdings[0].notes, "")
+        try Data("corrupt".utf8).write(to: store.url)
+        XCTAssertThrowsError(try store.transaction { $0 = Ledger() })
+        XCTAssertEqual(try String(contentsOf: store.url, encoding: .utf8), "corrupt")
+    }
+    func testExplicitRecoveryPreservesCorruptFile() throws {
+        let store = store()
+        _ = try store.transaction { $0 = sampleLedger() }
+        _ = try store.transaction { $0.holdings[0].notes = "newer" }
+        try Data("damaged-original".utf8).write(to: store.url)
+        let recovered = try store.restoreBackup()
+        XCTAssertEqual(recovered.holdings.count, 1)
+        let archives = try FileManager.default.contentsOfDirectory(at: store.url.deletingLastPathComponent(), includingPropertiesForKeys: nil).filter { $0.lastPathComponent.contains("before-recovery") }
+        XCTAssertEqual(archives.count, 1)
+        XCTAssertEqual(try String(contentsOf: archives[0], encoding: .utf8), "damaged-original")
+    }
 
 
 

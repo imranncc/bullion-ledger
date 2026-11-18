@@ -12,3 +12,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Exercise two-sided fees and limited stock in both directions](cases/006.md)
 - [Establish a fresh baseline when a ratio watch changes](cases/007.md)
 - [Separate review day, cooldown and executable opportunities](cases/008.md)
+- [Preserve corruption evidence while restoring the prior state](cases/009.md)
