@@ -15,3 +15,9 @@ export function safeCents(value:number) {
   return Number.isSafeInteger(cents)?cents:null;
 }
 observe("Check settlement precision before cent arithmetic", [safeCents(3.75),safeCents(1e16),safeCents(NaN)], [375, null, null]);
+
+export function overflow(price:number) {
+  const holdings=[bar,{...coin,quantity:1}];
+  return rejection(()=>valuePortfolio({...book,holdings},{...prices,goldCad:price,silverCad:price}));
+}
+observe("Reject aggregate overflow across individually finite lots", [overflow(1e308),overflow(1e6)], ["Portfolio spot value exceeds the supported numeric limit.", "accepted"]);
