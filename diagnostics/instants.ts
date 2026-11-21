@@ -14,3 +14,8 @@ export function spring(a:string,b:string) {
   return quoteIsFresh({...prices,goldAt:a,silverAt:b,fetchedAt:b},b);
 }
 observe("Check alignment across the spring clock transition", [spring('2026-03-08T01:59:00-05:00','2026-03-08T03:00:00-04:00'),spring('2026-03-08T01:59:00-05:00','2026-03-08T03:00:00-05:00')], [true, false]);
+
+export function zones(q:Quote) {
+  return (['goldAt','silverAt','fetchedAt'] as const).filter(k=>!quoteIsFresh({...prices,[k]:q[k]},stamp));
+}
+observe("Trace an ambiguous timestamp to its source field", [zones({...prices,fetchedAt:'2026-11-15T17:00:00'}),zones(prices)], [["fetchedAt"], []]);
