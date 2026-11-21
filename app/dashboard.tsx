@@ -145,7 +145,8 @@ export default function Dashboard() {
       const result = await request<{status: string; newAlerts?: unknown[]; error?: string}>('/api/check', { method: 'POST' });
       setData(await request<PortfolioResponse>('/api/portfolio'));
       setMarket(checkedMarket(await request<MarketResponse>('/api/market')));
-      if (result.status === 'feed_unavailable') setError(result.error ?? 'Review paused: fresh market prices are unavailable.');
+      if (result.status === 'partial') setError('One or more saved portfolios could not be checked.');
+      else if (result.status === 'feed_unavailable') setError(result.error ?? 'Review paused: fresh market prices are unavailable.');
       else setToast(result.newAlerts?.length ? 'Review complete. A new in-app alert is ready.' : 'Review complete. No new alert created.');
     } catch (err) { setError(err instanceof Error ? err.message : 'Could not complete the review.'); }
     finally { setChecking(false); }
