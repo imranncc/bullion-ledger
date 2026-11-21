@@ -15,3 +15,10 @@ export async function broken(value:unknown) {
   return [res.stale,res.quote===null];
 }
 observe("Reject valid JSON with an unusable cached shape", [await broken([]),await broken({goldCad:50}),await broken(prices)], [[true, true], [true, true], [false, false]]);
+
+export async function repair() {
+  await inject('{');await store.getMarket();
+  const next=await store.getMarket(false,async()=>{throw Error('offline');});
+  return [next.stale,next.quote?.silverCad];
+}
+observe("Verify replacement reaches storage after a cache repair", [await repair()], [[false, 30]]);
