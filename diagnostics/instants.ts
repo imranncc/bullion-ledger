@@ -19,3 +19,8 @@ export function zones(q:Quote) {
   return (['goldAt','silverAt','fetchedAt'] as const).filter(k=>!quoteIsFresh({...prices,[k]:q[k]},stamp));
 }
 observe("Trace an ambiguous timestamp to its source field", [zones({...prices,fetchedAt:'2026-11-15T17:00:00'}),zones(prices)], [["fetchedAt"], []]);
+
+export function validDate(raw:string,now:string) {
+  return quoteIsFresh({...prices,goldAt:raw,silverAt:now,fetchedAt:now},now);
+}
+observe("Compare leap-day parsing with normalized invalid dates", [validDate('2024-02-29T12:00:00Z','2024-02-29T12:00:00Z'),validDate('2025-02-29T12:00:00Z','2025-03-01T12:00:00Z')], [true, false]);
