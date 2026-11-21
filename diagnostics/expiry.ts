@@ -26,3 +26,10 @@ export async function renew() {
   return [pair.stale,pair.quote?.fetchedAt];
 }
 observe("Restart the cache lifetime after a later fetch", [await renew()], [[false, "2026-11-15T17:01:00.000Z"]]);
+
+export async function paused() {
+  await store.savePortfolio('test',book,0);
+  const result=await store.runCheck(async()=>({quote:prices,stale:true}));
+  return [result.status,(await store.readPendingAlerts()).length];
+}
+observe("Check whether stale fallback can still trigger an alert", [await paused()], [["feed_unavailable", 0]]);
