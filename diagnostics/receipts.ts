@@ -1,0 +1,11 @@
+import {observe} from './observe.ts';
+import {stamp,prices,bar,coin,book,rejection} from './fixtures.ts';
+import type {Holding,Quote,Portfolio} from '../lib/bullion/types.ts';
+import * as store from '../lib/bullion/store.ts';
+
+
+export function chunks(ids:string[]) {
+  const unique=[...new Set(ids)],groups:string[][]=[];
+  for(let i=0;i<unique.length;i+=50)groups.push(unique.slice(i,i+50));return groups;
+}
+observe("Split unique receipt IDs at the request limit", [chunks([...Array.from({length:51},(_,i)=>String(i)),'0']).map(x=>x.length),chunks([])], [[50, 1], []]);
