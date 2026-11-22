@@ -74,6 +74,7 @@ export async function readPendingAlerts() {
     .where(isNull(deliveries.alertId)).orderBy(asc(alerts.createdAt));
 }
 export async function acknowledgeAlerts(ids:string[]) {
+  ids=[...new Set(ids)];
   if(ids.length===0) return [];
   const db=getDb();
   // Unknown IDs cannot pre-acknowledge alerts that might be created in the future.
@@ -81,7 +82,8 @@ export async function acknowledgeAlerts(ids:string[]) {
   if(existing.length===0) return [];
   const deliveredAt=clock().toISOString();
   await db.insert(deliveries).values(existing.map(({id})=>({alertId:id,deliveredAt}))).onConflictDoNothing();
-  return existing.map(({id})=>id);
+  const known=new Set(existing.map(row=>row.id));
+  return ids.filter(id=>known.has(id));
 }
 export async function markRead(userId:string,id:string) {
   await getDb().update(alerts).set({read:true}).where(and(eq(alerts.id,id),eq(alerts.userId,userId)));
