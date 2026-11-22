@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {runCheck,savePortfolio,readPendingAlerts} from '../lib/bullion/store';
+import {lot} from '../examples/lot';
+import {fetchQuote} from '../lib/bullion/provider';
+const p={...lot,rules:{...lot.rules,reviewDay:1}};
+for(const user of ['north','south']) await savePortfolio(user,p as any,0);
+const quote=await fetchQuote();
+const check=(time:string)=>runCheck(async()=>({quote:{...quote,goldAt:time,silverAt:time,fetchedAt:time},stale:false}),new Date(time));
+assert.equal((await check('2026-12-01T04:59:59Z')).newAlerts.length,2);
+assert.equal((await check('2026-12-01T05:00:00Z')).newAlerts.length,2);
+assert.equal((await check('2026-12-01T05:00:01Z')).newAlerts.length,0);
+assert.equal((await readPendingAlerts()).length,4);
+assert.equal((await runCheck(async()=>({quote,stale:false}),new Date('2026-12-01T05:00:01Z'))).status,'feed_unavailable');
