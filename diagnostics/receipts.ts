@@ -15,3 +15,8 @@ export function diff(sent:string[],accepted:string[]) {
   return {missing:[...a].filter(x=>!b.has(x)),extra:[...b].filter(x=>!a.has(x))};
 }
 observe("Reconcile partial responses against requested IDs", [diff(['a','b','b'],['a','c'])], [{"missing": ["b"], "extra": ["c"]}]);
+
+export function confirmed(rows:[string,string][]) {
+  return [...new Set(rows.filter(r=>r[1]==='accepted').map(r=>r[0]))];
+}
+observe("Refuse to acknowledge an unconfirmed delivery attempt", [confirmed([['a','timeout'],['b','accepted'],['c','failed'],['b','accepted']])], [["b"]]);
