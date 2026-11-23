@@ -21,4 +21,8 @@ final class UnitsAndAttributionTests: ExampleTests {
         h.usesFineWeight = true
         XCTAssertTrue(h.fineOunces == 1)
     }
+    func testTreatAnAbsentFineFlagAsGrossWeight() {
+        h.purity = 0.75
+        XCTAssertTrue(h.fineOunces == 0.75)
+    }
 }
