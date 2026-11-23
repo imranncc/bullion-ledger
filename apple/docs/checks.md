@@ -70,3 +70,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Require cents for reconciled credits](cases/046.md)
 - [Keep a confirmed credit from making cost negative](cases/047.md)
 - [Reject credits left over after a policy change](cases/048.md)
+
+## Time and price integrity
+
+- [Accept aligned observations at the inclusive age limit](cases/049.md)
