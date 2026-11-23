@@ -31,4 +31,8 @@ final class TradeExecutionTests: ExampleTests {
         offer.buyFineOuncesPerUnit = 2
         XCTAssertTrue(swap(offer) == nil)
     }
+    func testDistinguishAFutureDealerOfferFromFreshSpot() {
+        offer.quotedAt = at(301)
+        XCTAssertTrue(swap(offer) == nil)
+    }
 }
