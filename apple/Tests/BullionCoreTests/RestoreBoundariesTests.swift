@@ -22,4 +22,9 @@ final class RestoreBoundariesTests: ExampleTests {
         s.quoteHistory = Array(repeating:q,count:401)
         XCTAssertTrue(!saveable(s))
     }
+    func testInspectAMalformedQuoteBuriedInHistory() {
+        q.goldCAD = -1
+        s.quoteHistory = [q]
+        XCTAssertTrue(!saveable(s))
+    }
 }
