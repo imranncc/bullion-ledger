@@ -6,4 +6,8 @@ final class PhysicalIntakeTests: ExampleTests {
         h.name = "  "
         XCTAssertTrue(!valid(h))
     }
+    func testEnforceTheLabelLimitOnComposedCharacters() {
+        h.name = String(repeating:"é",count:201)
+        XCTAssertTrue(!valid(h))
+    }
 }
