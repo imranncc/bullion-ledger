@@ -67,3 +67,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Allow a fully excluded subtotal](cases/043.md)
 - [Stop a reward estimate above the modeled cap](cases/044.md)
 - [Disallow a subtotal greater than the lot cost](cases/045.md)
+- [Require cents for reconciled credits](cases/046.md)
