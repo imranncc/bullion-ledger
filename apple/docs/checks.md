@@ -66,3 +66,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Round half a cent in decimal arithmetic](cases/042.md)
 - [Allow a fully excluded subtotal](cases/043.md)
 - [Stop a reward estimate above the modeled cap](cases/044.md)
+- [Disallow a subtotal greater than the lot cost](cases/045.md)

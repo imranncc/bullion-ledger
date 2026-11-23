@@ -33,4 +33,10 @@ final class RewardReconciliationTests: ExampleTests {
         h.costCAD = 80000
         XCTAssertTrue(h.rewardCAD == 1250)
     }
+    func testDisallowASubtotalGreaterThanTheLotCost() {
+        h.rewardPolicy = .costcoExecutive
+        h.costCAD = 100
+        h.eligibleSubtotalCAD = 101
+        XCTAssertTrue(!valid(h))
+    }
 }
