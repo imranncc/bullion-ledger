@@ -54,3 +54,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Treat an absent fine flag as gross weight](cases/033.md)
 - [Keep platinum outside the strategy denominator](cases/034.md)
 - [Keep all-copper allocation undefined](cases/035.md)
+- [Distinguish an empty position from a missing quote](cases/036.md)
