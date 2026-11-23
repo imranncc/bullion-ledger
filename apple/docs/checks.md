@@ -99,3 +99,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Account for fine content in purchase capacity](cases/066.md)
 - [Apply the trade floor to the smaller purchase leg](cases/067.md)
 - [Do not sell a removed holding](cases/068.md)
+- [Stop before turning overflow into a purchase count](cases/069.md)

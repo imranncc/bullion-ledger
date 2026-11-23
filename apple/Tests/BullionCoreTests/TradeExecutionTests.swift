@@ -26,4 +26,9 @@ final class TradeExecutionTests: ExampleTests {
         offer.holdingID = UUID()
         XCTAssertTrue(swap(offer) == nil)
     }
+    func testStopBeforeTurningOverflowIntoAPurchaseCount() {
+        offer.buyAskCAD = .greatestFiniteMagnitude
+        offer.buyFineOuncesPerUnit = 2
+        XCTAssertTrue(swap(offer) == nil)
+    }
 }
