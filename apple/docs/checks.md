@@ -40,3 +40,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Reject an infinite gross mass before valuation](cases/022.md)
 - [Keep unknown purity distinct from a zero yield](cases/023.md)
 - [Prevent a fine fraction above one](cases/024.md)
+- [Require a timestamp for a private ask](cases/025.md)

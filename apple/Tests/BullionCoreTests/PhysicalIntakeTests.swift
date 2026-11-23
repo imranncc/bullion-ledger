@@ -26,4 +26,8 @@ final class PhysicalIntakeTests: ExampleTests {
         h.purity = 1.01
         XCTAssertTrue(!valid(h))
     }
+    func testRequireATimestampForAPrivateAsk() {
+        h.observedAskCAD = 20
+        XCTAssertTrue(!valid(h))
+    }
 }
