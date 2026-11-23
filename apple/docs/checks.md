@@ -49,3 +49,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 
 - [Reconcile one kilogram against its gram equivalent](cases/029.md)
 - [Distinguish ordinary ounces from troy ounces](cases/030.md)
+- [Convert a pound before valuing copper](cases/031.md)
