@@ -12,4 +12,10 @@ final class PrivateResaleTests: ExampleTests {
         h.observedAt = at(-86401)
         XCTAssertTrue(resale(h,q).expiredLots == 1)
     }
+    func testPreserveValidProceedsWithoutMatchingSpot() {
+        h.metal = .platinum
+        h.observedBidCAD = 50
+        h.observedAt = now
+        XCTAssertTrue(resale(h,q).bidValueCAD == 50 && resale(h,q).comparableLots == 0)
+    }
 }
