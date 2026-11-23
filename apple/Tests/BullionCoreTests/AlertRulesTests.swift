@@ -11,4 +11,7 @@ final class AlertRulesTests: ExampleTests {
     func testPermitALowerOnlyWatch() {
         XCTAssertTrue(rule(70,nil,1))
     }
+    func testRejectAMissingWatchDirection() {
+        XCTAssertTrue(!rule(nil,nil,1))
+    }
 }
