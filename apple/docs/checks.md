@@ -116,3 +116,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Restore boundaries
 
 - [Guard the monthly key against an impossible month](cases/079.md)
+- [Keep review days valid in every February](cases/080.md)
