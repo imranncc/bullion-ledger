@@ -134,3 +134,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Protect nonlegacy mass units](cases/092.md)
 - [Recognize manufacturer metadata without a product list](cases/093.md)
 - [Give reward fields precedence over catalog metadata](cases/094.md)
+- [Stop a downgrade that strips reward metadata](cases/095.md)
