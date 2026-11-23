@@ -14,4 +14,8 @@ final class TradeExecutionTests: ExampleTests {
         offer.buyAvailableUnits = 2
         XCTAssertTrue(swap(offer)?.residualCAD == 2836)
     }
+    func testAccountForFineContentInPurchaseCapacity() {
+        offer.buyFineOuncesPerUnit = 2
+        XCTAssertTrue(swap(offer)?.boughtUnits == 45)
+    }
 }
