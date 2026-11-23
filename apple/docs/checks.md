@@ -24,3 +24,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## DecisionMonitor
 
 - [Evaluate a cash contribution independently of automation](cases/014.md)
+- [Constrain rotations by reversal cost and allocation overshoot](cases/015.md)
