@@ -25,3 +25,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 
 - [Evaluate a cash contribution independently of automation](cases/014.md)
 - [Constrain rotations by reversal cost and allocation overshoot](cases/015.md)
+- [Inject review assumptions and require complete scenario prices](cases/016.md)
