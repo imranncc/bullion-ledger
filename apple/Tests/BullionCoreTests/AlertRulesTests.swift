@@ -17,4 +17,11 @@ final class AlertRulesTests: ExampleTests {
     func testRejectInfiniteRearmDistance() {
         XCTAssertTrue(!rule(70,nil,.infinity))
     }
+    func testClearOldCrossingStateWhenTheRuleChanges() {
+        s.rules.ratioRule = RatioRule(upper:100)
+        Monitor.reviewRatio(&s,quote:q,now:now)
+        XCTAssertNotNil(s.ratioCursor)
+        s.rules.ratioRule = RatioRule(upper:120)
+        XCTAssertTrue(s.ratioCursor == nil)
+    }
 }
