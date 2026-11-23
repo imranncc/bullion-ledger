@@ -8,4 +8,7 @@ final class AlertRulesTests: ExampleTests {
     func testRejectAResetDistanceEqualToTheUpperLimit() {
         XCTAssertTrue(!rule(nil,5,5))
     }
+    func testPermitALowerOnlyWatch() {
+        XCTAssertTrue(rule(70,nil,1))
+    }
 }
