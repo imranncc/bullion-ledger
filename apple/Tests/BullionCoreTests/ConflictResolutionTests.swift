@@ -10,4 +10,8 @@ final class ConflictResolutionTests: ExampleTests {
         remote.holdings[0].quantity = 3
         XCTAssertTrue(direction(s,remote) == .pull)
     }
+    func testPushASoleLocalRuleEdit() {
+        s.rules.reviewDay = 3
+        XCTAssertTrue(direction(s,remote) == .push)
+    }
 }
