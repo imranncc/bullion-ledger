@@ -39,4 +39,8 @@ final class RestoreBoundariesTests: ExampleTests {
         s.outbox.append(NotificationItem(eventID:s.events[0].id,createdAt:now))
         XCTAssertTrue(!saveable(s))
     }
+    func testStopACorruptedRetryCountAtImport() {
+        s.outbox[0].attempts = -1
+        XCTAssertTrue(!saveable(s))
+    }
 }
