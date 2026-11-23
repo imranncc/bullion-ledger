@@ -81,3 +81,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Suspend a ratio across incompatible market hours](cases/054.md)
 - [Reject a platinum price without observation time](cases/055.md)
 - [Reject an orphan copper timestamp](cases/056.md)
+- [Block a nonfinite denominator](cases/057.md)

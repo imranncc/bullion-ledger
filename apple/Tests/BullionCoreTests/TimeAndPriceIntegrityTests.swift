@@ -35,4 +35,8 @@ final class TimeAndPriceIntegrityTests: ExampleTests {
         q.copperAt = now
         XCTAssertTrue(!q.isFresh(at:now))
     }
+    func testBlockANonfiniteDenominator() {
+        q.silverCAD = .nan
+        XCTAssertTrue(!q.isFresh(at:now))
+    }
 }
