@@ -119,3 +119,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Keep review days valid in every February](cases/080.md)
 - [Require a strict lower allocation boundary](cases/081.md)
 - [Disallow a negative trade minimum](cases/082.md)
+- [Enforce the history bound on otherwise valid quotes](cases/083.md)
