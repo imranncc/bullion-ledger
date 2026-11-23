@@ -42,3 +42,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Prevent a fine fraction above one](cases/024.md)
 - [Require a timestamp for a private ask](cases/025.md)
 - [Validate the bid independently of a usable ask](cases/026.md)
+- [Reject an invalid acquisition clock](cases/027.md)
