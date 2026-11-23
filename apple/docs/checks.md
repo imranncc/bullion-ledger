@@ -136,3 +136,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Give reward fields precedence over catalog metadata](cases/094.md)
 - [Stop a downgrade that strips reward metadata](cases/095.md)
 - [Refuse an unsupported future writer](cases/096.md)
+
+## Conflict resolution
+
+- [Ignore quote-only changes during reconciliation](cases/097.md)
