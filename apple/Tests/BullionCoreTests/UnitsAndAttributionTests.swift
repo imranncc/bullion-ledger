@@ -16,4 +16,9 @@ final class UnitsAndAttributionTests: ExampleTests {
         h.metal = .copper
         XCTAssertTrue(abs(h.fineOunces - 14.58333333) < 0.00001)
     }
+    func testAvoidASecondPurityHaircutOnFineWeights() {
+        h.purity = 0.75
+        h.usesFineWeight = true
+        XCTAssertTrue(h.fineOunces == 1)
+    }
 }
