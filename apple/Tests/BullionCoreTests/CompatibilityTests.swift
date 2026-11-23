@@ -21,4 +21,9 @@ final class CompatibilityTests: ExampleTests {
         s.holdings[0].manufacturer = "Example"
         XCTAssertTrue(Portfolio(s).writer == 2)
     }
+    func testGiveRewardFieldsPrecedenceOverCatalogMetadata() {
+        s.holdings[0].metal = .platinum
+        s.holdings[0].rewardPolicy = .noReward
+        XCTAssertTrue(Portfolio(s).writer == 3)
+    }
 }
