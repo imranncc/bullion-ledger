@@ -30,4 +30,10 @@ final class PhysicalIntakeTests: ExampleTests {
         h.observedAskCAD = 20
         XCTAssertTrue(!valid(h))
     }
+    func testValidateTheBidIndependentlyOfAUsableAsk() {
+        h.observedAt = now
+        h.observedAskCAD = 20
+        h.observedBidCAD = -1
+        XCTAssertTrue(!valid(h))
+    }
 }
