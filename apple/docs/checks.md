@@ -86,3 +86,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Private resale
 
 - [Exclude ask-only lots from resale coverage](cases/058.md)
+- [Count expired bids separately from missing bids](cases/059.md)
