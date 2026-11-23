@@ -75,3 +75,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 
 - [Accept aligned observations at the inclusive age limit](cases/049.md)
 - [Reject a stale fetch with fresh metal timestamps](cases/050.md)
+- [Permit the exact clock allowance](cases/051.md)
