@@ -11,4 +11,10 @@ final class RewardReconciliationTests: ExampleTests {
         h.costCAD = 100
         XCTAssertTrue(h.rewardCAD == 0)
     }
+    func testHonorAnExplicitOptOutOverLegacyNotes() {
+        h.notes = "Costco item gross cost before executive reward"
+        h.rewardPolicy = .noReward
+        h.costCAD = 100
+        XCTAssertTrue(h.netCostCAD == 100)
+    }
 }
