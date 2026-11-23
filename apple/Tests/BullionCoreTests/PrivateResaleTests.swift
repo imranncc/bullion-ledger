@@ -24,4 +24,10 @@ final class PrivateResaleTests: ExampleTests {
         q.goldAt = at(-90000)
         XCTAssertTrue(resale(h,q).comparableLots == 0)
     }
+    func testScaleTheBidDiscountByFineContent() {
+        h.observedBidCAD = 2900
+        h.observedAt = now
+        h.purity = 0.5
+        XCTAssertTrue(resale(h,q).bidMinusSpotCAD == -50)
+    }
 }
