@@ -44,4 +44,8 @@ final class UnitsAndAttributionTests: ExampleTests {
         h.costCAD = 500
         XCTAssertTrue(value([h,Sample.lot(.silver)],q).knownCostGainCAD == 2500)
     }
+    func testTreatAnExplicitZeroCostAsCovered() {
+        h.costCAD = 0
+        XCTAssertTrue(value([h],q).costCoverageCount == 1)
+    }
 }
