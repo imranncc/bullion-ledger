@@ -30,4 +30,7 @@ final class CompatibilityTests: ExampleTests {
         remote.holdings[0].rewardPolicy = .noReward
         XCTAssertTrue(!accept(s,remote,2))
     }
+    func testRefuseAnUnsupportedFutureWriter() {
+        XCTAssertTrue(!accept(s,remote,4))
+    }
 }
