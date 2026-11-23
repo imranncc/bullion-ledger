@@ -7,4 +7,8 @@ final class TimeAndPriceIntegrityTests: ExampleTests {
         q.silverAt = q.goldAt
         XCTAssertTrue(q.isFresh(at:now))
     }
+    func testRejectAStaleFetchWithFreshMetalTimestamps() {
+        q.fetchedAt = at(-86401)
+        XCTAssertTrue(!q.isFresh(at:now))
+    }
 }
