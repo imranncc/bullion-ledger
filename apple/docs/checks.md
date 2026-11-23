@@ -97,3 +97,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Keep change after whole-piece rounding](cases/064.md)
 - [Respect the available piece count before spending](cases/065.md)
 - [Account for fine content in purchase capacity](cases/066.md)
+- [Apply the trade floor to the smaller purchase leg](cases/067.md)
