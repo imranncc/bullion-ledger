@@ -35,4 +35,8 @@ final class RestoreBoundariesTests: ExampleTests {
         s.events = []
         XCTAssertTrue(!saveable(s))
     }
+    func testPreventTwoDeliveryRecordsForOneEvent() {
+        s.outbox.append(NotificationItem(eventID:s.events[0].id,createdAt:now))
+        XCTAssertTrue(!saveable(s))
+    }
 }

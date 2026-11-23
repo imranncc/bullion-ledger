@@ -123,3 +123,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Inspect a malformed quote buried in history](cases/084.md)
 - [Reject a repeated semantic event with a new identity](cases/085.md)
 - [Require a parent event for every queued item](cases/086.md)
+- [Prevent two delivery records for one event](cases/087.md)
