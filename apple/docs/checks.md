@@ -132,3 +132,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Require catalog support for extra metals](cases/090.md)
 - [Preserve explicit gross weight metadata](cases/091.md)
 - [Protect nonlegacy mass units](cases/092.md)
+- [Recognize manufacturer metadata without a product list](cases/093.md)

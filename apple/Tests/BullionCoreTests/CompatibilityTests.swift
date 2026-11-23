@@ -17,4 +17,8 @@ final class CompatibilityTests: ExampleTests {
         s.holdings[0].unit = .pounds
         XCTAssertTrue(Portfolio(s).writer == 2)
     }
+    func testRecognizeManufacturerMetadataWithoutAProductList() {
+        s.holdings[0].manufacturer = "Example"
+        XCTAssertTrue(Portfolio(s).writer == 2)
+    }
 }
