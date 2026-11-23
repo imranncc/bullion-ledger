@@ -40,4 +40,8 @@ final class UnitsAndAttributionTests: ExampleTests {
     func testDistinguishAnEmptyPositionFromAMissingQuote() {
         XCTAssertTrue(value([],q).pricedCAD(for:.silver) == 0 && value([],q).pricedCAD(for:.copper) == nil)
     }
+    func testExcludeUnknownBasisFromComparableGains() {
+        h.costCAD = 500
+        XCTAssertTrue(value([h,Sample.lot(.silver)],q).knownCostGainCAD == 2500)
+    }
 }
