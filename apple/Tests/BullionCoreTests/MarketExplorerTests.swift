@@ -43,5 +43,7 @@ final class MarketExplorerTests: XCTestCase {
         XCTAssertEqual(try DailyMarketProvider.decode(synthetic, for: "2026-09-22").price(.platinum), 2000)
     }
 
-
+    func testMonthlyProviderRejectsMalformedWorkbook() {
+        XCTAssertThrowsError(try MonthlyMarketProvider.decode(workbook: Data(repeating: 0, count: 30), exchange: Data()))
+    }
 }
