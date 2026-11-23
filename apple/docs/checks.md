@@ -61,3 +61,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Reward reconciliation
 
 - [Keep a missing receipt out of reward estimates](cases/039.md)
+- [Require both legacy markers before inferring a reward](cases/040.md)
