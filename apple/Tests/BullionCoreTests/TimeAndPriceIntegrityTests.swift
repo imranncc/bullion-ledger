@@ -15,4 +15,8 @@ final class TimeAndPriceIntegrityTests: ExampleTests {
         q.goldAt = at(300)
         XCTAssertTrue(q.isFresh(at:now))
     }
+    func testRejectAClockAheadOfTheAllowedDrift() {
+        q.silverAt = at(301)
+        XCTAssertTrue(!q.isFresh(at:now))
+    }
 }
