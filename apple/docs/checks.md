@@ -129,3 +129,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Compatibility
 
 - [Allow legacy writers for simple troy lots](cases/089.md)
+- [Require catalog support for extra metals](cases/090.md)
