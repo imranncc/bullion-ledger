@@ -31,4 +31,10 @@ final class UnitsAndAttributionTests: ExampleTests {
         h.metal = .platinum
         XCTAssertTrue(value([h,Sample.lot(.silver)],q).silverFraction == 1)
     }
+    func testKeepAllCopperAllocationUndefined() {
+        q.copperCAD = 1
+        q.copperAt = now
+        h.metal = .copper
+        XCTAssertTrue(value([h],q).silverFraction == nil)
+    }
 }
