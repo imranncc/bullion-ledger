@@ -9,4 +9,8 @@ final class CompatibilityTests: ExampleTests {
         s.holdings[0].metal = .platinum
         XCTAssertTrue(Portfolio(s).writer == 2)
     }
+    func testPreserveExplicitGrossWeightMetadata() {
+        s.holdings[0].usesFineWeight = false
+        XCTAssertTrue(Portfolio(s).writer == 2)
+    }
 }

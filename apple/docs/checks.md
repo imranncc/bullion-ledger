@@ -130,3 +130,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 
 - [Allow legacy writers for simple troy lots](cases/089.md)
 - [Require catalog support for extra metals](cases/090.md)
+- [Preserve explicit gross weight metadata](cases/091.md)
