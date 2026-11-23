@@ -23,4 +23,9 @@ final class ConflictResolutionTests: ExampleTests {
         s.holdings = []
         XCTAssertTrue(SyncChoice.compare(base:nil,local:Portfolio(s),remote:Portfolio(remote)) == .review)
     }
+    func testConvergeIndependentlyIdenticalChanges() {
+        s.rules.reviewDay = 3
+        remote.rules.reviewDay = 3
+        XCTAssertTrue(direction(s,remote) == .unchanged)
+    }
 }
