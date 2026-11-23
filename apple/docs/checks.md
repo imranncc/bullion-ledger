@@ -77,3 +77,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Reject a stale fetch with fresh metal timestamps](cases/050.md)
 - [Permit the exact clock allowance](cases/051.md)
 - [Reject a clock ahead of the allowed drift](cases/052.md)
+- [Keep the one-hour pair boundary inclusive](cases/053.md)
