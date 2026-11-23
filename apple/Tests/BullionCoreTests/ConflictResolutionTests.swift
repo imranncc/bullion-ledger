@@ -14,4 +14,9 @@ final class ConflictResolutionTests: ExampleTests {
         s.rules.reviewDay = 3
         XCTAssertTrue(direction(s,remote) == .push)
     }
+    func testSurfaceDivergentEditsOnBothSides() {
+        s.holdings = []
+        remote.rules.reviewDay = 3
+        XCTAssertTrue(direction(s,remote) == .review)
+    }
 }
