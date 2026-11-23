@@ -90,3 +90,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Preserve valid proceeds without matching spot](cases/060.md)
 - [Compare a bid against its own metal clock](cases/061.md)
 - [Scale the bid discount by fine content](cases/062.md)
+
+## Trade execution
+
+- [Match the web example after both fees](cases/063.md)
