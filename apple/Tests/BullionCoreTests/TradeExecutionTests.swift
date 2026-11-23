@@ -22,4 +22,8 @@ final class TradeExecutionTests: ExampleTests {
         offer.buyAvailableUnits = 1
         XCTAssertTrue(swap(offer,100) == nil)
     }
+    func testDoNotSellARemovedHolding() {
+        offer.holdingID = UUID()
+        XCTAssertTrue(swap(offer) == nil)
+    }
 }
