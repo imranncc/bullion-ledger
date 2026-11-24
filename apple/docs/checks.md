@@ -182,3 +182,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Split an intraday outage longer than one hour](cases/128.md)
 - [Keep an exact one-hour gap connected](cases/129.md)
 - [Clip closes beyond the requested day](cases/130.md)
+- [Prevent future closes from entering a historical window](cases/131.md)

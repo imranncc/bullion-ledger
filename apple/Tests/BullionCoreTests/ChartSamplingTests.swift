@@ -35,4 +35,8 @@ final class ChartSamplingTests: ExampleTests {
         chart.tenMinute = [.gold:[at(-86401):1,now:2]]
         XCTAssertTrue(marks(.gold).count == 1)
     }
+    func testPreventFutureClosesFromEnteringAHistoricalWindow() {
+        chart.tenMinute = [.gold:[at(1):2]]
+        XCTAssertTrue(marks(.gold).isEmpty)
+    }
 }
