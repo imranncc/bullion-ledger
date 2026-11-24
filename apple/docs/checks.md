@@ -179,3 +179,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Refuse a zero close in the ratio denominator](cases/125.md)
 - [Prefer sampled closes over the spot fallback](cases/126.md)
 - [Retain sparse spot data when closes are absent](cases/127.md)
+- [Split an intraday outage longer than one hour](cases/128.md)
