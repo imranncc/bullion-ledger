@@ -36,4 +36,8 @@ final class ConflictResolutionTests: ExampleTests {
         s.holdings = []
         XCTAssertTrue(!pull(&s,remote) && s.holdings.isEmpty)
     }
+    func testKeepFreshMonitorValuesThroughAConfirmedPull() {
+        s.quote = nil
+        XCTAssertTrue(pull(&s,remote) && s.quote == nil)
+    }
 }

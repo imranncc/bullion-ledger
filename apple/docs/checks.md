@@ -147,3 +147,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Converge independently identical changes](cases/102.md)
 - [Reject a stale preview after a remote edit](cases/103.md)
 - [Protect local drafts during confirmation](cases/104.md)
+- [Keep fresh monitor values through a confirmed pull](cases/105.md)
