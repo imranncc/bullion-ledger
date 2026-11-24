@@ -17,4 +17,8 @@ final class LocalAlertConsentTests: ExampleTests {
         gate.consent = nil
         XCTAssertTrue(pending(s) == 0)
     }
+    func testSuppressStaleResultsAfterAFailedRefresh() {
+        s.quoteError = "offline"
+        XCTAssertTrue(pending(s) == 0)
+    }
 }

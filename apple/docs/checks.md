@@ -157,3 +157,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Keep pre-consent events out of the queue](cases/109.md)
 - [Require explicit device permission](cases/110.md)
 - [Stop selecting events after consent is withdrawn](cases/111.md)
+- [Suppress stale results after a failed refresh](cases/112.md)
