@@ -32,4 +32,8 @@ final class ConflictResolutionTests: ExampleTests {
         remote.rules.targetSilver = 0.11
         XCTAssertTrue(!pull(&s,remote))
     }
+    func testProtectLocalDraftsDuringConfirmation() {
+        s.holdings = []
+        XCTAssertTrue(!pull(&s,remote) && s.holdings.isEmpty)
+    }
 }
