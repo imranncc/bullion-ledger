@@ -171,3 +171,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Bypass cache reuse on clock rollback](cases/120.md)
 - [Keep a stale metal out of the ratio face](cases/121.md)
 - [Distinguish an empty cache from a stale pair](cases/122.md)
+
+## Chart sampling
+
+- [Intersect gold and silver closes by timestamp](cases/123.md)
