@@ -150,3 +150,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Keep fresh monitor values through a confirmed pull](cases/105.md)
 - [Roll back a malformed incoming snapshot](cases/106.md)
 - [Preserve the receiving outbox during replacement](cases/107.md)
+
+## Local alert consent
+
+- [Admit an event created at opt-in](cases/108.md)
