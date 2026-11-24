@@ -183,3 +183,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Keep an exact one-hour gap connected](cases/129.md)
 - [Clip closes beyond the requested day](cases/130.md)
 - [Prevent future closes from entering a historical window](cases/131.md)
+- [Keep monthly windows free of daily samples](cases/132.md)

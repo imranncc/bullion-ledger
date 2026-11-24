@@ -39,4 +39,8 @@ final class ChartSamplingTests: ExampleTests {
         chart.tenMinute = [.gold:[at(1):2]]
         XCTAssertTrue(marks(.gold).isEmpty)
     }
+    func testKeepMonthlyWindowsFreeOfDailySamples() {
+        chart.daily = [day]
+        XCTAssertTrue(marks(.gold,.year).isEmpty)
+    }
 }
