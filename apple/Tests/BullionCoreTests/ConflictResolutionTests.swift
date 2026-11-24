@@ -44,4 +44,9 @@ final class ConflictResolutionTests: ExampleTests {
         remote.holdings[0].quantity = -1
         XCTAssertTrue(!replace(&s,remote) && s.holdings[0].quantity == 2)
     }
+    func testPreserveTheReceivingOutboxDuringReplacement() {
+        remote.outbox = []
+        remote.holdings = []
+        XCTAssertTrue(replace(&s,remote) && s.outbox.count == 1 && s.holdings.isEmpty)
+    }
 }
