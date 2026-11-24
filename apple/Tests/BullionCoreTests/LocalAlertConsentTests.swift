@@ -21,4 +21,8 @@ final class LocalAlertConsentTests: ExampleTests {
         s.quoteError = "offline"
         XCTAssertTrue(pending(s) == 0)
     }
+    func testHonorDisabledRulesBeforeDelivery() {
+        s.rules.enabled = false
+        XCTAssertTrue(pending(s) == 0)
+    }
 }
