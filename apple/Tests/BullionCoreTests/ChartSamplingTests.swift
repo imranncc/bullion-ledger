@@ -19,4 +19,8 @@ final class ChartSamplingTests: ExampleTests {
         chart.intraday = [q]
         XCTAssertTrue(marks(.gold).first?.value == 10)
     }
+    func testRetainSparseSpotDataWhenClosesAreAbsent() {
+        chart.intraday = [q]
+        XCTAssertTrue(marks(.silver).first?.kind == .spot)
+    }
 }
