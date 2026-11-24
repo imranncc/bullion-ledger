@@ -14,4 +14,8 @@ final class WidgetSnapshotTests: ExampleTests {
         q.fetchedAt = at(1)
         XCTAssertTrue(!QuoteCard.reuse(q,at:now))
     }
+    func testKeepAStaleMetalOutOfTheRatioFace() {
+        q.silverAt = at(-90000)
+        XCTAssertTrue(QuoteCard.text(q,at:now) == "Stale")
+    }
 }
