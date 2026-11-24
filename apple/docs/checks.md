@@ -163,3 +163,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Do not redeliver simulated alerts](cases/115.md)
 - [Drop events at the full-day boundary](cases/116.md)
 - [Quarantine future delivery times](cases/117.md)
+
+## Widget snapshot
+
+- [Avoid a refresh inside the cache interval](cases/118.md)
