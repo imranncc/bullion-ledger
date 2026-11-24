@@ -5,4 +5,8 @@ final class LocalAlertConsentTests: ExampleTests {
     func testAdmitAnEventCreatedAtOptIn() {
         XCTAssertTrue(pending(s) == 1)
     }
+    func testKeepPreConsentEventsOutOfTheQueue() {
+        s.outbox[0].createdAt = at(-1)
+        XCTAssertTrue(pending(s) == 0)
+    }
 }
