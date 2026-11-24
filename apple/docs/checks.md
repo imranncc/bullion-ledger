@@ -161,3 +161,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Honor disabled rules before delivery](cases/113.md)
 - [Suppress events without market data](cases/114.md)
 - [Do not redeliver simulated alerts](cases/115.md)
+- [Drop events at the full-day boundary](cases/116.md)

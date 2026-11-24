@@ -33,4 +33,9 @@ final class LocalAlertConsentTests: ExampleTests {
         s.outbox[0].status = .simulated
         XCTAssertTrue(pending(s) == 0)
     }
+    func testDropEventsAtTheFullDayBoundary() {
+        gate.consent = at(-90000)
+        s.outbox[0].createdAt = at(-86400)
+        XCTAssertTrue(pending(s) == 0)
+    }
 }
