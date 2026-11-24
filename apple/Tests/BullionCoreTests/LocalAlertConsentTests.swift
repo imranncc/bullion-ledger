@@ -38,4 +38,8 @@ final class LocalAlertConsentTests: ExampleTests {
         s.outbox[0].createdAt = at(-86400)
         XCTAssertTrue(pending(s) == 0)
     }
+    func testQuarantineFutureDeliveryTimes() {
+        s.outbox[0].createdAt = at(1)
+        XCTAssertTrue(pending(s) == 0)
+    }
 }
