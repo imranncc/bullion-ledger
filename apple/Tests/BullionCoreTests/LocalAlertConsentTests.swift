@@ -29,4 +29,8 @@ final class LocalAlertConsentTests: ExampleTests {
         s.quote = nil
         XCTAssertTrue(pending(s) == 0)
     }
+    func testDoNotRedeliverSimulatedAlerts() {
+        s.outbox[0].status = .simulated
+        XCTAssertTrue(pending(s) == 0)
+    }
 }
