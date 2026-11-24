@@ -186,3 +186,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Keep monthly windows free of daily samples](cases/132.md)
 - [Preserve the source kind of monthly averages](cases/133.md)
 - [Omit a missing supplemental series](cases/134.md)
+- [Date a ratio by its older leg](cases/135.md)
