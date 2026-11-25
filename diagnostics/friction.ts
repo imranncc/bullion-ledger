@@ -14,3 +14,9 @@ export function decompose(fee:number) {
   const a=leg(0),b=leg(fee);return a==null||b==null?null:[Math.round((1-a)*10000),Math.round((a-b)*10000)];
 }
 observe("Separate spread loss from fixed fee loss", [decompose(30),decompose(0)], [[1000, 190], [1000, 0]]);
+
+export function asymmetric(first:number,last:number) {
+  const amount=(3000-first)/30;
+  return first<0||last<0||amount*30<=last?null:+((amount*30-last)/3000).toFixed(4);
+}
+observe("Compare unequal fees on the two legs", [asymmetric(30,60),asymmetric(0,3000)], [0.97, null]);
