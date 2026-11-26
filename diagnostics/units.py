@@ -18,3 +18,11 @@ def direction(a,b):
 
 
 observe('Prevent direction labels from masking flat closes', [direction(10,10),direction(10,9),direction(9,10)], ['flat', 'down', 'up'])
+
+
+def tiny(a,b):
+    v,u=change(a,b,'price')
+    return round(v,2),v>0
+
+
+observe('Keep unrounded moves when testing a claimed direction', [tiny(100,100.001),tiny(100,100)], [[0, True], [0, False]])
