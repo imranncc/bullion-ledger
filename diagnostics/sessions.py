@@ -26,3 +26,11 @@ def bad(low,high,close):
 
 
 observe('Reject inconsistent daily highs and lows', [bad(10,9,9),bad(10,10,10),bad(0,10,8)], [True, False, True])
+
+
+def last(cutoff):
+    visible=bars([(k,*v) for k,v in series.items()],cutoff)
+    return max(visible,default=None)
+
+
+observe('Keep an incomplete last day outside every comparison', [last('2026-11-12'),last('2026-11-13'),last('2026-11-14')], [None, '2026-11-12', '2026-11-13'])
