@@ -24,3 +24,11 @@ def exposure(rows):
 
 
 observe('Report transition exposure instead of annualizing sparse rows', [exposure(sample),exposure(sample[:1])], [0.5, None])
+
+
+def side(row):
+    v=row['silver_change_pct']
+    return 'reduced' if v<0 else 'increased' if v>0 else 'unchanged'
+
+
+observe('Flag the direction of a reset before taking absolute values', [side(study(sample,'2026-01',7.5,12.5)['resets'][0]),side({'silver_change_pct':20})], ['reduced', 'increased'])
