@@ -11,3 +11,10 @@ def tails(tokens):
 
 
 observe('Retain both tails of the plausibility window', [tails([1300,1301,2699,2700])], [['manual outlier', 'outside range', 'outside range', 'manual outlier']])
+
+
+def numbers(tokens):
+    return [probe(t) for t in tokens]
+
+
+observe('Recognize grouped thousands without accepting broken commas', [numbers(['$2,000.00','2,00','2.0K'])], [['inside range', 'unparsed', 'inside range']])
