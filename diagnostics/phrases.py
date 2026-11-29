@@ -12,3 +12,11 @@ def spans(cues,phrases):
 
 
 observe('Count overlapping phrases only once per source span', [spans([('01','gold price')],['price','gold','GOLD'])], [[['gold', 'price']]])
+
+
+def reason(text,speaker):
+    if not speaker:return 'unattributed'
+    return 'question' if '?' in text else 'inspect'
+
+
+observe('Distinguish quoted terms from a speaker attribution', [reason('Gold?',True),reason('gold',False),reason('gold',True)], ['question', 'unattributed', 'inspect'])
