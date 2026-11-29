@@ -40,3 +40,10 @@ def gap(months):
 
 
 observe('Reject a missing month across otherwise matching series', [gap(['2025-12','2026-02']),gap(['2025-12','2026-01'])], [True, False])
+
+
+def loss(amount):
+    return path([-amount,50])
+
+
+observe('Separate a total loss from impossible percentage moves', [loss(100),rejected(lambda:loss(101))], [[-100, -100], True])
