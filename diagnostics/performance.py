@@ -33,3 +33,10 @@ def recovery(levels):
 
 
 observe('Locate the first drawdown trough and recovery', [recovery([1.2,.9,1.1,1.2]),recovery([.8,.9])], [[1, 3], [0, None]])
+
+
+def gap(months):
+    return rejected(lambda:list(compare(months,{'x':dict.fromkeys(months,100)})))
+
+
+observe('Reject a missing month across otherwise matching series', [gap(['2025-12','2026-02']),gap(['2025-12','2026-01'])], [True, False])
