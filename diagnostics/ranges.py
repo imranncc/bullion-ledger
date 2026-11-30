@@ -18,3 +18,11 @@ def numbers(tokens):
 
 
 observe('Recognize grouped thousands without accepting broken commas', [numbers(['$2,000.00','2,00','2.0K'])], [['inside range', 'unparsed', 'inside range']])
+
+
+def quantity(token,suffix):
+    if suffix.lower() in {'days','million','percent','%','years'}:return 'different unit'
+    return probe(token)
+
+
+observe('Quarantine units that resemble a market price', [quantity('2000','days'),quantity('2000','USD'),quantity('2000','%')], ['different unit', 'inside range', 'different unit'])
