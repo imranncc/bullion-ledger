@@ -1,0 +1,17 @@
+from diagnostics.observe import observe, rejected
+from markets.horizons import windows
+from datetime import date,timedelta
+
+def synthetic(n):
+    start=date(2026,1,1)
+    return {(start+timedelta(days=i)).isoformat():100+i for i in range(n)}
+
+
+def eligibility(series,day,sign,h):
+    if sign is None:return 'conflict'
+    remaining=sum(d>day for d in series)
+    if not remaining:return 'no next close'
+    return 'ready' if remaining>max(h,5) else 'short window'
+
+
+observe('Report skipped comparisons by eligibility reason', [[eligibility(synthetic(8),d,s,1) for d,s in [('2026-01-01',1),('2026-01-03',1),('2026-01-09',1),('2026-01-01',None)]]], [['ready', 'short window', 'no next close', 'conflict']])
