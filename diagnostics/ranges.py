@@ -26,3 +26,11 @@ def quantity(token,suffix):
 
 
 observe('Quarantine units that resemble a market price', [quantity('2000','days'),quantity('2000','USD'),quantity('2000','%')], ['different unit', 'inside range', 'different unit'])
+
+
+def distance(value,lo,hi):
+    if lo>hi:raise ValueError('Inverted bar')
+    return value-min(hi,max(lo,value))
+
+
+observe('Report the distance outside the nearest range edge', [distance(1890,1900,2100),distance(2100,1900,2100),distance(2105,1900,2100)], [-10, 0, 5])
