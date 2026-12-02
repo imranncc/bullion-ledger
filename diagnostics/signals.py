@@ -16,3 +16,11 @@ def speakers(rows):
 
 
 observe('Keep different speakers separate before grouping signs', [speakers([('a','X','01',1),('b','X','01',-1)])], [{'a': [['X', '01', 1]], 'b': [['X', '01', -1]]}])
+
+
+def coverage(rows):
+    groups=list(consolidate(rows))
+    return len(rows),len(groups),sum(x[2] is None for x in groups)
+
+
+observe('Count excluded dates before reporting direction matches', [coverage([('a','01',1),('a','01',1),('a','01',-1),('a','02',1)])], [[4, 2, 1]])
