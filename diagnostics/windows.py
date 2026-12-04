@@ -29,3 +29,10 @@ def horizons(series,signals):
 
 
 observe('Show the sensitivity of coverage to horizon length', [horizons(synthetic(23),dict.fromkeys(list(synthetic(5)),1))], [[5, 5, 2]])
+
+
+def spacing(series,days):
+    return [[r['upload'] for r in windows(series,dict.fromkeys(days,1),5,spaced)] for spaced in (False,True)]
+
+
+observe('Exclude overlapping exposures that share an endpoint', [spacing(synthetic(16),['2026-01-01','2026-01-06','2026-01-07'])], [[['2026-01-01', '2026-01-06', '2026-01-07'], ['2026-01-01', '2026-01-07']]])
