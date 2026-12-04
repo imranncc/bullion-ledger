@@ -31,3 +31,11 @@ def availability(payload):
 
 
 observe('Distinguish an empty saved file from missing bytes', [[availability(x) for x in [None,b'',b' ',b'example']]], [['not saved', 'empty', 'empty', 'inspect']])
+
+
+def collision(keys):
+    with TemporaryDirectory() as tmp:
+        return rejected(lambda:register(tmp,[(k,None) for k in keys]))
+
+
+observe('Identify reused source IDs before resolving links', [collision(['a','b']),collision(['a','a'])], [False, True])
