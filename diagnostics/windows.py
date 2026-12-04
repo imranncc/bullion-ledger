@@ -22,3 +22,10 @@ def baseline(rows):
 
 
 observe('Match the baseline to the same eligible observations', [baseline(list(windows(synthetic(9),{'2026-01-01':-1,'2026-01-02':1},5)))], [[2, 1, 2, 0]])
+
+
+def horizons(series,signals):
+    return [len(list(windows(series,signals,h))) for h in (1,5,20)]
+
+
+observe('Show the sensitivity of coverage to horizon length', [horizons(synthetic(23),dict.fromkeys(list(synthetic(5)),1))], [[5, 5, 2]])
