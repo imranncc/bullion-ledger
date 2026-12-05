@@ -192,3 +192,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Candle reconstruction
 
 - [Order the opening sample by time instead of price](cases/137.md)
+- [Retain an interior high and low](cases/138.md)
