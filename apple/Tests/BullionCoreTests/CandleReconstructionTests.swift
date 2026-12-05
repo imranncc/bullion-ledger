@@ -14,4 +14,7 @@ final class CandleReconstructionTests: ExampleTests {
     func testSkipEmptyHoursBetweenObservedBuckets() {
         XCTAssertTrue(Candle.hours([at(-7200):4,now:5],through:now).count == 2)
     }
+    func testSeparateTheExactUtcHourFromThePriorBucket() {
+        XCTAssertTrue(Candle.hours([at(-1):4,now:5],through:now).count == 2)
+    }
 }
