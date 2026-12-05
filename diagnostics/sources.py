@@ -39,3 +39,10 @@ def collision(keys):
 
 
 observe('Identify reused source IDs before resolving links', [collision(['a','b']),collision(['a','a'])], [False, True])
+
+
+def families(items):
+    return len({family for family,digest in items}),len({digest for family,digest in items})
+
+
+observe('Group alternate renderings of a single source', [families([('document','xml'),('document','html'),('other','pdf')])], [[2, 3]])
