@@ -193,3 +193,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 
 - [Order the opening sample by time instead of price](cases/137.md)
 - [Retain an interior high and low](cases/138.md)
+- [Keep the last elapsed sample as the close](cases/139.md)

@@ -8,4 +8,7 @@ final class CandleReconstructionTests: ExampleTests {
     func testRetainAnInteriorHighAndLow() {
         XCTAssertTrue(bars.first?.high == 10 && bars.first?.low == 2)
     }
+    func testKeepTheLastElapsedSampleAsTheClose() {
+        XCTAssertTrue(bars.first?.close == 7)
+    }
 }
