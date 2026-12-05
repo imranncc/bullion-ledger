@@ -17,4 +17,7 @@ final class CandleReconstructionTests: ExampleTests {
     func testSeparateTheExactUtcHourFromThePriorBucket() {
         XCTAssertTrue(Candle.hours([at(-1):4,now:5],through:now).count == 2)
     }
+    func testFilterNonfiniteSamplesBeforeFindingExtrema() {
+        XCTAssertTrue(Candle.hours([at(-1):.infinity,at(-2):2],through:now).first?.high == 2)
+    }
 }
