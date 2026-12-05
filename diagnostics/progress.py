@@ -41,3 +41,11 @@ def state(paused,pending,added):
 
 
 observe('Keep paused work separate from empty work', [state(True,3,1),state(False,0,1),state(False,4,0)], ['paused', 'first pass complete', 'stalled'])
+
+
+def outstanding(inventory,done):
+    if not set(done)<=set(inventory):raise ValueError('Unknown completion')
+    return [k for k in inventory if k not in set(done)]
+
+
+observe('Reconcile out-of-order batch completions against the inventory', [outstanding(['a','b','c'],['c','a']),rejected(lambda:outstanding(['a'],['b']))], [['b'], True])
