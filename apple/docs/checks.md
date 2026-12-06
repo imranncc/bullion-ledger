@@ -198,3 +198,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Separate the exact UTC hour from the prior bucket](cases/141.md)
 - [Filter nonfinite samples before finding extrema](cases/142.md)
 - [Exclude an unfinished future observation](cases/143.md)
+- [Leave unsupported demo instruments empty](cases/144.md)
