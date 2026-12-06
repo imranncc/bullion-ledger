@@ -26,4 +26,7 @@ final class CandleReconstructionTests: ExampleTests {
     func testLeaveUnsupportedDemoInstrumentsEmpty() {
         XCTAssertTrue(Candle.example(.copper).isEmpty)
     }
+    func testKeepTheSilverChartOnItsOwnPriceScale() {
+        XCTAssertTrue(Candle.example(.silver).last?.close == 32)
+    }
 }
