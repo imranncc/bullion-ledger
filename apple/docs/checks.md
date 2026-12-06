@@ -210,3 +210,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Keep the available budget separate from entry fees](cases/150.md)
 - [Reject an impossible full return spread](cases/151.md)
 - [Guard the contribution denominator](cases/152.md)
+
+## Confirmation flow
+
+- [Stop confirmation without a preview](cases/153.md)
