@@ -208,3 +208,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Preserve the unshocked baseline beside the projection](cases/148.md)
 - [Reject nonfinite portfolio projections](cases/149.md)
 - [Keep the available budget separate from entry fees](cases/150.md)
+- [Reject an impossible full return spread](cases/151.md)
