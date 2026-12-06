@@ -204,3 +204,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Stress scenarios
 
 - [Distinguish a complete loss from missing prices](cases/146.md)
+- [Reject shocks that imply a negative spot price](cases/147.md)
