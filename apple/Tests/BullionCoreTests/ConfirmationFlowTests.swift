@@ -19,4 +19,10 @@ final class ConfirmationFlowTests: ExampleTests {
         draft.confirm()
         XCTAssertTrue(draft.message.hasPrefix("Conflict"))
     }
+    func testPreserveANewLocalEditDuringAPendingPull() {
+        draft.preview()
+        draft.changeLocal()
+        draft.confirm()
+        XCTAssertTrue(draft.local.holdings[0].quantity == 3)
+    }
 }
