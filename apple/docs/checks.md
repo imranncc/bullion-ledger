@@ -223,3 +223,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Apple targets
 
 - [Run the fictional ledger and conflict exercise in SwiftUI](cases/159.md)
+- [Embed the sample ratio widget in an unsigned phone build](cases/160.md)
