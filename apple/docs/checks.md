@@ -219,3 +219,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Preserve a new local edit during a pending pull](cases/156.md)
 - [Consume a confirmation after success](cases/157.md)
 - [Recover from conflict through a fresh comparison](cases/158.md)
+
+## Apple targets
+
+- [Run the fictional ledger and conflict exercise in SwiftUI](cases/159.md)
