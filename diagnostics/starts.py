@@ -16,3 +16,11 @@ def invalid(rows):
 
 
 observe('Reject reversed or duplicated study windows', [invalid(sample),invalid(sample+sample[-1:]),invalid(sample[::-1])], [False, True, True])
+
+
+def exposure(rows):
+    run=study(rows,rows[0]['month'],7.5,12.5)
+    return len(run['events'])/(len(rows)-1) if len(rows)>1 else None
+
+
+observe('Report transition exposure instead of annualizing sparse rows', [exposure(sample),exposure(sample[:1])], [0.5, None])
