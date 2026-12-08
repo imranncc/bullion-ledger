@@ -13,3 +13,9 @@ export function acquisition(holdings: Holding[]) {
   const total=holdings.reduce((sum,h)=>sum+h.costCad!,0);
   return Number.isFinite(total) ? total : null;
 }
+
+export function portable(portfolio:Portfolio, exportedAt:Date) {
+  const clean=validatePortfolio(portfolio);
+  return {app:'Bullion Lab',synthetic:true,exportedAt:exportedAt.toISOString(),currency:'CAD',
+    rules:clean.rules,holdings:clean.holdings.map(({notes,...row})=>({...row,notes:''}))};
+}
