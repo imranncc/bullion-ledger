@@ -20,3 +20,9 @@ export function availability(cash:number,price:number) {
   return !x?'invalid':x.pieces?'available':'insufficient';
 }
 observe("Distinguish no affordable pieces from invalid pricing", [availability(10,0),availability(10,11),availability(10,10)], ["invalid", "insufficient", "available"]);
+
+export function conserves(cash:number,price:number) {
+  const result=wholeUnits(cash,price,1);if(!result)return false;
+  return result.pieces*Math.round(price*100)+Math.round(result.leftCad*100)===Math.round(cash*100)&&result.leftCad<price;
+}
+observe("Check cash conservation at cent boundaries", [conserves(100,33.33),conserves(.30,.10),conserves(10,.001)], [true, true, false]);
