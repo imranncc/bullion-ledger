@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {valuePortfolio,validatePortfolio} from '../lib/bullion/engine';
+import {lot} from '../examples/lot';
+import {fetchQuote} from '../lib/bullion/provider';
+const q=await fetchQuote();
+const tiny={...lot.holdings[0],quantity:1,fineOzPerUnit:Number.MIN_VALUE};
+assert.throws(()=>valuePortfolio(validatePortfolio({...lot,holdings:[tiny]}),{...q,goldCad:.01}),/too small/);
+const p=validatePortfolio({...lot,holdings:[{...lot.holdings[0],metal:'silver'}],rules:{...lot.rules,lowerSilverPct:0,targetSilverPct:1e-310}});
+assert.throws(()=>valuePortfolio(p,q),/numeric limits/);
+assert.equal(valuePortfolio(validatePortfolio({...lot,holdings:[]}),q).drift,'empty');
