@@ -9,3 +9,10 @@ def starts(rows):
 
 
 observe('Compare every feasible starting month with a fixed end', [starts(sample)], [[['2026-01', 3, 1], ['2026-02', 2, 0], ['2026-03', 1, 0]]])
+
+
+def invalid(rows):
+    return rejected(lambda:study(rows,'2026-01',5,15))
+
+
+observe('Reject reversed or duplicated study windows', [invalid(sample),invalid(sample+sample[-1:]),invalid(sample[::-1])], [False, True, True])
