@@ -17,3 +17,10 @@ def segments(months):
 
 
 observe('Partition observations into comparable reference regimes', [segments(['2025-04','2025-05','2025-06'])], [[['2025-04', '2025-05'], ['2025-06']]])
+
+
+def affected(before,after):
+    return [name for name,a,b in zip(['gold','silver'],definitions(before),definitions(after)) if a!=b]
+
+
+observe('Identify which metal changed definition', [affected('1976-06','1976-07'),affected('2025-05','2025-06'),affected('2025-06','2025-07')], [['silver'], ['gold'], []])
