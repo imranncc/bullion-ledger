@@ -1,6 +1,6 @@
 'use client';
 
-import { editLot } from '../ledger';
+import { editLot, acquisition } from '../ledger';
 import { offer } from '../offer';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Check, CheckCheck, ChevronRight, CircleHelp, Download, LayoutDashboard, LoaderCircle, Plus, RefreshCw, Settings2, ShieldCheck, Trash2, Wallet, X, Pencil, ExternalLink, CalendarDays, CircleAlert } from 'lucide-react';
@@ -105,8 +105,8 @@ export default function Dashboard() {
   const silverPct = total && silverValue != null ? silverValue / total * 100 : null;
   const ratio = quote && quote.silverCad > 0 ? quote.goldCad / quote.silverCad : null;
   const currentRules = data?.portfolio.rules ?? DEFAULT_RULES;
-  const totalCost = holdings.reduce((n, h) => n + (h.costCad ?? 0), 0);
-  const completeCosts = holdings.length > 0 && holdings.every(h => h.costCad !== null);
+  const totalCost = acquisition(holdings);
+  const completeCosts = totalCost !== null;
   const unread = data?.alerts.filter(a => !a.read).length ?? 0;
   const outside = silverPct != null && (silverPct < currentRules.lowerSilverPct || silverPct > currentRules.upperSilverPct);
   const suggestedValue = total != null && silverValue != null ? Math.abs(silverValue - total * currentRules.targetSilverPct / 100) : null;
