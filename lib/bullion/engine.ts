@@ -150,13 +150,20 @@ function clockMilliseconds(now: ClockValue): number {
   return now instanceof Date ? now.getTime() : typeof now === 'number' ? now : Date.parse(now);
 }
 
+function observedAt(value: string) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return NaN;
+  const day = new Date(value.slice(0,10)+'T00:00:00Z');
+  if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0,10)!==value.slice(0,10)) return NaN;
+  return Date.parse(value);
+}
+
 /** Both metals must be recent and aligned; the download time alone is insufficient. */
 export function quoteIsFresh(quote: Quote, now: ClockValue): boolean {
   if (!positivePrice(quote.goldCad) || !positivePrice(quote.silverCad)) return false;
   const current = clockMilliseconds(now);
   if (!Number.isFinite(current)) return false;
   const timestamps = [quote.goldAt, quote.silverAt, quote.fetchedAt].map((value) => {
-    return typeof value === 'string' ? Date.parse(value) : NaN;
+    return observedAt(value);
   });
   if (!timestamps.every((time) => Number.isFinite(time) && current - time <= 24 * HOUR && time - current <= 5 * MINUTE)) return false;
   return Math.abs(timestamps[0] - timestamps[1]) <= 15 * MINUTE;
