@@ -16,3 +16,9 @@ export function counts(p:Portfolio) {
   return tally;
 }
 observe("Generate a shareable count summary without names or costs", [counts({...book,holdings:[bar,coin]}),counts({...book,holdings:[]})], [{"gold": 2, "silver": 10}, {"gold": 0, "silver": 0}]);
+
+export function times(p:Portfolio,date:Date) {
+  const payload=portable(p,date);
+  return [payload.exportedAt,'quote' in payload,'fetchedAt' in payload];
+}
+observe("Separate export time from the observation date", [times(book,new Date('2026-11-16T00:00:00Z'))], [["2026-11-16T00:00:00.000Z", false, false]]);
