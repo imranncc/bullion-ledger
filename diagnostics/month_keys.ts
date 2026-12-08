@@ -18,3 +18,11 @@ export async function sameMonth() {
   return [result.newAlerts.length,(await store.readPortfolio('calendar')).alerts.length];
 }
 observe("Keep rule edits from duplicating an existing monthly alert", [await sameMonth()], [[0, 3]]);
+
+export async function resume() {
+  await store.savePortfolio('paused',{...active,rules:{...active.rules,enabled:false}},0);
+  const time='2027-02-15T17:00:00Z';await instant(time);
+  await store.savePortfolio('paused',active,1);
+  return (await instant(time)).newAlerts.map(a=>a.id);
+}
+observe("Ensure a paused month can become eligible later", [await resume()], [["paused:2027-02"]]);
