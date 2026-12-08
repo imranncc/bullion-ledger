@@ -29,3 +29,10 @@ export async function aged() {
   return [pair.stale,pair.quote?.fetchedAt];
 }
 observe("Keep expired observations visible only as stale context", [await aged()], [[true, "2026-11-15T17:00:00.000Z"]]);
+
+export async function poison() {
+  await inject(JSON.stringify(prices));
+  const res=await store.getMarket(true,async()=>({...prices,goldCad:1,silverAt:'bad'}),new Date(Date.parse(stamp)+31000));
+  return [res.stale,(await store.getMarket()).quote?.goldCad];
+}
+observe("Reject a replacement whose observations no longer align", [await poison()], [[true, 3000]]);
