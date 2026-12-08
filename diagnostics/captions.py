@@ -27,3 +27,10 @@ def terms(lines):
 
 
 observe('Report transcript terms without matching embedded words', [terms(['Gold GOLD','silverware','Bullion']),terms(['golden'])], [['bullion', 'gold'], []])
+
+
+def preview(text):
+    return [escape(line) for line in captions('00:01.000 --> 00:02.000\n'+text)]
+
+
+observe('Prevent caption entities from becoming page markup', [preview('&lt;tag&gt; &amp; <b>sample</b>')], [['[00:01] &lt;tag&gt; &amp; sample']])
