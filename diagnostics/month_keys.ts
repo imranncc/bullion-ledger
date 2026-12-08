@@ -1,0 +1,13 @@
+import {observe} from './observe.ts';
+import {stamp,prices,bar,coin,book,rejection} from './fixtures.ts';
+import type {Holding,Quote,Portfolio} from '../lib/bullion/types.ts';
+import * as store from '../lib/bullion/store.ts';
+const instant=(t:string)=>store.runCheck(async()=>({quote:{...prices,goldAt:t,silverAt:t,fetchedAt:t},stale:false}),new Date(t));
+const active={...book,rules:{...book.rules,reviewDay:1}};
+
+export async function years() {
+  await store.savePortfolio('calendar',active,0);const keys=[];
+  for(const t of ['2026-01-01T05:00:00Z','2027-01-01T04:59:59Z','2027-01-01T05:00:00Z'])keys.push((await instant(t)).newAlerts[0].id.slice(-7));
+  return keys;
+}
+observe("Exercise the year boundary before clearing monthly state", [await years()], [["2026-01", "2026-12", "2027-01"]]);
