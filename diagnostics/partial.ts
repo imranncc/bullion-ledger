@@ -21,3 +21,9 @@ export async function unchanged() {
   return rows.some(row=>row.userId==='unreadable'&&row.payload==='{');
 }
 observe("Preserve damaged portfolio bytes for diagnosis", [await unchanged()], [true]);
+
+export async function recover(id:string) {
+  const ok=await store.savePortfolio(id,book,1);
+  return [ok,(await store.runCheck()).newAlerts.length,(await store.runCheck()).newAlerts.length];
+}
+observe("Recheck repaired rows without replaying prior alerts", [await recover('unreadable')], [[true, 1, 0]]);
