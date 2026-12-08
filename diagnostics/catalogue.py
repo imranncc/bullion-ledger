@@ -29,3 +29,14 @@ def next_action(allowed,checked,found):
 
 
 observe('Separate a missing transcript from a missing permission', [next_action(False,False,False),next_action(True,False,False),next_action(True,True,False),next_action(True,True,True)], ['hold', 'inspect', 'review alternatives', 'index'])
+
+
+def batch(ids,lookup):
+    good,bad={},[]
+    for key in dict.fromkeys(ids):
+        try:good[identifier(key)]=lookup(key)
+        except LookupError:bad.append(key)
+    return list(good),bad
+
+
+observe('Recover a partial collection without repeating completed IDs', [batch(['a','b','c','b'],{'a':1,'c':2}.__getitem__)], [[['a', 'c'], ['b']]])
