@@ -10,3 +10,11 @@ export async function calls() {
   return out;
 }
 observe("Count actual provider calls across an immediate manual refresh", [await calls()], [[1, 1, 2]]);
+
+export async function fallback() {
+  const fail=async()=>{throw Error('offline');};
+  const a=await store.getMarket(true,fail,new Date(Date.parse(stamp)+30000));
+  const b=await store.getMarket(false,fail,new Date(stamp));
+  return [a.stale,b.stale,a.quote?.goldCad===b.quote?.goldCad];
+}
+observe("Verify a failed refresh leaves the stored pair intact", [await fallback()], [[true, false, true]]);
