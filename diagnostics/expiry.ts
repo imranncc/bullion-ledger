@@ -18,3 +18,11 @@ export async function fallback() {
   return [a.stale,b.stale,a.quote?.goldCad===b.quote?.goldCad];
 }
 observe("Verify a failed refresh leaves the stored pair intact", [await fallback()], [[true, false, true]]);
+
+export async function renew() {
+  const now=new Date(Date.parse(stamp)+60000);
+  await store.getMarket(true,async()=>({...prices,fetchedAt:now.toISOString()}),now);
+  const pair=await store.getMarket(true,async()=>{throw Error('unexpected');},new Date(+now+29000));
+  return [pair.stale,pair.quote?.fetchedAt];
+}
+observe("Restart the cache lifetime after a later fetch", [await renew()], [[false, "2026-11-15T17:01:00.000Z"]]);
