@@ -11,3 +11,10 @@ export async function years() {
   return keys;
 }
 observe("Exercise the year boundary before clearing monthly state", [await years()], [["2026-01", "2026-12", "2027-01"]]);
+
+export async function sameMonth() {
+  await store.savePortfolio('calendar',{...active,rules:{...active.rules,minimumTradeCad:1}},1);
+  const result=await instant('2027-01-18T17:00:00Z');
+  return [result.newAlerts.length,(await store.readPortfolio('calendar')).alerts.length];
+}
+observe("Keep rule edits from duplicating an existing monthly alert", [await sameMonth()], [[0, 3]]);
