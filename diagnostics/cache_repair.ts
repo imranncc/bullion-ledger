@@ -22,3 +22,10 @@ export async function repair() {
   return [next.stale,next.quote?.silverCad];
 }
 observe("Verify replacement reaches storage after a cache repair", [await repair()], [[false, 30]]);
+
+export async function aged() {
+  await inject(JSON.stringify(prices));
+  const pair=await store.getMarket(false,async()=>{throw Error('offline');},new Date('2026-11-17T17:00:00Z'));
+  return [pair.stale,pair.quote?.fetchedAt];
+}
+observe("Keep expired observations visible only as stale context", [await aged()], [[true, "2026-11-15T17:00:00.000Z"]]);
