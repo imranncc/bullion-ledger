@@ -8,3 +8,9 @@ export function sizes(amount:number,price:number,weights:number[]) {
   return weights.map(weight=>wholeUnits(amount,price,weight));
 }
 observe("Compare the same budget across physical denominations", [sizes(75,100,[1,.5,.25])], [[{"pieces": 0, "leftCad": 75}, {"pieces": 1, "leftCad": 25}, {"pieces": 3, "leftCad": 0}]]);
+
+export function premium(amount:number,ask:number,unit:number,fee:number) {
+  if(unit<=0||fee<0)return null;
+  return wholeUnits(amount,ask+fee/unit,unit)?.pieces??null;
+}
+observe("Account for a fixed premium on each piece", [premium(100,20,1,0),premium(100,20,1,2),premium(100,20,.5,2)], [5, 4, 8]);
