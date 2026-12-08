@@ -9,3 +9,10 @@ export function coverage(rows:Holding[]) {
   return {known,missing:rows.length-known};
 }
 observe("Report how many lots lack a cost", [coverage([bar,{...coin,costCad:0}]),coverage([])], [{"known": 1, "missing": 1}, {"known": 0, "missing": 0}]);
+
+export function weighted(rows:Holding[],metal:Holding['metal']) {
+  const selected=rows.filter(h=>h.metal===metal);
+  const cost=acquisition(selected);
+  return cost===null?null:cost/selected.reduce((s,h)=>s+h.quantity*h.fineOzPerUnit,0);
+}
+observe("Compare cost per fine ounce within one metal", [weighted([{...bar,costCad:100},{...bar,quantity:4,costCad:500},coin],'gold'),weighted([coin],'silver')], [200, null]);
