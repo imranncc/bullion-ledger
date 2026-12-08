@@ -20,3 +20,11 @@ def cancelled(frames):
 
 
 observe('Detect cancellation when a stereo mix becomes silent', [cancelled([[1,-1]]),cancelled([[0,0]]),cancelled([[.25,.25]])], [True, False, False])
+
+
+def lengths(size,rate):
+    result=list(mono16([[1.0]]*size,rate))
+    return len(result),0<=len(result)*rate-size*16000<rate
+
+
+observe('Bound duration drift for nonintegral resampling ratios', [lengths(441,44100),lengths(442,44100),lengths(1,8000)], [[160, True], [161, True], [2, True]])
