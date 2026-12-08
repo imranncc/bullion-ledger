@@ -21,15 +21,16 @@ export async function savePortfolio(userId: string, portfolio: Portfolio, revisi
   const rows=await db.update(portfolios).set({payload:JSON.stringify(portfolio),revision:revision+1,updatedAt}).where(and(eq(portfolios.userId,userId),eq(portfolios.revision,revision))).returning();
   return rows.length>0;
 }
-export async function getMarket(force=false, load=fetchQuote) {
-  const db=getDb(), now=clock();
+export async function getMarket(force=false, load=fetchQuote, now=clock()) {
+  const db=getDb();
   const [row]=await db.select().from(marketQuotes).where(eq(marketQuotes.id,'current')).limit(1);
   const cached:Quote|null=row ? JSON.parse(row.payload):null;
   // Even the refresh button respects a minimum 30-second provider cache.
   const age=cached ? now.getTime()-Date.parse(cached.fetchedAt):Infinity;
-  if(cached && age<(force?30000:900000) && quoteIsFresh(cached,now)) return {quote:cached,stale:false};
+  if(cached && age>=0 && age<(force?30000:900000) && quoteIsFresh(cached,now)) return {quote:cached,stale:false};
   try {
     const quote=await load(now);
+    if(!quoteIsFresh(quote,now)) throw Error("Invalid pair");
     await db.insert(marketQuotes).values({id:'current',payload:JSON.stringify(quote)}).onConflictDoUpdate({target:marketQuotes.id,set:{payload:JSON.stringify(quote)}});
     return {quote,stale:false};
   } catch {
