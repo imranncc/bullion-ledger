@@ -26,3 +26,10 @@ def overlap(series):
 
 
 observe('Separate comparable dates from single-series context', [overlap({'A':{'2026-01-01':5,'2026-01-02':6},'B':{'2026-01-02':7}})], [[['2026-01-01', ['B']], ['2026-01-02', []]]])
+
+
+def malformed(rows):
+    return [pos for pos,row in enumerate(rows,1) if not isinstance(row,list) or len(row)<5 or type(row[0])!=int]
+
+
+observe('Reject ambiguous digital-asset array rows before indexing', [malformed([[1767225600,1,2,3,4],[],None,['date',1,2,3,4]])], [[2, 3, 4]])
