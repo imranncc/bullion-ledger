@@ -51,12 +51,11 @@ async function recordCheck<T>(result:T):Promise<T>{
  await getDb().insert(monitorState).values({id:'latest',payload:JSON.stringify(result)}).onConflictDoUpdate({target:monitorState.id,set:{payload:JSON.stringify(result)}});
  return result;
 }
-export async function runCheck(marketReader:()=>Promise<{quote:Quote|null,stale:boolean,error?:string}>=getMarket) {
+export async function runCheck(marketReader:()=>Promise<{quote:Quote|null,stale:boolean,error?:string}>=getMarket, now=clock()) {
   const market=await marketReader();
-  if(!market.quote || market.stale) return recordCheck({checkedAt:clock().toISOString(),status:'feed_unavailable',newAlerts:[],pendingAlerts:await readPendingAlerts(),error:market.error});
+  if(!market.quote || market.stale || !quoteIsFresh(market.quote,now)) return recordCheck({checkedAt:now.toISOString(),status:'feed_unavailable',newAlerts:[],pendingAlerts:await readPendingAlerts(),error:market.error});
   const db=getDb(), rows=await db.select().from(portfolios), newAlerts=[];
   let invalidPortfolios=0;
-  const now=clock();
   for(const row of rows) {
     let result;
     try { result=evaluate(validatePortfolio(JSON.parse(row.payload)),market.quote,now); }
