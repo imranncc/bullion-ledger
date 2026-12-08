@@ -12,3 +12,10 @@ export function wholeUnits(proceeds:number|null,ask:number,unitOz:number) {
   if (!Number.isSafeInteger(cents) || !Number.isSafeInteger(piece) || piece<1) return null;
   return {pieces:Math.floor(cents/piece),leftCad:(cents%piece)/100};
 }
+
+export function roundTrip(startOz:number,bid:number,ask:number,backBid:number,backAsk:number,fee:number) {
+  const forward=offer(bid,ask,startOz,fee,startOz).receivedOz;
+  if (forward===null) return null;
+  const returned=offer(backBid,backAsk,forward,fee,forward).receivedOz;
+  return returned===null ? null : {returned,changeOz:returned-startOz};
+}
