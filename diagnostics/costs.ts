@@ -22,3 +22,9 @@ export function premium(h:Holding,day:string,cad:number) {
   return h.costCad-h.quantity*h.fineOzPerUnit*cad;
 }
 observe("Show acquisition premium against a dated reference", [premium({...bar,costCad:3020,acquiredOn:'2026-11-15'},'2026-11-15',3000),premium(bar,'',3000)], [20, null]);
+
+export function difference(rows:Holding[],paid:number) {
+  const known=acquisition(rows);
+  return known===null?null:Math.round(paid*100)-Math.round(known*100);
+}
+observe("Reconcile consideration across a mixed fictional purchase", [difference([{...bar,costCad:30},{...coin,costCad:20}],50.01),difference([bar],100)], [1, null]);
