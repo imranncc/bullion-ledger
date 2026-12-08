@@ -18,3 +18,10 @@ def bias(pairs):
 
 
 observe('Report the gap between two ratio estimators', [bias([(2000,20),(2000,30)]),bias([(2000,25),(2200,25)])], [3.3333, 0])
+
+
+def duplicate(day):
+    return rejected(lambda:list(monthly_pairs([('2026-01-02',10,1),(day,20,2)])))
+
+
+observe('Reject day collisions across ISO date spellings', [duplicate('20260102'),duplicate('2026-01-03')], [True, False])
