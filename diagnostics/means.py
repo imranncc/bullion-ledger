@@ -25,3 +25,11 @@ def duplicate(day):
 
 
 observe('Reject day collisions across ISO date spellings', [duplicate('20260102'),duplicate('2026-01-03')], [True, False])
+
+
+def period(day,cutoff):
+    if day>cutoff:return 'later'
+    return 'partial' if day[:7]==cutoff[:7] else 'closed'
+
+
+observe('Mark incomplete months at a reporting cutoff', [[period(d,'2026-11-15') for d in ['2026-10-31','2026-11-10','2026-11-16']]], [['closed', 'partial', 'later']])
