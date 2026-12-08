@@ -9,3 +9,10 @@ export function extras(obj:object) {
   return Object.keys(obj).filter(k=>!keys.has(k));
 }
 observe("Audit portable field names independently of values", [extras(portable(book,new Date(stamp))),extras({revision:1,alerts:[]})], [[], ["revision", "alerts"]]);
+
+export function counts(p:Portfolio) {
+  const tally={gold:0,silver:0};
+  for(const row of p.holdings)tally[row.metal]+=row.quantity;
+  return tally;
+}
+observe("Generate a shareable count summary without names or costs", [counts({...book,holdings:[bar,coin]}),counts({...book,holdings:[]})], [{"gold": 2, "silver": 10}, {"gold": 0, "silver": 0}]);
