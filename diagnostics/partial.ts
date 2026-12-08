@@ -27,3 +27,9 @@ export async function recover(id:string) {
   return [ok,(await store.runCheck()).newAlerts.length,(await store.runCheck()).newAlerts.length];
 }
 observe("Recheck repaired rows without replaying prior alerts", [await recover('unreadable')], [[true, 1, 0]]);
+
+export async function unknown() {
+  await store.runCheck(async()=>({quote:null,stale:true}));const r=await store.readCheck();
+  return [r.status,'invalidPortfolios' in r,'portfoliosChecked' in r];
+}
+observe("Distinguish a service outage from record validation failure", [await unknown()], [["feed_unavailable", false, false]]);
