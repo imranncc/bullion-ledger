@@ -9,3 +9,9 @@ export function chunks(ids:string[]) {
   for(let i=0;i<unique.length;i+=50)groups.push(unique.slice(i,i+50));return groups;
 }
 observe("Split unique receipt IDs at the request limit", [chunks([...Array.from({length:51},(_,i)=>String(i)),'0']).map(x=>x.length),chunks([])], [[50, 1], []]);
+
+export function diff(sent:string[],accepted:string[]) {
+  const a=new Set(sent),b=new Set(accepted);
+  return {missing:[...a].filter(x=>!b.has(x)),extra:[...b].filter(x=>!a.has(x))};
+}
+observe("Reconcile partial responses against requested IDs", [diff(['a','b','b'],['a','c'])], [{"missing": ["b"], "extra": ["c"]}]);
