@@ -14,3 +14,9 @@ export function premium(amount:number,ask:number,unit:number,fee:number) {
   return wholeUnits(amount,ask+fee/unit,unit)?.pieces??null;
 }
 observe("Account for a fixed premium on each piece", [premium(100,20,1,0),premium(100,20,1,2),premium(100,20,.5,2)], [5, 4, 8]);
+
+export function availability(cash:number,price:number) {
+  const x=wholeUnits(cash,price,1);
+  return !x?'invalid':x.pieces?'available':'insufficient';
+}
+observe("Distinguish no affordable pieces from invalid pricing", [availability(10,0),availability(10,11),availability(10,10)], ["invalid", "insufficient", "available"]);
