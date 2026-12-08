@@ -4,7 +4,7 @@ import { getDb } from '../../db';
 import { portfolios, marketQuotes, alerts, deliveries, monitorState } from '../../db/schema';
 import { EMPTY_PORTFOLIO, type Portfolio, type Quote } from './types';
 import { fetchQuote } from './provider';
-import { quoteIsFresh, evaluate } from './engine';
+import { quoteIsFresh, evaluate, validatePortfolio } from './engine';
 
 export async function readPortfolio(userId: string) {
   const db = getDb();
@@ -55,15 +55,18 @@ export async function runCheck(marketReader:()=>Promise<{quote:Quote|null,stale:
   const market=await marketReader();
   if(!market.quote || market.stale) return recordCheck({checkedAt:clock().toISOString(),status:'feed_unavailable',newAlerts:[],pendingAlerts:await readPendingAlerts(),error:market.error});
   const db=getDb(), rows=await db.select().from(portfolios), newAlerts=[];
+  let invalidPortfolios=0;
   const now=clock();
   for(const row of rows) {
-    const result=evaluate(JSON.parse(row.payload) as Portfolio,market.quote,now);
+    let result;
+    try { result=evaluate(validatePortfolio(JSON.parse(row.payload)),market.quote,now); }
+    catch { invalidPortfolios++; continue; }
     if(!result.eligible) continue;
     const id=`${row.userId}:${result.monthKey}`;
     const inserted=await db.insert(alerts).values({id,userId:row.userId,createdAt:now.toISOString(),title:result.title,body:result.body,read:false}).onConflictDoNothing().returning();
     if(inserted.length) newAlerts.push({id,title:result.title,body:result.body});
   }
-  return recordCheck({checkedAt:now.toISOString(),status:'ok',portfoliosChecked:rows.length,newAlerts,pendingAlerts:await readPendingAlerts()});
+  return recordCheck({checkedAt:now.toISOString(),status:invalidPortfolios?'partial':'ok',invalidPortfolios,portfoliosChecked:rows.length-invalidPortfolios,newAlerts,pendingAlerts:await readPendingAlerts()});
 }
 // Creation and delivery are separate: a lost check response must not lose an alert.
 export async function readPendingAlerts() {

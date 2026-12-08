@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {getDb} from '../db';
+import {portfolios} from '../db/schema';
+import {savePortfolio,runCheck} from '../lib/bullion/store';
+import {lot} from '../examples/lot';
+await getDb().insert(portfolios).values({userId:'bad',updatedAt:'2026-11-15',payload:'broken-row'});
+await savePortfolio('other',lot as any,0);
+const result=await runCheck();
+assert.equal(result.status,'partial');assert.ok('invalidPortfolios' in result);assert.equal(result.invalidPortfolios,1);
+assert.equal(result.newAlerts.length,1);
+assert.ok(!JSON.stringify(result).includes('broken-row'));
