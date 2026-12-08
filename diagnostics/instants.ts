@@ -9,3 +9,8 @@ export function elapsed(a:string,b:string) {
   return Number.isFinite(value)?value:null;
 }
 observe("Distinguish the repeated hour when daylight saving ends", [elapsed('2026-11-01T01:30:00-04:00','2026-11-01T01:30:00-05:00'),elapsed(stamp,'bad')], [60, null]);
+
+export function spring(a:string,b:string) {
+  return quoteIsFresh({...prices,goldAt:a,silverAt:b,fetchedAt:b},b);
+}
+observe("Check alignment across the spring clock transition", [spring('2026-03-08T01:59:00-05:00','2026-03-08T03:00:00-04:00'),spring('2026-03-08T01:59:00-05:00','2026-03-08T03:00:00-05:00')], [true, false]);
