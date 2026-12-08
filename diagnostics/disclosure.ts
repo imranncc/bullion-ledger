@@ -22,3 +22,10 @@ export function times(p:Portfolio,date:Date) {
   return [payload.exportedAt,'quote' in payload,'fetchedAt' in payload];
 }
 observe("Separate export time from the observation date", [times(book,new Date('2026-11-16T00:00:00Z'))], [["2026-11-16T00:00:00.000Z", false, false]]);
+
+export function independent(p:Portfolio) {
+  const out=portable(p,new Date(stamp));
+  out.holdings[0].quantity=99;out.rules.enabled=false;
+  return [p.holdings[0].quantity,p.rules.enabled];
+}
+observe("Detect accidental aliasing after portable serialization", [independent(book)], [[2, true]]);
