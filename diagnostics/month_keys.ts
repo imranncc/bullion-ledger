@@ -26,3 +26,9 @@ export async function resume() {
   return (await instant(time)).newAlerts.map(a=>a.id);
 }
 observe("Ensure a paused month can become eligible later", [await resume()], [["paused:2027-02"]]);
+
+export async function specific() {
+  await store.acknowledgeAlerts(['paused:2027-02']);
+  return (await store.readPendingAlerts()).filter(a=>a.id.endsWith('2027-02')).map(a=>a.id);
+}
+observe("Avoid cross-user acknowledgment at a shared month boundary", [await specific()], [["calendar:2027-02"]]);
