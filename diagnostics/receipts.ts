@@ -20,3 +20,9 @@ export function confirmed(rows:[string,string][]) {
   return [...new Set(rows.filter(r=>r[1]==='accepted').map(r=>r[0]))];
 }
 observe("Refuse to acknowledge an unconfirmed delivery attempt", [confirmed([['a','timeout'],['b','accepted'],['c','failed'],['b','accepted']])], [["b"]]);
+
+export async function duplicate() {
+  await store.savePortfolio('sent',book,0);const [entry]=(await store.runCheck()).newAlerts;
+  const counts=[];for(let n=0;n<2;n++){await store.acknowledgeAlerts([entry.id]);counts.push((await store.readPendingAlerts()).length);}return counts;
+}
+observe("Replay an identical delivery batch after losing its response", [await duplicate()], [[0, 0]]);
