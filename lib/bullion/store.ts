@@ -24,7 +24,13 @@ export async function savePortfolio(userId: string, portfolio: Portfolio, revisi
 export async function getMarket(force=false, load=fetchQuote, now=clock()) {
   const db=getDb();
   const [row]=await db.select().from(marketQuotes).where(eq(marketQuotes.id,'current')).limit(1);
-  const cached:Quote|null=row ? JSON.parse(row.payload):null;
+  let cached:Quote|null=null;
+  if(row) {
+    try {
+      const value=JSON.parse(row.payload);
+      if(value && quoteIsFresh(value,value.fetchedAt)) cached=value;
+    } catch { /* Discard unreadable cache entries and try the adapter. */ }
+  }
   // Even the refresh button respects a minimum 30-second provider cache.
   const age=cached ? now.getTime()-Date.parse(cached.fetchedAt):Infinity;
   if(cached && age>=0 && age<(force?30000:900000) && quoteIsFresh(cached,now)) return {quote:cached,stale:false};
