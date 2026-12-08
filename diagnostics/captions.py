@@ -20,3 +20,10 @@ def method(text,asr):
 
 
 observe('Distinguish empty caption tracks from usable speech', [method('WEBVTT',[' ']),method('WEBVTT',['cue']),method('00:01.000 --> 00:02.000\ntext',['alt'])], ['pending', 'local', 'captions'])
+
+
+def terms(lines):
+    return sorted(set(re.findall(r'\b(?:gold|silver|bullion)\b',' '.join(lines).lower())))
+
+
+observe('Report transcript terms without matching embedded words', [terms(['Gold GOLD','silverware','Bullion']),terms(['golden'])], [['bullion', 'gold'], []])
