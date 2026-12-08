@@ -14,3 +14,10 @@ export async function mixed() {
   return [r.status,r.invalidPortfolios,r.portfoliosChecked,r.newAlerts.length];
 }
 observe("Count unreadable records separately from disabled rules", [await mixed()], [["partial", 1, 1, 0]]);
+
+export async function unchanged() {
+  await seed('unreadable','{');await store.runCheck();
+  const rows=await getDb().select().from(portfolios);
+  return rows.some(row=>row.userId==='unreadable'&&row.payload==='{');
+}
+observe("Preserve damaged portfolio bytes for diagnosis", [await unchanged()], [true]);
