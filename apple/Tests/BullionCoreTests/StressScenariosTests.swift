@@ -5,4 +5,7 @@ final class StressScenariosTests: ExampleTests {
     func testDistinguishACompleteLossFromMissingPrices() {
         XCTAssertTrue(scenario(-1)?.projected == 0)
     }
+    func testRejectShocksThatImplyANegativeSpotPrice() {
+        XCTAssertTrue(scenario(-1.01) == nil)
+    }
 }
