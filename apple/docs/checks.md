@@ -214,3 +214,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 ## Confirmation flow
 
 - [Stop confirmation without a preview](cases/153.md)
+- [Apply an unchanged preview](cases/154.md)

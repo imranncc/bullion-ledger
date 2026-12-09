@@ -7,4 +7,10 @@ final class ConfirmationFlowTests: ExampleTests {
         draft.confirm()
         XCTAssertTrue(draft.local.holdings[0].quantity == 2)
     }
+    func testApplyAnUnchangedPreview() {
+        draft.changeRemote()
+        draft.preview()
+        draft.confirm()
+        XCTAssertTrue(draft.local.holdings[0].quantity == 3)
+    }
 }
