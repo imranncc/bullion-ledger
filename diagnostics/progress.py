@@ -24,3 +24,11 @@ def checkpoint(finish):
 
 
 observe('Recover the previous queue after an interrupted save', [checkpoint(False),checkpoint(True)], [['a', 'b'], ['b']])
+
+
+def progress(known,before,after):
+    new=set(after)-set(before)
+    return sorted(new&set(known)),sorted(new-set(known))
+
+
+observe('Distinguish new reviews from repeated submissions', [progress(['a','b'],['a'],['a','a','x','b']),progress(['a'],['a'],['a'])], [[['b'], ['x']], [[], []]])
