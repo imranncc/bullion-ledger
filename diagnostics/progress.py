@@ -32,3 +32,12 @@ def progress(known,before,after):
 
 
 observe('Distinguish new reviews from repeated submissions', [progress(['a','b'],['a'],['a','a','x','b']),progress(['a'],['a'],['a'])], [[['b'], ['x']], [[], []]])
+
+
+def state(paused,pending,added):
+    if paused:return 'paused'
+    if not pending:return 'first pass complete'
+    return 'stalled' if not added else 'progress'
+
+
+observe('Keep paused work separate from empty work', [state(True,3,1),state(False,0,1),state(False,4,0)], ['paused', 'first pass complete', 'stalled'])
