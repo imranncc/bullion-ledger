@@ -26,3 +26,11 @@ def tiny(a,b):
 
 
 observe('Keep unrounded moves when testing a claimed direction', [tiny(100,100.001),tiny(100,100)], [[0, True], [0, False]])
+
+
+def paired(a,b):
+    if a[1]!=b[1]:return None
+    return change(a[0],b[0],a[1])
+
+
+observe('Reject comparisons across incompatible measurement units', [paired((4,'rate_pct'),(5,'price')),paired((4,'price'),(5,'price'))], [None, [25, 'percent']])
