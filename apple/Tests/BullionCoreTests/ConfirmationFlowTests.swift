@@ -13,4 +13,10 @@ final class ConfirmationFlowTests: ExampleTests {
         draft.confirm()
         XCTAssertTrue(draft.local.holdings[0].quantity == 3)
     }
+    func testRequireAnotherReviewAfterALateRemoteEdit() {
+        draft.preview()
+        draft.changeRemote()
+        draft.confirm()
+        XCTAssertTrue(draft.message.hasPrefix("Conflict"))
+    }
 }
