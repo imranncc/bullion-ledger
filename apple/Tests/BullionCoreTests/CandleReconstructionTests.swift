@@ -23,4 +23,7 @@ final class CandleReconstructionTests: ExampleTests {
     func testExcludeAnUnfinishedFutureObservation() {
         XCTAssertTrue(Candle.hours([at(1):4],through:now).isEmpty)
     }
+    func testLeaveUnsupportedDemoInstrumentsEmpty() {
+        XCTAssertTrue(Candle.example(.copper).isEmpty)
+    }
 }
