@@ -24,3 +24,10 @@ def ordered(record,cutoff):
 
 
 observe('Keep comparison endpoints strictly before the cutoff', [ordered(demo()['comparisons'][0],'2026-11-23'),ordered(demo()['comparisons'][0],'2026-11-20')], [True, False])
+
+
+def status(record):
+    return record['price'],len(record['pending']),record['coverage']['open_claims']
+
+
+observe('Report unresolved attribution beside an in-range number', [status(demo())], [['inside range', 0, 1]])
