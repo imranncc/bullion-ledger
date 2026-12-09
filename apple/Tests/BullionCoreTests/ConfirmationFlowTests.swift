@@ -25,4 +25,10 @@ final class ConfirmationFlowTests: ExampleTests {
         draft.confirm()
         XCTAssertTrue(draft.local.holdings[0].quantity == 3)
     }
+    func testConsumeAConfirmationAfterSuccess() {
+        draft.preview()
+        draft.confirm()
+        draft.confirm()
+        XCTAssertTrue(draft.message == "Preview first.")
+    }
 }
