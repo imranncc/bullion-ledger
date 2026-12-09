@@ -200,3 +200,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Exclude an unfinished future observation](cases/143.md)
 - [Leave unsupported demo instruments empty](cases/144.md)
 - [Keep the silver chart on its own price scale](cases/145.md)
+
+## Stress scenarios
+
+- [Distinguish a complete loss from missing prices](cases/146.md)
