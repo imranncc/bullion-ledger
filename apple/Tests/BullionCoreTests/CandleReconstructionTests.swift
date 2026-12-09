@@ -5,4 +5,7 @@ final class CandleReconstructionTests: ExampleTests {
     func testOrderTheOpeningSampleByTimeInsteadOfPrice() {
         XCTAssertTrue(bars.first?.open == 8)
     }
+    func testRetainAnInteriorHighAndLow() {
+        XCTAssertTrue(bars.first?.high == 10 && bars.first?.low == 2)
+    }
 }
