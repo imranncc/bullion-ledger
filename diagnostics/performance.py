@@ -21,3 +21,15 @@ def years(pairs):
 
 
 observe('Label partial calendar years in compounded results', [years([('2025-12',10),('2026-01',20),('2026-02',-20)])], [[['2025', 1, 10], ['2026', 2, -4]]])
+
+
+def recovery(levels):
+    peak=1;worst=0;trough=back=None;target=1
+    for i,x in enumerate(levels):
+        peak=max(peak,x)
+        if x/peak-1<worst:worst,trough,target,back=x/peak-1,i,peak,None
+        elif trough is not None and back is None and x>=target:back=i
+    return trough,back
+
+
+observe('Locate the first drawdown trough and recovery', [recovery([1.2,.9,1.1,1.2]),recovery([.8,.9])], [[1, 3], [0, None]])
