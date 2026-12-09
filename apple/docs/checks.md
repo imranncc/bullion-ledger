@@ -196,3 +196,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Keep the last elapsed sample as the close](cases/139.md)
 - [Skip empty hours between observed buckets](cases/140.md)
 - [Separate the exact UTC hour from the prior bucket](cases/141.md)
+- [Filter nonfinite samples before finding extrema](cases/142.md)
