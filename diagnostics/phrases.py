@@ -20,3 +20,10 @@ def reason(text,speaker):
 
 
 observe('Distinguish quoted terms from a speaker attribution', [reason('Gold?',True),reason('gold',False),reason('gold',True)], ['question', 'unattributed', 'inspect'])
+
+
+def across(cues):
+    return list(locate(cues,'silver price'))
+
+
+observe('Keep blank caption blocks out of phrase offsets', [across([('01','silver'),('02','  '),('03','price')]),across([('01','silverware price')])], [[['01', '03', 'silver price']], []])
