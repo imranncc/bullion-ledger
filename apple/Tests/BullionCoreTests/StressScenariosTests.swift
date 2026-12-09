@@ -20,4 +20,7 @@ final class StressScenariosTests: ExampleTests {
     func testRejectAnImpossibleFullReturnSpread() {
         XCTAssertTrue(!PurchaseAssumptions(returnCostPercent:100).valid)
     }
+    func testGuardTheContributionDenominator() {
+        XCTAssertTrue(!PurchaseAssumptions(silverFineOz:0).valid)
+    }
 }
