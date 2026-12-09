@@ -8,4 +8,7 @@ final class StressScenariosTests: ExampleTests {
     func testRejectShocksThatImplyANegativeSpotPrice() {
         XCTAssertTrue(scenario(-1.01) == nil)
     }
+    func testPreserveTheUnshockedBaselineBesideTheProjection() {
+        XCTAssertTrue(scenario(0.5)?.baseline == 3000 && scenario(0.5)?.projected == 4500)
+    }
 }
