@@ -17,4 +17,7 @@ final class StressScenariosTests: ExampleTests {
     func testKeepTheAvailableBudgetSeparateFromEntryFees() {
         XCTAssertTrue(!PurchaseAssumptions(feeCAD:-1).valid)
     }
+    func testRejectAnImpossibleFullReturnSpread() {
+        XCTAssertTrue(!PurchaseAssumptions(returnCostPercent:100).valid)
+    }
 }
