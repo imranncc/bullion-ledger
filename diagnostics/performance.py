@@ -9,3 +9,15 @@ def opening(loss):
 
 
 observe('Include starting wealth in the drawdown peak', [opening(20),opening(50)], [[0, -20], [0, -50]])
+
+
+def years(pairs):
+    from itertools import groupby
+    result=[]
+    for year,items in groupby(pairs,lambda p:p[0][:4]):
+        values=[p[1] for p in items]
+        result.append([year,len(values),path(values)[0]])
+    return result
+
+
+observe('Label partial calendar years in compounded results', [years([('2025-12',10),('2026-01',20),('2026-02',-20)])], [[['2025', 1, 10], ['2026', 2, -4]]])
