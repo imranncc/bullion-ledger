@@ -23,3 +23,11 @@ def linked():
 
 
 observe('Reject linked source files outside the evidence folder', [linked()], [True])
+
+
+def availability(payload):
+    if payload is None:return 'not saved'
+    return 'empty' if not payload.strip() else 'inspect'
+
+
+observe('Distinguish an empty saved file from missing bytes', [[availability(x) for x in [None,b'',b' ',b'example']]], [['not saved', 'empty', 'empty', 'inspect']])
