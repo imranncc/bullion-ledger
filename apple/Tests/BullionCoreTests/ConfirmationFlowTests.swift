@@ -31,4 +31,12 @@ final class ConfirmationFlowTests: ExampleTests {
         draft.confirm()
         XCTAssertTrue(draft.message == "Preview first.")
     }
+    func testRecoverFromConflictThroughAFreshComparison() {
+        draft.preview()
+        draft.changeRemote()
+        draft.confirm()
+        draft.preview()
+        draft.confirm()
+        XCTAssertTrue(draft.local.holdings[0].quantity == 3)
+    }
 }

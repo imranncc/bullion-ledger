@@ -218,3 +218,4 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Require another review after a late remote edit](cases/155.md)
 - [Preserve a new local edit during a pending pull](cases/156.md)
 - [Consume a confirmation after success](cases/157.md)
+- [Recover from conflict through a fresh comparison](cases/158.md)
