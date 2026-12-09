@@ -27,3 +27,10 @@ def across(cues):
 
 
 observe('Keep blank caption blocks out of phrase offsets', [across([('01','silver'),('02','  '),('03','price')]),across([('01','silverware price')])], [[['01', '03', 'silver price']], []])
+
+
+def literal(token):
+    return list(locate([('01','a.b axb')],token))
+
+
+observe('Search punctuation as literal caption text', [literal('a.b'),rejected(lambda:literal(' '))], [[['01', '01', 'a.b']], True])
