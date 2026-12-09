@@ -31,3 +31,10 @@ def allowed(label):
 
 
 observe('Reject a report containing unsupported review states', [[allowed(x) for x in ['verified','checked','maybe','open']]], [[False, True, False, True]])
+
+
+def agrees(total,reviewed,remaining,queue):
+    return total==reviewed+remaining and remaining==len(queue)==len(set(queue))
+
+
+observe('Compare publication totals with the saved queue', [agrees(3,2,1,['c']),agrees(3,1,2,['b','b']),agrees(3,2,0,[])], [True, False, False])
