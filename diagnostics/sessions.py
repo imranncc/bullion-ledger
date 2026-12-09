@@ -11,3 +11,11 @@ def age(day):
 
 
 observe('Expose the age of prior-session context', [age('2026-11-15'),age('2026-11-12'),age('2026-01-01')], [2, 0, None])
+
+
+def move(day):
+    p=context(series,day)
+    return p['bar'][2]-p['previous'] if p and p['exact'] and p['previous'] is not None else None
+
+
+observe('Separate a missing prior close from zero movement', [move('2026-11-12'),move('2026-11-13'),move('2026-11-14')], [None, 1, None])
