@@ -9,3 +9,11 @@ def residual(items,notes,flags):
 
 
 observe('Distinguish untouched items from reviewed residuals', [residual(['a','b'],['a','b'],{'a':'review','b':'source'}),residual(['a','b'],['b'],{})], [[0, 2], [1, 0]])
+
+
+def states(values):
+    result=report(['x'],['x'],['x'],{'x':values})
+    return values.count('open'),values.count('unresolved'),result['open_claims']
+
+
+observe('Separate explicitly open claims from unresolved assertions', [states(['open','checked','unresolved','unresolved'])], [[1, 2, 3]])
