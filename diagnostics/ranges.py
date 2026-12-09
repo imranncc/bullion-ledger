@@ -1,0 +1,13 @@
+from diagnostics.observe import observe, rejected
+from markets.rangecheck import inspect_price
+
+day='2026-11-13'
+def probe(token):
+    return inspect_price({day:(1900,2100,2000)},day,token)
+
+
+def tails(tokens):
+    return [probe(str(v)) for v in tokens]
+
+
+observe('Retain both tails of the plausibility window', [tails([1300,1301,2699,2700])], [['manual outlier', 'outside range', 'outside range', 'manual outlier']])
