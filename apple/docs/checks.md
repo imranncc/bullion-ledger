@@ -188,3 +188,7 @@ Run the named tests from the Apple package. All prices, lots and orders in this 
 - [Omit a missing supplemental series](cases/134.md)
 - [Date a ratio by its older leg](cases/135.md)
 - [Convert normalized copper back to pounds on display](cases/136.md)
+
+## Candle reconstruction
+
+- [Order the opening sample by time instead of price](cases/137.md)
