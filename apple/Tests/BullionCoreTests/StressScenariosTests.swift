@@ -14,4 +14,7 @@ final class StressScenariosTests: ExampleTests {
     func testRejectNonfinitePortfolioProjections() {
         XCTAssertTrue(scenario(.greatestFiniteMagnitude) == nil)
     }
+    func testKeepTheAvailableBudgetSeparateFromEntryFees() {
+        XCTAssertTrue(!PurchaseAssumptions(feeCAD:-1).valid)
+    }
 }
