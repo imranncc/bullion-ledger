@@ -24,3 +24,11 @@ def coverage(rows):
 
 
 observe('Count excluded dates before reporting direction matches', [coverage([('a','01',1),('a','01',1),('a','01',-1),('a','02',1)])], [[4, 2, 1]])
+
+
+def conflicts(rows):
+    keys={(a,d) for a,d,s in consolidate([r[:3] for r in rows]) if s is None}
+    return [cue for a,d,_,cue in rows if (a,d) in keys]
+
+
+observe('Preserve conflicting cues as reviewable references', [conflicts([('a','01',1,'01:00'),('a','01',-1,'02:00'),('a','02',1,'03:00')])], [['01:00', '02:00']])
