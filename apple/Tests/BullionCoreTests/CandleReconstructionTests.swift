@@ -20,4 +20,7 @@ final class CandleReconstructionTests: ExampleTests {
     func testFilterNonfiniteSamplesBeforeFindingExtrema() {
         XCTAssertTrue(Candle.hours([at(-1):.infinity,at(-2):2],through:now).first?.high == 2)
     }
+    func testExcludeAnUnfinishedFutureObservation() {
+        XCTAssertTrue(Candle.hours([at(1):4],through:now).isEmpty)
+    }
 }
