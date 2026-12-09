@@ -36,3 +36,10 @@ def spacing(series,days):
 
 
 observe('Exclude overlapping exposures that share an endpoint', [spacing(synthetic(16),['2026-01-01','2026-01-06','2026-01-07'])], [[['2026-01-01', '2026-01-06', '2026-01-07'], ['2026-01-01', '2026-01-07']]])
+
+
+def last(series):
+    return list(windows(series,{max(series):1},1))
+
+
+observe('Keep an upload at the last available close unscored', [last(synthetic(8))], [[]])
