@@ -11,4 +11,7 @@ final class CandleReconstructionTests: ExampleTests {
     func testKeepTheLastElapsedSampleAsTheClose() {
         XCTAssertTrue(bars.first?.close == 7)
     }
+    func testSkipEmptyHoursBetweenObservedBuckets() {
+        XCTAssertTrue(Candle.hours([at(-7200):4,now:5],through:now).count == 2)
+    }
 }
