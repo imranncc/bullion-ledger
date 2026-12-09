@@ -15,3 +15,10 @@ def eligibility(series,day,sign,h):
 
 
 observe('Report skipped comparisons by eligibility reason', [[eligibility(synthetic(8),d,s,1) for d,s in [('2026-01-01',1),('2026-01-03',1),('2026-01-09',1),('2026-01-01',None)]]], [['ready', 'short window', 'no next close', 'conflict']])
+
+
+def baseline(rows):
+    return len(rows),sum(r['aligned'] for r in rows),sum(r['up'] for r in rows),sum(r['change']==0 for r in rows)
+
+
+observe('Match the baseline to the same eligible observations', [baseline(list(windows(synthetic(9),{'2026-01-01':-1,'2026-01-02':1},5)))], [[2, 1, 2, 0]])
