@@ -17,3 +17,10 @@ def resolved():
 
 
 observe('Verify that every generated cue reference resolves locally', [resolved()], [[True, 2]])
+
+
+def ordered(record,cutoff):
+    return record['upload']<record['start']<record['end']<cutoff
+
+
+observe('Keep comparison endpoints strictly before the cutoff', [ordered(demo()['comparisons'][0],'2026-11-23'),ordered(demo()['comparisons'][0],'2026-11-20')], [True, False])
