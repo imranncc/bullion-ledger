@@ -9,3 +9,10 @@ def sign(label):
 
 
 observe('Exclude ambiguous mentions from signed samples', [[sign(k) for k in ['LONG',' gold ','Selling','not long']]], [[1, None, -1, None]])
+
+
+def speakers(rows):
+    return {s:list(consolidate([(a,d,v) for t,a,d,v in rows if t==s])) for s in sorted({r[0] for r in rows})}
+
+
+observe('Keep different speakers separate before grouping signs', [speakers([('a','X','01',1),('b','X','01',-1)])], [{'a': [['X', '01', 1]], 'b': [['X', '01', -1]]}])
