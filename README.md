@@ -34,8 +34,20 @@ For a trusted, authorized workbook only, run the following with a new CSV path a
 
 The last command bundles and runs checks, including the HTTP test and the cross-language example. Run npm run typecheck for the strict TypeScript check. The bundled checks do not exercise a real browser. For a focused check run node build.mjs checks/delivery.ts. Compare the two thresholds with node build.mjs checks/boundary.ts.
 
+## Optional browser regression
+
+Use an existing installation of Python Playwright and Chrome. On macOS the default Chrome location is used. Elsewhere set CHROME_BIN to the installed executable. The check uses a temporary browser context, two tabs and only the local example.
+
+    node build.mjs examples/browser.ts
+
+Check that the holdings table can scroll sideways without widening the whole page. The test also exercises conflict handling, repeated reviews, the calculator and a fictional export.
+
 ## Design and limits
 
 [Architecture](docs/architecture.md) · [Decisions](docs/decisions/index.md) · [Contracts](docs/contracts.md) · [Recovery](runbooks/local.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Historical band crossings describe states, with no execution prices, returns or forecasting evidence. An indexed mention needs independent verification. The sandbox has no multi-user authentication, phone integration, scheduled service, live feed or investment recommendations. Binary media, model weights and third-party datasets are excluded.
+
+## Inspect the decisions
+
+[Browse the diagnostic guide](docs/diagnostics/index.md). Each phase pairs a working example with a counterexample. Diagnostics print only fictional inputs or derived states.

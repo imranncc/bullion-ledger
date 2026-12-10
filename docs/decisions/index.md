@@ -46,3 +46,5 @@ Each record links its prerequisites and reproduction command.
 42. [Trace one fictional price claim through the evidence queue](42.md)
 43. [Replay both allocation studies on the same invented series](43.md)
 44. [Contrast an inclusive reset with a strict ledger review](44.md)
+
+45. [Keep the holdings table inside the mobile viewport](45.md)
