@@ -24,3 +24,10 @@ def ratio(values):
 
 
 observe('Avoid reporting perfect coverage for an empty claim set', [ratio([]),ratio(['checked','open']),ratio(['unresolved'])], [None, 0.5, 0])
+
+
+def allowed(label):
+    return not rejected(lambda:report(['x'],['x'],['x'],{'x':[label]}))
+
+
+observe('Reject a report containing unsupported review states', [[allowed(x) for x in ['verified','checked','maybe','open']]], [[False, True, False, True]])
