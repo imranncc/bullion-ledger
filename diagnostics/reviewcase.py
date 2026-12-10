@@ -31,3 +31,11 @@ def status(record):
 
 
 observe('Report unresolved attribution beside an in-range number', [status(demo())], [['inside range', 0, 1]])
+
+
+def repeat():
+    first=demo();second=demo()
+    return first['evidence']==second['evidence'] and first['comparisons']==second['comparisons']
+
+
+observe('Check deterministic evidence bytes across disposable folders', [repeat()], [True])
