@@ -17,3 +17,10 @@ def states(values):
 
 
 observe('Separate explicitly open claims from unresolved assertions', [states(['open','checked','unresolved','unresolved'])], [[1, 2, 3]])
+
+
+def ratio(values):
+    return values.count('checked')/len(values) if values else None
+
+
+observe('Avoid reporting perfect coverage for an empty claim set', [ratio([]),ratio(['checked','open']),ratio(['unresolved'])], [None, 0.5, 0])
