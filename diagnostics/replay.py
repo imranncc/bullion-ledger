@@ -25,3 +25,10 @@ def inverse(data):
 
 
 observe('Reconcile a constant metal leg with the changing ratio', [inverse(replay()),inverse({**replay(),'ratio':100})], [True, False])
+
+
+def dates(data):
+    return [r[0] for r in data['bands']['80/60']],[r[0] for r in data['narrow']['events']]
+
+
+observe('Separate alternating events from allocation resets', [dates(replay())], [[['2025-05'], ['2025-06']]])
