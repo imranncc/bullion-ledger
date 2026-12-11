@@ -71,6 +71,15 @@ with sync_playwright() as api:
         tab.close()
         print('PASS Reach the main content link with the keyboard',flush=True)
 
+        click(p,'Edit Sample half ounce')
+        p.get_by_label('Number of bars or coins').fill('7')
+        p.keyboard.press('Escape')
+        p.locator('dialog[open]').wait_for(state='hidden')
+        click(p,'Edit Sample half ounce')
+        assert p.get_by_label('Number of bars or coins').input_value()=='3'
+        click(p,'Close holding form')
+        print('PASS Dismiss a draft without altering the saved quantity',flush=True)
+
         assert not external and not errors,(external,errors)
         print('PASS narrow holdings layout and no external page requests',flush=True)
     finally:browser.close()
