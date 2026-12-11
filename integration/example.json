@@ -1,0 +1,8 @@
+{
+  "asOf": "2026-11-15T17:00:00Z",
+  "gold": 3000, "silver": 32,
+  "pieces": 2, "fineOz": 0.5,
+  "bid": 2900, "ask": 32,
+  "saleFee": 10, "entryFee": 10,
+  "skewSeconds": [0, 900, 901, 3600, 3601]
+}

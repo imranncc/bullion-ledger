@@ -4,6 +4,10 @@ Reproduce a monthly allocation review for fictional gold and silver lots. Then i
 
 The dashboard runs on loopback with one in-memory SQLite database. All browser quotes use **15 November 2026 at 17:00 UTC**, frozen for the exercise. Nothing trades, polls a provider, sends a notification or retains server data across restarts. Only enter invented examples. Exports omit free-text notes but retain fictional lot names, costs and dates. An exported file survives shutdown.
 
+## Compare the clients
+
+Run the [Bullion Ledger example for Mac and iPhone](apple/README.md) or start the web dashboard below. They use independent storage. Neither transfers holdings to the other. The [comparison](integration/README.md) uses one dated fictional input across Swift, TypeScript and Python.
+
 ## Try it
 
 Use Node 24.9 or later, npm and Python 3.10 or later. From this folder, install the locked packages once with registry access. The demo itself uses local inputs.
@@ -46,7 +50,7 @@ Check that the holdings table can scroll sideways without widening the whole pag
 
 [Architecture](docs/architecture.md) · [Decisions](docs/decisions/index.md) · [Contracts](docs/contracts.md) · [Recovery](runbooks/local.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Historical band crossings describe states, with no execution prices, returns or forecasting evidence. An indexed mention needs independent verification. The sandbox has no multi-user authentication, phone integration, scheduled service, live feed or investment recommendations. Binary media, model weights and third-party datasets are excluded.
+Historical band crossings describe states, with no execution prices, returns or forecasting evidence. An indexed mention needs independent verification. The browser sandbox has no multi-user authentication, phone synchronization, scheduled service, live feed or investment recommendations. Binary media, model weights and third-party datasets are excluded.
 
 ## Inspect the decisions
 

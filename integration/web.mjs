@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {valuePortfolio,validatePortfolio,quoteIsFresh} from '../lib/bullion/engine.ts';
+import {offer,wholeUnits} from '../offer.ts';
+import {lot} from '../examples/lot.ts';
+const read = p => JSON.parse(readFileSync(p,'utf8'));
+const f = read(process.argv[2]);
+const p = validatePortfolio({...lot,holdings:[{...lot.holdings[0],quantity:f.pieces,fineOzPerUnit:f.fineOz}]});
+const q = {goldCad:f.gold,silverCad:f.silver,goldAt:f.asOf,silverAt:f.asOf,fetchedAt:f.asOf,source:'Synthetic'};
+const v = valuePortfolio(p,q);
+const sale = offer(f.bid,f.ask,v.goldOz,f.saleFee+f.entryFee,v.goldOz);
+const buy = wholeUnits(sale.proceeds,f.ask,1);
+const fresh = f.skewSeconds.map(s=>quoteIsFresh({...q,silverAt:new Date(Date.parse(f.asOf)-1000*s).toISOString()},f.asOf));
+console.log(JSON.stringify([v.totalCad,buy.pieces,buy.leftCad,fresh,quoteIsFresh(read(process.argv[3]),f.asOf)]));
