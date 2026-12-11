@@ -15,3 +15,8 @@ export function lower(oz:number) {
   return valuePortfolio(p,prices).drift;
 }
 observe("Contrast the lower ledger edge with an inclusive reset", [[29.999,30,30.001].map(lower)], [["low", "inside", "inside"]]);
+
+export function research(row:object) {
+  return evaluate(book,row as Quote,stamp).reason;
+}
+observe("Keep research metadata outside the CAD adapter", [research({gsr:100}),research({gold_usd:3000,silver_usd:30}),research(prices)], ["stale-quote", "stale-quote", "review"]);
