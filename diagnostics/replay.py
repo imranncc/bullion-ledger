@@ -17,3 +17,11 @@ def coincident(data,band):
 
 
 observe('Identify a reference change coinciding with a reset', [coincident(replay(),'narrow'),coincident(replay(),'wide')], [['2025-06'], []])
+
+
+def inverse(data):
+    before=2000/21
+    return round(before/data['ratio']-1,6)==round(data['price_move'][0]/100,6)
+
+
+observe('Reconcile a constant metal leg with the changing ratio', [inverse(replay()),inverse({**replay(),'ratio':100})], [True, False])
