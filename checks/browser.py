@@ -80,6 +80,12 @@ with sync_playwright() as api:
         click(p,'Close holding form')
         print('PASS Dismiss a draft without altering the saved quantity',flush=True)
 
+        click(p,'Remove Sample half ounce')
+        p.get_by_role('heading',name='Remove this holding?').wait_for()
+        click(p,'Cancel removal')
+        p.get_by_role('button',name='Edit Sample half ounce').wait_for()
+        print('PASS Cancel a removal without losing the visible row',flush=True)
+
         assert not external and not errors,(external,errors)
         print('PASS narrow holdings layout and no external page requests',flush=True)
     finally:browser.close()
