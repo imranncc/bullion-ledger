@@ -86,6 +86,17 @@ with sync_playwright() as api:
         p.get_by_role('button',name='Edit Sample half ounce').wait_for()
         print('PASS Cancel a removal without losing the visible row',flush=True)
 
+        click(p,'Review rules')
+        switch=p.get_by_role('switch')
+        assert switch.get_attribute('aria-checked')=='true'
+        switch.click()
+        assert switch.get_attribute('aria-checked')=='false'
+        tab=page()
+        click(tab,'Review rules')
+        assert tab.get_by_role('switch').get_attribute('aria-checked')=='true'
+        tab.close()
+        print('PASS Keep unsaved rule edits out of a fresh tab',flush=True)
+
         assert not external and not errors,(external,errors)
         print('PASS narrow holdings layout and no external page requests',flush=True)
     finally:browser.close()
