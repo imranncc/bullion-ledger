@@ -63,6 +63,14 @@ with sync_playwright() as api:
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
             assert p.get_by_role('button',name='Edit Sample half ounce').count()==1
             print('PASS page width and table scroll',width,flush=True)
+        tab=page()
+        tab.keyboard.press('Tab')
+        assert tab.locator('.skip-link').evaluate('el=>el===document.activeElement')
+        tab.keyboard.press('Enter')
+        tab.wait_for_url('**/#main-content')
+        tab.close()
+        print('PASS Reach the main content link with the keyboard',flush=True)
+
         assert not external and not errors,(external,errors)
         print('PASS narrow holdings layout and no external page requests',flush=True)
     finally:browser.close()
