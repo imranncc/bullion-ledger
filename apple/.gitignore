@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+Generated/
+ExampleLedger.xcodeproj/
+DerivedData/
+*.xcuserstate
+*.ipa
+*.xcarchive/
